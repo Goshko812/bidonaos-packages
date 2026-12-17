@@ -623,7 +623,6 @@ CONFIG_DEFAULT_DEPMOD_FILE=""
 # CONFIG_LOSETUP is not set
 # CONFIG_LSPCI is not set
 # CONFIG_LSUSB is not set
-# CONFIG_FEATURE_LSUSB_STRINGS is not set
 # CONFIG_MDEV is not set
 # CONFIG_FEATURE_MDEV_CONF is not set
 # CONFIG_FEATURE_MDEV_RENAME is not set
@@ -1177,3 +1176,13 @@ CONFIG_FEATURE_SYSLOGD_READ_BUFFER_SIZE=0
 # CONFIG_FEATURE_IPC_SYSLOG is not set
 CONFIG_FEATURE_IPC_SYSLOG_BUFFER_SIZE=0
 # CONFIG_FEATURE_KMSG_SYSLOG is not set
+# Keep newly introduced, default-enabled applets out of the setuid binary.
+# CONFIG_GETFATTR is not set
+# CONFIG_LSBLK is not set
+# CONFIG_SEEDRNG is not set
+# CONFIG_SHA384SUM is not set
+# CONFIG_SSL_SERVER is not set
+# CONFIG_TREE is not set
+# CONFIG_TSORT is not set
+# CONFIG_UUIDGEN is not set
+# CONFIG_VMSTAT is not set

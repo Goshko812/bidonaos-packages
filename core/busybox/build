@@ -20,6 +20,9 @@ case $("$CC" --version) in *clang*)
     mv -f _ Makefile.flags
 esac
 
+# Add new upstream configuration symbols using their default values.
+yes '' | make oldconfig
+
 # Build and install regular busybox.
 # This excludes utilities which require 'suid' to function.
 make HOSTCC="$CC"
@@ -31,6 +34,7 @@ mv "$1/usr/bin/busybox" "$1/usr/bin/busybox-nosuid"
 # Build and install suid busybox.
 # This _only_ includes utlities which require 'suid' to function.
 cp -f .config-suid .config
+yes '' | make oldconfig
 make HOSTCC="$CC"
 make CONFIG_PREFIX="$1/usr" install
 
@@ -40,15 +44,17 @@ mv -f "$1/usr/bin/busybox-nosuid" "$1/usr/bin/busybox"
 
 # Install the non-suid symlinks.
 "$1/usr/bin/busybox" --list | while read -r bin; do
-    ln -s busybox "$1/usr/bin/$bin"
+    [ -e "$1/usr/bin/$bin" ] || ln -s busybox "$1/usr/bin/$bin"
 done
 
 # Install the suid symlinks.
 "$1/usr/bin/busybox-suid" --list | while read -r bin; do
-    ln -s busybox-suid "$1/usr/bin/$bin"
+    # Keep duplicate applets routed to the non-suid binary.
+    [ -e "$1/usr/bin/$bin" ] || ln -s busybox-suid "$1/usr/bin/$bin"
 done
 
 # Set suid on busybox suid.
+strip -s -R .comment -R .note "$1/usr/bin/busybox" "$1/usr/bin/busybox-suid"
 chmod u+s "$1/usr/bin/busybox-suid"
 
 # The acpid command requires that this directory exist

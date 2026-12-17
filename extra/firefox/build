@@ -60,7 +60,7 @@ export LDFLAGS="$LDFLAGS -Wl,-rpath=/usr/lib/firefox,--enable-new-dtags"
 export RUSTFLAGS="$RUSTFLAGS -Cdebuginfo=0"
 export MACH_USE_SYSTEM_PYTHON=1
 export MOZ_DEBUG_FLAGS=-g0
-export MOZBUILD_STATE_PATH=$PWD/state
+export MOZBUILD_STATE_PATH="$PWD/state"
 export MOZ_NOSPAM=1
 
 cat > .mozconfig << EOF
@@ -108,7 +108,7 @@ EOF
 
 # Remove a lot of uneeded "stuff".
 rm -rf \
-    "$1/usr/include" \
+    "${1:?}/usr/include" \
     "$1/usr/lib/firefox-devel" \
     "$1/usr/share/idl" \
     "$1/usr/lib/firefox/browser/features/fxmonitor@mozilla.org.xpi" \

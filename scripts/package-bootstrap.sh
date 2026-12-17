@@ -41,7 +41,7 @@ grep -q '^NAME="BidonaOS"$' "$root/etc/os-release" || {
 
 archive="bidonov-chroot-$version.tar.xz"
 
-tar -C "$root" -cJf "$archive" .
+tar --numeric-owner --owner=0 --group=0 -C "$root" -cJf "$archive" .
 sha256sum "$archive" > "$archive.sha256"
 
 printf 'Created %s and %s\n' "$archive" "$archive.sha256"

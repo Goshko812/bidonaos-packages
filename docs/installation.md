@@ -13,16 +13,30 @@ system.
 
 ## Download and verify the bootstrap
 
-Download `bidonov-chroot-VERSION.tar.xz` and its `.sha256` file from the
-BidonaOS release page. Check the checksum before extracting:
+Download `bidonov-chroot-VERSION.tar.xz`, its `.sha256` file, detached `.asc`
+signature, and `bidonaos-release-key.asc` from the BidonaOS release page. Check
+the public key fingerprint against this independently published value before
+importing it:
+
+```text
+E0FC EB23 1232 4D2C DF86 B89D A562 1356 2113 9F2F
+```
+
+Import the key and verify the archive signature:
+
+```sh
+gpg --import bidonaos-release-key.asc
+gpg --verify bidonov-chroot-VERSION.tar.xz.asc bidonov-chroot-VERSION.tar.xz
+```
+
+Then check the checksum before extracting:
 
 ```sh
 sha256sum -c bidonov-chroot-VERSION.tar.xz.sha256
 ```
 
-The bootstrap is not trusted until its checksum matches a copy obtained from
-the release page. Detached signature verification will be documented after
-BidonaOS publishes its own signing key.
+The checksum detects corruption; the signature authenticates the release.
+Verify both before extracting.
 
 ## Extract and enter the bootstrap
 

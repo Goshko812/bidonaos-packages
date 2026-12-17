@@ -1,10 +1,10 @@
 baselayout
 ________________________________________________________________________________
 
-KISS Linux's system directory structure. It contains the skeleton of the system
+BidonaOS's system directory structure. It contains the skeleton of the system
 and also various files in /etc/.
 
-Upstream: $/kisslinux/repo
+Upstream: $/Goshko812/bidonaos-packages
 
 
 [000] Index
@@ -19,7 +19,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b baselayout                                                         |
+|  $ bidonov b baselayout                                                         |
 |                                                                              |
 +------------------------------------------------------------------------------+
 

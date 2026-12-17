@@ -27,7 +27,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b linux-headers                                                      |
+|  $ bidonov b linux-headers                                                      |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -39,7 +39,7 @@ ________________________________________________________________________________
 
 --[003] The Headers Do Not Match My Kernel Version -----------------------------
 
-  The kernel headers in KISS are pinned to an LTS kernel version and are only
+  The kernel headers in BIDONOV are pinned to an LTS kernel version and are only
   updated when there are changes of interest in the kernel or headers themselves
   (usually by users requesting new features available in the newer headers).
 

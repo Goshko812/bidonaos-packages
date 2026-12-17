@@ -1,10 +1,10 @@
 baseinit
 ________________________________________________________________________________
 
-KISS Linux's portable init framework. Handles the power-on and shutdown process
+BidonaOS's portable init framework. Handles the power-on and shutdown process
 in a generic way and is usable by all init systems.
 
-Upstream: $/kisslinux/init
+Upstream: $/Goshko812/bidonaos-packages
 
 
 [000] Index
@@ -22,7 +22,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b baseinit                                                           |
+|  $ bidonov b baseinit                                                           |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -55,7 +55,7 @@ Refer to the service management documentation. [0]
 [004] Troubleshooting
 ________________________________________________________________________________
 
-Open issues at $/kisslinux/init or send email #/contact
+Open issues at $/Goshko812/bidonaos-packages or send email #/contact
 
 
 [005] References

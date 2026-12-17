@@ -24,7 +24,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b util-linux                                                         |
+|  $ bidonov b util-linux                                                         |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -33,12 +33,12 @@ ________________________________________________________________________________
 ________________________________________________________________________________
 
 util-linux and busybox have some command overlap. Use the alternatives system
-to swap to the desired choices. Run 'kiss a' to list alternatives and then
+to swap to the desired choices. Run 'bidonov a' to list alternatives and then
 swap to util-linux accordingly.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss a util-linux /path/to/bin                                            |
+|  $ bidonov a util-linux /path/to/bin                                            |
 |                                                                              |
 +------------------------------------------------------------------------------+
 

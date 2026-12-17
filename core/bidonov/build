@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+mkdir -p \
+    "$1/usr/bin" \
+    "$1/usr/share/doc/bidonov"
+
+cp -f  bidonov-src/bidonov bidonov-src/contrib/* "$1/usr/bin"
+cp -f  bidonov-src/docs/site/*.txt "$1/usr/share/doc/bidonov"
+cp -rf bidonov-src/docs/site/wiki "$1/usr/share/doc/bidonov"
+
+rm -f \
+    "$1/usr/share/doc/bidonov/README.txt" \
+    "$1/usr/share/doc/bidonov/post.txt" \
+    "$1/usr/share/doc/bidonov/tidbits.txt"

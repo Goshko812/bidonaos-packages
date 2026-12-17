@@ -22,7 +22,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b zstd                                                               |
+|  $ bidonov b zstd                                                               |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -31,7 +31,7 @@ ________________________________________________________________________________
 ________________________________________________________________________________
 
 To use zstd as the package manager's compression method for build tarballs, set
-the environment variable KISS_COMPRESS to 'zst'. If zstd will not be used as
+the environment variable BIDONOV_COMPRESS to 'zst'. If zstd will not be used as
 the package manager's compression method, no such setup is required.
 
 

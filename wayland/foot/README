@@ -24,7 +24,7 @@ performs profile guided optimizations which result in a faster terminal. [1] [2]
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b [foot|foot-pgo]                                                    |
+|  $ bidonov b [foot|foot-pgo]                                                    |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -32,7 +32,7 @@ If the system has no fonts, installation of a font is also required.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b ttf-croscore                                                       |
+|  $ bidonov b ttf-croscore                                                       |
 |                                                                              |
 +------------------------------------------------------------------------------+
 

@@ -39,7 +39,7 @@ There are three flavors of Sway in the repositories.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b [sway|sway-no-seat|sway-tiny]                                      |
+|  $ bidonov b [sway|sway-no-seat|sway-tiny]                                      |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -47,7 +47,7 @@ If the system has no fonts, installation of a font is also required.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b ttf-croscore                                                       |
+|  $ bidonov b ttf-croscore                                                       |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -93,7 +93,7 @@ documentation for the time being.
 ________________________________________________________________________________
 
 If you are using the 'sway-tiny' package and encounter any issues, send bug
-reports to $/kisslinux/repo rather than upstream.
+reports to $/Goshko812/bidonaos-packages rather than upstream.
 
 
 [008] References

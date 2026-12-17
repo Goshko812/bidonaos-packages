@@ -26,7 +26,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b busybox                                                            |
+|  $ bidonov b busybox                                                            |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -34,7 +34,7 @@ ________________________________________________________________________________
 [002] Usage
 ________________________________________________________________________________
 
-KISS' default busybox configuration comes with upwards of 300 utilities (all
+BidonaOS' default busybox configuration comes with upwards of 300 utilities (all
 contained in less than a single megabyte). There are many more utilities and
 options which are also currently disabled.
 
@@ -44,7 +44,7 @@ in some of these documentation holes.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b man-pages                                                          |
+|  $ bidonov b man-pages                                                          |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -62,7 +62,7 @@ in some of these documentation holes.
 
   Refer to the distribution's service management documentation. [1] If busybox
   provides a daemon but no service file is provided, open an issue at
-  $/kisslinux/repo and a service will be added.
+  $/Goshko812/bidonaos-packages and a service will be added.
 
 
 [004] References

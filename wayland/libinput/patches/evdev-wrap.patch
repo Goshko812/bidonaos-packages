@@ -72,7 +72,7 @@ index a15d627..edb8849 100644
 + * @ingroup base
 + *
 + * A wrapper around libevdev_event_code_from_name for use in sway.
-+ * For use in KISS Linux.
++ * For use in BidonaOS.
 + *
 + * @param type The event type (EV_* constant) where to look for the name.
 + * @param name A non-NULL string describing an input-event code, zero-terminated.
@@ -86,7 +86,7 @@ index a15d627..edb8849 100644
 + * @ingroup base
 + *
 + * A wrapper around libevdev_event_code_get_name for use in sway.
-+ * For use in KISS Linux.
++ * For use in BidonaOS.
 + *
 + * @param type The event type for the code to query (EV_SYN, EV_REL, etc.)
 + * @param code The event code to return the name for (e.g. ABS_X)

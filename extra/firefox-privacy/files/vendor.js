@@ -1,4 +1,4 @@
-// KISS' vendor.js.
+// BidonaOS' vendor.js.
 //
 // Sources:
 // - GNU IceCat,

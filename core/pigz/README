@@ -23,7 +23,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b pigz                                                               |
+|  $ bidonov b pigz                                                               |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -32,7 +32,7 @@ ________________________________________________________________________________
 ________________________________________________________________________________
 
 To use pigz as the package manager's compression method for build tarballs, set
-the environment variable KISS_COMPRESS to 'gz'. If pigz will not be used as
+the environment variable BIDONOV_COMPRESS to 'gz'. If pigz will not be used as
 the package manager's compression method, no such setup is required.
 
 

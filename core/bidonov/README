@@ -1,10 +1,11 @@
-kiss
+bidonov
 ________________________________________________________________________________
 
-The KISS package manager is a small, self-contained POSIX shell script with an
-emphasis on portability.
+BidonaOS' bidonov package manager is a small, self-contained POSIX shell
+script with an emphasis on portability. The package source URL must be updated
+to the BidonaOS bidonov repository before publishing this package.
 
-Upstream: $/kisslinux/kiss
+Based on the BidonaOS package manager (MIT licensed).
 
 
 [000] Index
@@ -20,7 +21,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b kiss                                                               |
+|  $ bidonov b bidonov                                                         |
 |                                                                              |
 +------------------------------------------------------------------------------+
 

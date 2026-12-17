@@ -1,7 +1,7 @@
 #!/bin/sh -e
 
 # Remove 'libelf' dependency.
-sed 's/HAVE_LIBELF/HAVE_KISS/' gio/meson.build > _
+sed 's/HAVE_LIBELF/HAVE_BIDONOV/' gio/meson.build > _
 mv -f _ gio/meson.build
 
 # Remove 'util-linux' dependency.

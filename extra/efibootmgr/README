@@ -25,7 +25,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b efibootmgr                                                         |
+|  $ bidonov b efibootmgr                                                         |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -37,7 +37,7 @@ ________________________________________________________________________________
 --[003] Mounting The efivar Filesystem -----------------------------------------
 
   To use efibootmgr and other software to manipulate the UEFI boot entries, the
-  efivars filesystem must be mounted. This isn't handled automatically by KISS
+  efivars filesystem must be mounted. This isn't handled automatically by BIDONOV
   due to the security implications in doing so. [1]
 
   +----------------------------------------------------------------------------+
@@ -63,7 +63,7 @@ ________________________________________________________________________________
   |        --disk /dev/sdX \                                                   |
   |        --part Y \                                                          |
   |        --create \                                                          |
-  |        --label "KISS" \                                                    |
+  |        --label "BidonaOS" \                                                    |
   |        --loader /vmlinuz \                                                 |
   |        --unicode 'root=PARTUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX rw' \ |
   |        --verbose                                                           |

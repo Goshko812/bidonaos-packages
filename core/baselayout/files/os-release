@@ -1,8 +1,8 @@
-NAME="KISS Linux"
-PRETTY_NAME="KISS Linux"
-ID=kiss
+NAME="BidonaOS"
+PRETTY_NAME="BidonaOS"
+ID=bidonov
 BUILD_ID=rolling
-HOME_URL="https://kisslinux.github.io"
-DOCUMENTATION_URL="https://kisslinux.github.io"
-SUPPORT_URL="https://github.com/kisslinux"
-BUG_REPORT_URL="https://github.com/kisslinux"
+HOME_URL="https://github.com/Goshko812/bidonaos-packages"
+DOCUMENTATION_URL="https://github.com/Goshko812/bidonaos-packages"
+SUPPORT_URL="https://github.com/Goshko812"
+BUG_REPORT_URL="https://github.com/Goshko812"

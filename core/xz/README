@@ -28,7 +28,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b xz                                                                 |
+|  $ bidonov b xz                                                                 |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -36,7 +36,7 @@ ________________________________________________________________________________
 ________________________________________________________________________________
 
 To use xz as the package manager's compression method for build tarballs, set
-the environment variable KISS_COMPRESS to 'xz'. If xz will not be used as the
+the environment variable BIDONOV_COMPRESS to 'xz'. If xz will not be used as the
 package manager's compression method, no such setup is required.
 
 

@@ -24,7 +24,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b gnugrep                                                            |
+|  $ bidonov b gnugrep                                                            |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -38,15 +38,15 @@ provided by busybox.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss a gnugrep /usr/bin/grep                                              |
-|  $ kiss a gnugrep /usr/bin/egrep                                             |
-|  $ kiss a gnugrep /usr/bin/fgrep                                             |
+|  $ bidonov a gnugrep /usr/bin/grep                                              |
+|  $ bidonov a gnugrep /usr/bin/egrep                                             |
+|  $ bidonov a gnugrep /usr/bin/fgrep                                             |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
-To undo these changes run 'kiss a', find the relevant output and run the
-corresponding commands. Each line of output from 'kiss a' is a valid command
-to give back to 'kiss a'.
+To undo these changes run 'bidonov a', find the relevant output and run the
+corresponding commands. Each line of output from 'bidonov a' is a valid command
+to give back to 'bidonov a'.
 
 
 [003] Usage

@@ -22,7 +22,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b bzip2                                                              |
+|  $ bidonov b bzip2                                                              |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -31,7 +31,7 @@ ________________________________________________________________________________
 ________________________________________________________________________________
 
 To use bzip2 as the package manager's compression method for build tarballs, set
-the environment variable KISS_COMPRESS to 'bz2'. If bzip2 will not be used as
+the environment variable BIDONOV_COMPRESS to 'bz2'. If bzip2 will not be used as
 the package manager's compression method, no such setup is required.
 
 

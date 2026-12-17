@@ -28,7 +28,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b mold                                                               |
+|  $ bidonov b mold                                                               |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -47,7 +47,7 @@ linker being executed by mistake.
 
   +----------------------------------------------------------------------------+
   |                                                                            |
-  |  $ kiss a mold /usr/bin/ld                                                 |
+  |  $ bidonov a mold /usr/bin/ld                                                 |
   |                                                                            |
   +----------------------------------------------------------------------------+
 
@@ -96,7 +96,7 @@ kernel (due to lack of linker script support) and It has no support for LTO
 
 With mold as the default linker, running the package manager as normal should
 result in its usage. To verify that mold is being used, disable binary stripping
-(KISS_STRIP=0) and run the following command on a newly built executable.
+(BIDONOV_STRIP=0) and run the following command on a newly built executable.
 
 +------------------------------------------------------------------------------+
 |                                                                              |

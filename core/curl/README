@@ -23,7 +23,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b curl                                                               |
+|  $ bidonov b curl                                                               |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -32,7 +32,7 @@ ________________________________________________________________________________
 ________________________________________________________________________________
 
 The package manager supports many download tools and will also use curl if it is
-available. To explicitly tell the package manager to use it, set the KISS_GET
+available. To explicitly tell the package manager to use it, set the BIDONOV_GET
 environment variable to 'curl'.
 
 

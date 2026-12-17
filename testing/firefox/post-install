@@ -2,11 +2,11 @@
 
 cat <<EOF
 
-Run 'kiss help firefox' for setup
+Run 'bidonov help firefox' for setup
 information and general troubleshooting.
 
 Also available here:
 
-https://kisslinux.github.io/wiki/software/firefox
+https://github.com/Goshko812/bidonaos-packages/wiki/software/firefox
 
 EOF

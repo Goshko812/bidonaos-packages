@@ -29,7 +29,7 @@ ________________________________________________________________________________
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ kiss b clang                                                              |
+|  $ bidonov b clang                                                              |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -58,7 +58,7 @@ pages. Documentation can also be found online.
 [004] Troubleshooting
 ________________________________________________________________________________
 
-If a package fails to build with clang, open an issue at $/kisslinux/repo
+If a package fails to build with clang, open an issue at $/Goshko812/bidonaos-packages
 
 
 [005] References

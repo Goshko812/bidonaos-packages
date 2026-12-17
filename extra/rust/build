@@ -93,7 +93,7 @@ case $("$CC" -print-file-name=libunwind.so) in */*)
     printf 'INPUT(-lunwind)\n' > \
         libgcc/libgcc_s.so
 
-    ln -sf "$KISS_ROOT/usr/lib/libunwind.so.1" \
+    ln -sf "$BIDONOV_ROOT/usr/lib/libunwind.so.1" \
         libgcc/libgcc_s.so.1
 
     export \

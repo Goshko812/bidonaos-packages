@@ -13,6 +13,10 @@ and package-specific licenses are retained in the individual files.
 The package manager is bidonov. Repository search paths are configured with
 BIDONOV_PATH.
 
-Repository signing is not configured yet. Before publishing installable
-releases, replace upstream signing material with a key controlled by the
-BidonaOS maintainers and document its fingerprint and verification procedure.
+Bootstrap archives are signed with the BidonaOS release key published at
+`signing/bidonaos-release-key.asc`. Verify its fingerprint and the archive
+signature as described in `docs/installation.md`.
+
+The current bootstrap is a preview, not a production or installable OS release.
+It is a minimal chroot environment; kernel, bootloader, hardware setup, and
+system installation are not yet provided as a supported installer workflow.

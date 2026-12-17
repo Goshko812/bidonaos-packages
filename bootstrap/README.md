@@ -20,8 +20,15 @@ The staging root must identify itself as `BidonaOS` in `/etc/os-release`, have
 `bidonov-chroot-VERSION.tar.xz` and its SHA-256 checksum in the current
 directory.
 
-Publish the archive and checksum as a release asset. Do not publish a detached
-signature until the project has its own signing key and documented fingerprint.
+After creating a dedicated, passphrase-protected BidonaOS signing key, sign the
+archive with:
+
+```sh
+./scripts/sign-bootstrap.sh bidonov-chroot-VERSION.tar.xz GPG-KEY-FINGERPRINT
+```
+
+Publish the archive, checksum, detached signature, and public key fingerprint as
+release assets. Keep the private key offline and backed up securely.
 
 ## Contents and provenance
 

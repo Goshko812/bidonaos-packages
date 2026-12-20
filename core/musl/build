@@ -3,6 +3,10 @@
 # Uncomment if using valgrind or similar.
 # :>nostrip
 
+for patch in patch/*.patch; do
+    patch -p1 < "$patch"
+done
+
 ./configure \
     --prefix=/usr \
     --syslibdir=/usr/lib \
@@ -25,3 +29,7 @@ cp -f cdefs.h queue.h tree.h \
 # Install getconf.
 cc getconf.c -o "$1/usr/bin/getconf"
 cc getent.c  -o "$1/usr/bin/getent"
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/musl"
+cp -f COPYRIGHT "$1/usr/share/licenses/musl"

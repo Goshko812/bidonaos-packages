@@ -16,3 +16,7 @@ make \
     install-dist_pkgdataDATA \
     install-aclocalDATA \
     install-man1
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/bison"
+cp -f COPYING "$1/usr/share/licenses/bison"

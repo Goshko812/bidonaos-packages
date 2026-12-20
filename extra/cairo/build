@@ -1,26 +1,22 @@
 #!/bin/sh -e
 
-# Disable building 'cairo-sphinx'.
-sed -e "s/\(BUILD_SPHINX_TRUE=\)/\1'#'/" \
-    -e "s/\(BUILD_SPHINX_FALSE=\)'#'/\1=/" \
-    configure > _
-mv -f _ configure
-
-# Disable building tests and documentation.
-sed 's/boilerplate test perf//g;s/src doc/src/g' Makefile.in > _
-mv -f _ Makefile.in
-
-sh ./configure \
+meson \
     --prefix=/usr \
-    --disable-static \
-    --enable-tee \
-    --disable-xlib-xcb \
-    --disable-xcb \
-    --disable-xlib-xrender \
-    --disable-xlib \
-    --disable-trace \
-    --disable-valgrind \
-    --disable-gtk-doc-html
+    --buildtype=release \
+    --default-library=shared \
+    -Dfontconfig=enabled \
+    -Dfreetype=enabled \
+    -Dpng=enabled \
+    -Dzlib=enabled \
+    -Dtee=enabled \
+    -Dxcb=disabled \
+    -Dxlib=disabled \
+    -Dxlib-xcb=disabled \
+    -Dtests=disabled \
+    -Dgtk_doc=false \
+    -Dspectre=disabled \
+    -Dsymbol-lookup=disabled \
+    . output
 
-make
-make install
+ninja -C output
+DESTDIR="$1" ninja -C output install

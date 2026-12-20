@@ -1,0 +1,11 @@
+# BidonaOS bootstrap build configuration.
+# Copy this file to bootstrap/conf and edit the paths for your environment.
+#
+# The first package in BIDONOV_BOOTSTRAP_PACKAGES must be baselayout.
+
+BIDONOV_BOOTSTRAP_CFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
+BIDONOV_BOOTSTRAP_CXXFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
+BIDONOV_BOOTSTRAP_MAKEFLAGS="-j2"
+
+BIDONOV_BOOTSTRAP_PATH="/path/to/BidonaOS-packages/core:/path/to/BidonaOS-packages/extra"
+BIDONOV_BOOTSTRAP_PACKAGES="baselayout bidonov binutils bison busybox bzip2 curl flex gawk gcc git linux-headers m4 make musl openssl perl pigz xz zlib"

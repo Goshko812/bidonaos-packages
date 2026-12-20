@@ -1,21 +1,66 @@
 #!/bin/sh -e
 
-make -C xxhash
+export CARGO_HOME="$PWD"
+export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD=."
 
-# Point mold to the local xxhash.
-export CXXFLAGS="-L$PWD/xxhash -I$PWD/xxhash $CXXFLAGS"
+# Extract each crate and generate a checksum file, mimicking 'cargo vendor'
+# without requiring an online fetch during package builds.
+(
+    cd vendor
 
-# Force a static build so shared library breakage does not also break the
-# linker (and therefore the ability to recover from the issue).
-export LDFLAGS="$LDFLAGS -static"
+    for crate in *.crate; do
+        tar xf "$crate"
 
-make
-make install
+        case "${crate%.crate}" in
+            mimalloc-*|libmimalloc-sys-*)
+                # These replace the upstream git dependency in Cargo.lock.
+                printf '{"files":{},"package":null}\n' \
+                    > "${crate%.crate}/.cargo-checksum.json"
+                ;;
+            *)
+                sha256=$(sha256sum "$crate")
+                sha256=${sha256%% *}
+                printf '{"package":"%s","files":{}}\n' "$sha256" \
+                    > "${crate%.crate}/.cargo-checksum.json"
+                ;;
+        esac
+    done
+)
 
-# Create a symbolic link so users can use mold as the linker system-wide
-# (without need for special CFLAGS/CXXFLAGS).
-ln -s mold "$1/usr/bin/ld"
+# Use the crates.io releases of mimalloc/libmimalloc-sys in place of the
+# git dependency so the pinned source archive list above is sufficient.
+sed 's#mimalloc = { git = "https://github.com/rui314/mimalloc_rust", rev = "3979460494f1cd1e7f936cb8e10f41e927c9f698" }#mimalloc = "0.1.52"#' \
+    cli/Cargo.toml > _
+mv -f _ cli/Cargo.toml
+sed 's#source = "git+https://github.com/rui314/mimalloc_rust?rev=3979460494f1cd1e7f936cb8e10f41e927c9f698\#3979460494f1cd1e7f936cb8e10f41e927c9f698"#source = "registry+https://github.com/rust-lang/crates.io-index"#' \
+    Cargo.lock > _
+mv -f _ Cargo.lock
 
-# To tell GCC to use mold we must put a symlink to it in a directory and set it
-# to search for the linker within.
-ln -s ../../bin/mold "$1/usr/lib/mold/ld"
+cat >> .cargo/config.toml <<'CONFIG'
+
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+CONFIG
+
+cargo build --release --frozen -j 4 -p mold-cli \
+    --no-default-features --features x86_64
+
+mkdir -p \
+    "$1/usr/bin" \
+    "$1/usr/lib/mold" \
+    "$1/usr/libexec/mold" \
+    "$1/usr/share/man/man1"
+
+install -m 755 target/release/mold "$1/usr/bin/mold"
+install -m 755 target/release/mold-wrapper.so "$1/usr/lib/mold/mold-wrapper.so"
+install -m 644 docs/mold.1 "$1/usr/share/man/man1/mold.1"
+
+# Provide both the modern names and the historical symlinks used by this recipe.
+ln -sf mold "$1/usr/bin/ld.mold"
+ln -sf mold "$1/usr/bin/ld"
+ln -sf ../../bin/mold "$1/usr/libexec/mold/ld"
+ln -sf ../../bin/mold "$1/usr/lib/mold/ld"
+ln -sf mold.1 "$1/usr/share/man/man1/ld.mold.1"

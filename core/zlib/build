@@ -7,3 +7,7 @@ export CFLAGS="$CFLAGS -fPIC"
 
 make
 make install
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/zlib"
+cp -f LICENSE "$1/usr/share/licenses/zlib"

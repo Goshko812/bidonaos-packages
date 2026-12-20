@@ -5,3 +5,4 @@ libpng
 pixman
 pkgconf make
 zlib
+meson make

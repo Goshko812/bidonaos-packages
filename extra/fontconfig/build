@@ -1,19 +1,18 @@
 #!/bin/sh -e
 
-# Make the build system run /bin/true to generate
-# a dummy file so our pre-generated one is used.
-sed 's/fcobjshash\.h/fcjunk.h/' src/Makefile.in > _
-mv -f _ src/Makefile.in
-
-./configure \
-    GPERF=/bin/true \
+meson \
     --prefix=/usr \
-    --localstatedir=/var \
     --sysconfdir=/etc \
-    --with-xmldir=/etc/fonts \
-    --enable-static \
-    --disable-docs \
-    --disable-nls
+    --localstatedir=/var \
+    -Ddoc=disabled \
+    -Dnls=disabled \
+    -Dtests=disabled \
+    -Dfontations=disabled \
+    -Dxml-backend=expat \
+    -Dxml-dir=/etc/fonts \
+    -Dbitmap-conf=noinstall \
+    -Ddefault-sub-pixel-rendering=noinstall \
+    . output
 
-make
-make install
+ninja -C output
+DESTDIR="$1" ninja -C output install

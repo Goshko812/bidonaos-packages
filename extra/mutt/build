@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+# The bundled Cyrus SASL still contains K&R function definitions.
+export CFLAGS="$CFLAGS -std=gnu17"
+
 out=$PWD/out
 mkdir -p out
 

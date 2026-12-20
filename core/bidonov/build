@@ -12,3 +12,6 @@ rm -f \
     "$1/usr/share/doc/bidonov/README.txt" \
     "$1/usr/share/doc/bidonov/post.txt" \
     "$1/usr/share/doc/bidonov/tidbits.txt"
+
+mkdir -p "$1/usr/share/licenses/bidonov"
+cp -f LICENSE "$1/usr/share/licenses/bidonov/LICENSE"

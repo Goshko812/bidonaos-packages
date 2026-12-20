@@ -1,8 +1,11 @@
 #!/bin/sh -e
 
-cd "$1"
+meson \
+    --prefix=/usr \
+    --buildtype=release \
+    -Dcompat-rules=true \
+    -Dxorg-rules-symlinks=true \
+    . output
 
-tar xf "$OLDPWD/xkeyboard-config-"*.apk
-tar xf "$OLDPWD/libx11-"*.apk
-
-rm -rf usr/lib .PKGINFO .*.pub
+ninja -C output
+ninja -C output install

@@ -1,11 +1,14 @@
 #!/bin/sh -e
 
-for p in *.patch; do
-    patch -p1 < "$p"
-done
-
-# X11-less webrtc patch from bugzilla. Very large so a URL is used.
-patch -p1 < attachment.cgi\?id=9202429
+# Help clang target builds (such as Rust crate build scripts) find libstdc++
+# headers when using a target triple that clang does not map to the installed GCC.
+gcc_cxx_inc=$(c++ -print-file-name=include)
+gcc_version=${gcc_cxx_inc%/include}
+gcc_version=${gcc_version##*/}
+gcc_triple=$(c++ -dumpmachine)
+if [ -d "/usr/include/c++/$gcc_version" ]; then
+    export CXXFLAGS="$CXXFLAGS -isystem /usr/include/c++/$gcc_version -isystem /usr/include/c++/$gcc_version/$gcc_triple -isystem /usr/include/c++/$gcc_version/backward"
+fi
 
 # Build autoconf 2.13 for Firefox's sole use.
 # See: https://bugzilla.mozilla.org/show_bug.cgi?id=104642
@@ -25,19 +28,29 @@ patch -p1 < attachment.cgi\?id=9202429
 (
     cd yasm
 
-    ./configure \
+    # shellcheck disable=SC2153  # CFLAGS comes from the build environment.
+    CFLAGS="$CFLAGS -std=gnu17" ./configure \
         --prefix=/
 
     make
     make DESTDIR="$PWD/../junk" install
 )
 
+# unzip declares gmtime/localtime with K&R prototypes that conflict with
+# modern libc headers.
+sed '/struct tm \*gmtime(), \*localtime();/d' unzip/unix/unxcfg.h > _
+mv -f _ unzip/unix/unxcfg.h
+
 # Build zip/unzip for Firefox's sole use.
+tool_cc="${CC:-cc} -Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion"
 for f in zip unzip; do (
     cd "$f"
 
+    rm -f flags
     make \
-        CC="$CC $CFLAGS $CXXFLAGS" \
+        CC="$tool_cc" \
+        CFLAGS_NOOPT="-I. -DUNIX -std=gnu17 $CFLAGS $CXXFLAGS" \
+        CF_NOOPT="-I. -Ibzip2 -DUNIX -std=gnu17 $CFLAGS $CXXFLAGS" \
         -f unix/Makefile generic
 
     make \
@@ -48,7 +61,7 @@ for f in zip unzip; do (
 export PATH="$PWD/junk/bin:$PATH"
 
 # If using libc++, CXXSTDLIB needs to be set manually.
-case $("$CC" -print-file-name=libc++.so) in */*)
+case $("${CC:-cc}" -print-file-name=libc++.so) in */*)
     export CXXSTDLIB=c++
 esac
 
@@ -58,16 +71,20 @@ export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD=."
 
 export LDFLAGS="$LDFLAGS -Wl,-rpath=/usr/lib/firefox,--enable-new-dtags"
 export RUSTFLAGS="$RUSTFLAGS -Cdebuginfo=0"
+export RUSTFLAGS="$RUSTFLAGS -C target-feature=-crt-static"
 export MACH_USE_SYSTEM_PYTHON=1
 export MOZ_DEBUG_FLAGS=-g0
 export MOZBUILD_STATE_PATH="$PWD/state"
 export MOZ_NOSPAM=1
+export CARGO_BUILD_JOBS=4
 
 cat > .mozconfig << EOF
-ac_add_options --enable-default-toolkit=cairo-gtk3-wayland
+mk_add_options MOZ_PARALLEL_BUILD=4
+mk_add_options MOZ_MAKE_FLAGS="-j4"
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland-only
 ac_add_options --prefix=/usr
 ac_add_options --libdir=/usr/lib
-ac_add_options --enable-alsa
+ac_add_options --enable-audio-backends=alsa
 ac_add_options --enable-strip
 ac_add_options --enable-release
 ac_add_options --enable-rust-simd
@@ -77,15 +94,16 @@ ac_add_options --enable-application=browser
 ac_add_options --enable-optimize="${CFLAGS:-} -w"
 ac_add_options --with-system-libvpx
 ac_add_options --with-system-ffi
-ac_add_options --with-system-png
+ac_add_options --without-system-png
 ac_add_options --with-system-jpeg
 ac_add_options --with-system-zlib
 ac_add_options --with-system-pixman
 ac_add_options --without-system-nss
 ac_add_options --without-system-nspr
 ac_add_options --disable-eme
+ac_add_options --without-wasm-sandboxed-libraries
 ac_add_options --disable-dbus
-ac_add_options --disable-gold
+ac_add_options --enable-linker=bfd
 ac_add_options --disable-tests
 ac_add_options --disable-vtune
 ac_add_options --disable-updater
@@ -95,13 +113,162 @@ ac_add_options --disable-callgrind
 ac_add_options --disable-profiling
 ac_add_options --disable-necko-wifi
 ac_add_options --disable-crashreporter
-ac_add_options --disable-pulseaudio
 ac_add_options --disable-accessibility
 ac_add_options --disable-debug
 ac_add_options --disable-debug-symbols
 ac_add_options --disable-parental-controls
 ac_add_options --disable-system-extension-dirs
 EOF
+
+# musl's sys/prctl.h conflicts with the kernel UAPI header; the affected
+# sources only need PR_SET_NAME/PR_SET_PTRACER, which sys/prctl.h provides.
+sed -i '/#include <linux\/prctl.h>/d' \
+    third_party/libwebrtc/rtc_base/platform_thread_types.cc \
+    toolkit/crashreporter/breakpad-client/linux/crash_generation/crash_generation_client.cc
+
+# Disable the legacy X11 remote server/client when building Wayland-only
+# without DBus.
+python3 - <<'PYREMOTE'
+from pathlib import Path
+
+p = Path("toolkit/components/remote/moz.build")
+s = p.read_text()
+old = """        EXPORTS += [
+            "nsUnixRemoteServer.h",
+            "RemoteUtils.h",
+        ]
+        CXXFLAGS += CONFIG["MOZ_DBUS_CFLAGS"]
+    else:
+        SOURCES += [
+            "nsGTKRemoteServer.cpp",
+            "nsXRemoteClient.cpp",
+            "nsXRemoteServer.cpp",
+        ]
+
+        SOURCE_HEADERS += [
+            "nsGTKRemoteServer.h",
+            "nsXRemoteClient.h",
+            "nsXRemoteServer.h",
+        ]
+"""
+new = """        EXPORTS += [
+            "nsUnixRemoteServer.h",
+            "RemoteUtils.h",
+        ]
+        CXXFLAGS += CONFIG["MOZ_DBUS_CFLAGS"]
+
+    if CONFIG["MOZ_X11"]:
+        SOURCES += [
+            "nsGTKRemoteServer.cpp",
+            "nsXRemoteClient.cpp",
+            "nsXRemoteServer.cpp",
+        ]
+
+        SOURCE_HEADERS += [
+            "nsGTKRemoteServer.h",
+            "nsXRemoteClient.h",
+            "nsXRemoteServer.h",
+        ]
+"""
+assert old in s, "remote moz.build block not found"
+p.write_text(s.replace(old, new, 1))
+
+p = Path("widget/gtk/BufferSurface.cpp")
+s = p.read_text()
+old = '#include "BufferSurface.h"\n'
+new = '#include "BufferSurface.h"\n\n#include "mozilla/WidgetUtilsGtk.h"\n'
+if old in s and 'mozilla/WidgetUtilsGtk.h' not in s:
+    p.write_text(s.replace(old, new, 1))
+
+p = Path("toolkit/components/remote/nsRemoteService.cpp")
+s = p.read_text()
+old = """#  else
+#    include "nsGTKRemoteServer.h"
+#    include "nsXRemoteClient.h"
+#  endif
+"""
+new = """#  elif defined(MOZ_X11)
+#    include "nsGTKRemoteServer.h"
+#    include "nsXRemoteClient.h"
+#  endif
+"""
+assert old in s, "remote include block not found"
+s = s.replace(old, new, 1)
+old = """#  if defined(MOZ_ENABLE_DBUS)
+  client = std::make_unique<nsDBusRemoteClient>(mStartupToken);
+#  else
+  client = std::make_unique<nsXRemoteClient>(mStartupToken);
+#  endif
+"""
+new = """#  if defined(MOZ_ENABLE_DBUS)
+  client = std::make_unique<nsDBusRemoteClient>(mStartupToken);
+#  elif defined(MOZ_X11)
+  client = std::make_unique<nsXRemoteClient>(mStartupToken);
+#  else
+  return NS_ERROR_NOT_AVAILABLE;
+#  endif
+"""
+assert old in s, "remote client block not found"
+s = s.replace(old, new, 1)
+old = """#  if defined(MOZ_ENABLE_DBUS)
+  mRemoteServer = std::make_unique<nsDBusRemoteServer>();
+#  else
+  mRemoteServer = std::make_unique<nsGTKRemoteServer>();
+#  endif
+"""
+new = """#  if defined(MOZ_ENABLE_DBUS)
+  mRemoteServer = std::make_unique<nsDBusRemoteServer>();
+#  elif defined(MOZ_X11)
+  mRemoteServer = std::make_unique<nsGTKRemoteServer>();
+#  endif
+"""
+assert old in s, "remote server block not found"
+s = s.replace(old, new, 1)
+p.write_text(s)
+
+# Node is built without ICU, so patch build-time JS regexes that use Unicode
+# property escapes.
+for rel, reps in {
+    "third_party/node/node_modules/webpack/lib/cli.js": [
+        (r"/(\p{Uppercase_Letter}+|\p{Lowercase_Letter}|\d)(\p{Uppercase_Letter}+)/gu",
+         r"/([A-Z]+|[a-z]|\d)([A-Z]+)/gu"),
+        (r"/-?[^\p{Uppercase_Letter}\p{Lowercase_Letter}\d]+/gu",
+         r"/-?[^A-Za-z0-9]+/gu"),
+    ],
+    "third_party/node/node_modules/webpack/lib/util/conventions.js": [
+        (r"/\p{Lu}/u", r"/[A-Z]/"),
+        (r"/\p{Ll}/u", r"/[a-z]/"),
+        (r"/[_.\- ]+([\p{Alpha}\p{N}_]|$)/gu",
+         r"/[_.\- ]+([A-Za-z0-9_]|$)/gu"),
+        (r"/\d+([\p{Alpha}\p{N}_]|$)/gu",
+         r"/\d+([A-Za-z0-9_]|$)/gu"),
+    ],
+    "third_party/node/node_modules/webpack/lib/library/AssignLibraryPlugin.js": [
+        (r"/^[\p{L}\p{Nl}$_][\p{L}\p{Nl}$\p{Mn}\p{Mc}\p{Nd}\p{Pc}]*$/iu",
+         r"/^[A-Za-z_$][A-Za-z0-9_$]*$/iu"),
+    ],
+    "third_party/node/node_modules/webpack/lib/RuntimeTemplate.js": [
+        (r"/^[_\p{L}][_0-9\p{L}]*$/iu", r"/^[A-Za-z_][A-Za-z0-9_]*$/iu"),
+        (r"/^(?:[_\p{L}][_0-9\p{L}]*)?\(.*\)$/iu",
+         r"/^(?:[A-Za-z_][A-Za-z0-9_]*)?\(.*\)$/iu"),
+    ],
+    "third_party/node/node_modules/@discoveryjs/json-ext/src/stringify-stream.js": [
+        (r"/\p{Surrogate}/gu", r"/[\uD800-\uDFFF]/gu"),
+    ],
+    "third_party/node/node_modules/fast-uri/index.js": [
+        (r"/\P{ASCII}/u", r"/[^\x00-\x7F]/u"),
+    ],
+    "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClocksHelpers.mjs": [
+        (r'/[^\p{L}\p{N}+:]+/gu', r'/[^A-Za-z0-9+:]+/gu'),
+    ],
+}.items():
+    p = Path(rel)
+    s = p.read_text()
+    for old, new in reps:
+        if old in s:
+            s = s.replace(old, new)
+    p.write_text(s)
+PYREMOTE
 
 ./mach build
 ./mach install

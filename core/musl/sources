@@ -1,4 +1,7 @@
-https://www.musl-libc.org/releases/musl-VERSION.tar.gz
+https://git.musl-libc.org/cgit/musl/snapshot/musl-VERSION.tar.gz
+patch/CVE-2026-6042.patch patch
+patch/CVE-2026-40200.patch patch
+patch/CVE-2026-107891.patch patch
 files/cdefs.h
 files/queue.h
 files/tree.h

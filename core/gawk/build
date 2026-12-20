@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --disable-nls \
+    --without-mpfr \
+    --without-readline
+
+make
+make install
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/gawk"
+cp -f COPYING "$1/usr/share/licenses/gawk"

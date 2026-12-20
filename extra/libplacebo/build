@@ -1,0 +1,25 @@
+#!/bin/sh -e
+
+meson setup \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --buildtype=release \
+    -Ddemos=false \
+    -Dtests=false \
+    -Dbench=false \
+    -Dfuzz=false \
+    -Dvulkan=disabled \
+    -Dopengl=enabled \
+    -Dd3d11=disabled \
+    -Dglslang=disabled \
+    -Dshaderc=disabled \
+    -Dlcms=disabled \
+    -Ddovi=disabled \
+    -Dlibdovi=disabled \
+    -Dxxhash=disabled \
+    -Dunwind=disabled \
+    . output
+
+ninja -C output
+DESTDIR="$1" ninja -C output install

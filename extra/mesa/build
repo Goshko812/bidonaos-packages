@@ -1,28 +1,16 @@
 #!/bin/sh -e
 
-# Install python-mako which is solely needed for mesa
-# and thus contained in this build.
-{
-    cd mako
-
-    python3 setup.py build
-    python3 setup.py install \
-        --prefix=/usr \
-        --root="$PWD/dist"
-
-    # Use a glob to avoid having to figure out the Python
-    # version for the path below.
-    cd dist/usr/lib/python*/site-packages
-
-    # Set the PYTHONPATH so python knows where to find mako.
-    # The one liner simply appends the existing path and
-    # handles the case where an unset PYTHONPATH breaks
-    # python as it will only contain our new addition.
-    PYTHONPATH=$PWD:$(python -c "import sys; print(':'.join(sys.path))")
-
-    cd -; cd ..
-}
-export PYTHONPATH
+# Install the Python modules used by Mesa into a private staging directory.
+# They are pure-Python here; copying the package trees avoids needing
+# setuptools or network access during the build.
+site_rel=$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+site="$PWD/dist$site_rel"
+mkdir -p "$site"
+cp -a mako/mako "$site/"
+cp -a markupsafe/src/markupsafe "$site/"
+cp -a pyyaml/lib/yaml "$site/"
+cp -a packaging/src/packaging "$site/"
+export PYTHONPATH="$site"
 
 # Fix issues with musl and firefox.
 # https://bugs.freedesktop.org/show_bug.cgi?id=35268
@@ -34,7 +22,8 @@ mv -f _ meson.build
 # To prevent the need for users to fork the mesa package to add
 # libglvnd support, the below code checks for its availability
 # and enables it if present. ie: install glvnd, rebuild mesa.
-! bidonov l libglvnd >/dev/null 2>&1 || glvnd_enabled=true
+glvnd=disabled
+! bidonov l libglvnd >/dev/null 2>&1 || glvnd=enabled
 
 meson \
     --prefix=/usr \
@@ -46,9 +35,11 @@ meson \
     -Dplatforms=wayland \
     -Dglx=disabled \
     -Degl=enabled \
-    -Dvalgrind=false \
-    -Dzstd=false \
-    -Dglvnd="${glvnd_enabled:-false}" \
+    -Dvalgrind=disabled \
+    -Dzstd=disabled \
+    -Dgallium-drivers=i915,llvmpipe,nouveau,r300,r600,radeonsi,softpipe,svga,virgl,zink \
+    -Dvulkan-drivers= \
+    -Dglvnd="$glvnd" \
     . output
 
 ninja -C output

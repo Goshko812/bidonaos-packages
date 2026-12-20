@@ -1,0 +1,43 @@
+--- a/include/netlink/attr.h
++++ b/include/netlink/attr.h
+@@ -45,6 +45,7 @@
+ 	NLA_FLAG,	/**< Flag */
+ 	NLA_MSECS,	/**< Micro seconds (64bit) */
+ 	NLA_NESTED,	/**< Nested attributes */
++	NLA_S8,		/**< 8 bit signed integer */
+ 	__NLA_TYPE_MAX,
+ };
+ 
+@@ -274,6 +275,22 @@
+ }
+ 
+ /**
++ * Add 8 bit signed integer attribute to netlink message.
++ */
++static inline int nla_put_s8(struct nl_msg *msg, int attrtype, int8_t value)
++{
++	return nla_put(msg, attrtype, sizeof(int8_t), &value);
++}
++
++/**
++ * Return value of 8 bit signed integer attribute.
++ */
++static inline int8_t nla_get_s8(struct nlattr *nla)
++{
++	return *(int8_t *) nla_data(nla);
++}
++
++/**
+  * Add 16 bit integer attribute to netlink message.
+  * @arg msg		Netlink message.
+  * @arg attrtype	Attribute type.
+--- a/attr.c
++++ b/attr.c
+@@ -433,6 +433,7 @@
+ 
+ static uint16_t nla_attr_minlen[NLA_TYPE_MAX+1] = {
+ 	[NLA_U8]	= sizeof(uint8_t),
++	[NLA_S8]	= sizeof(int8_t),
+ 	[NLA_U16]	= sizeof(uint16_t),
+ 	[NLA_U32]	= sizeof(uint32_t),
+ 	[NLA_U64]	= sizeof(uint64_t),

@@ -35,14 +35,12 @@ build_harfbuzz() (
     ninja -C output install
 )
 
-# Point Freetype to the Harfbuzz files.
-export CFLAGS="$CFLAGS -I$DESTDIR/usr/include/harfbuzz"
-export CFLAGS="$CFLAGS -L$DESTDIR/usr/lib "
+# Point the build tools to libraries staged in DESTDIR.
+export CFLAGS="$CFLAGS -I$DESTDIR/usr/include/harfbuzz -L$DESTDIR/usr/lib"
+export CXXFLAGS="$CXXFLAGS -I$DESTDIR/usr/include/freetype2 -L$DESTDIR/usr/lib"
+export LDFLAGS="$LDFLAGS -L$DESTDIR/usr/lib -Wl,-rpath-link,$DESTDIR/usr/lib"
+export LIBRARY_PATH="$DESTDIR/usr/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
 export PKG_CONFIG_PATH="$DESTDIR/usr/lib/pkgconfig"
-
-# Point Harfbuzz to the Freetype files.
-export CXXFLAGS="$CXXFLAGS -I$DESTDIR/usr/include/freetype2"
-export CXXFLAGS="$CXXFLAGS -L$DESTDIR/usr/lib"
 
 build_freetype -Dharfbuzz=disabled
 build_harfbuzz

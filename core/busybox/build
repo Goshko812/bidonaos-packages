@@ -69,3 +69,7 @@ for s in acpid crond syslogd mdev ntpd; do
 done
 
 cp -f mdev.conf "$1/etc/mdev.conf"
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/busybox"
+cp -f LICENSE "$1/usr/share/licenses/busybox"

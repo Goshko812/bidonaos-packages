@@ -6,6 +6,8 @@ patches/print-unicode.patch patch
 patches/unzip-usage-no-error.patch patch
 patches/init-use-baseinit.patch patch
 patches/fix-UB.patch patch-clang
+patches/CVE-2026-136411.patch patch
+patches/tc-nocbq-uapi.patch patch
 files/.config
 files/.config-suid
 files/acpid.run

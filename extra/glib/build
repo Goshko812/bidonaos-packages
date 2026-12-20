@@ -17,10 +17,10 @@ mv -f _ meson.build
 meson \
     --prefix=/usr \
     -Dlibmount=disabled \
+    -Dlibelf=disabled \
     -Dinstalled_tests=false \
     -Ddefault_library=both \
     -Dman=false \
-    -Dfam=false \
     . build
 
 ninja -C build

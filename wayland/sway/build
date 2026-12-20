@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+# Older sway code triggers newer compiler diagnostics under -Werror.
+export CFLAGS="$CFLAGS -Wno-error"
+
 patch -p1 < no-evdev.patch
 patch -p1 < llvm-13.patch
 

@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --enable-unicode \
+    --enable-pcre2-16 \
+    --enable-pcre2-32
+
+make
+make install
+
+rm -rf "$1/usr/share/doc"

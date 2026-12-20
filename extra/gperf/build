@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr
+
+make
+make install
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/gperf"
+cp -f COPYING "$1/usr/share/licenses/gperf"

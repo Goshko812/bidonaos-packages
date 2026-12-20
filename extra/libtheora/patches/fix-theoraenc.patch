@@ -1,13 +1,12 @@
-diff --git a/lib/Makefile.in b/lib/Makefile.in
-index f26ccdc..666f79d 100644
 --- a/lib/Makefile.in
 +++ b/lib/Makefile.in
-@@ -310,7 +310,7 @@ libtheoraenc_la_SOURCES = \
- 
- libtheoraenc_la_LDFLAGS = \
-   -version-info @THENC_LIB_CURRENT@:@THENC_LIB_REVISION@:@THENC_LIB_AGE@ \
--  @THEORAENC_LDFLAGS@ $(OGG_LIBS)
-+  -ltheoradec @THEORAENC_LDFLAGS@ $(OGG_LIBS)
- 
- 
- libtheora_la_SOURCES = \
+@@ -206,7 +206,8 @@
+ 	$(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=link $(CCLD) \
+ 	$(AM_CFLAGS) $(CFLAGS) $(libtheoradec_la_LDFLAGS) $(LDFLAGS) \
+ 	-o $@
+-libtheoraenc_la_LIBADD =
++libtheoraenc_la_LIBADD = libtheoradec.la
++libtheoraenc_la_DEPENDENCIES = libtheoradec.la
+ am__libtheoraenc_la_SOURCES_DIST = apiwrapper.c bitpack.c dequant.c \
+ 	fragment.c idct.c info.c internal.c state.c quant.c \
+ 	x86/x86cpu.c x86/mmxfrag.c x86/mmxidct.c x86/mmxstate.c \

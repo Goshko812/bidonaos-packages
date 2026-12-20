@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+# libnl-tiny is missing the signed 8-bit attribute helpers used by wpa_supplicant.
+(cd libnl && patch -p1 < ../libnl-s8.patch)
+
 # The wpa_supplicant package is built statically using
 # libnl-tiny which is a minimal version of libnl maintained
 # by OpenWRT.

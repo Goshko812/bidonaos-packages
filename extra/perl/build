@@ -1,5 +1,9 @@
 #!/bin/sh -e
 
+for patch in patch/*.patch; do
+    patch -p1 < "$patch"
+done
+
 export BUILD_ZLIB=0
 export BUILD_BZIP2=0
 export LDFLAGS="$LDFLAGS -pthread"
@@ -47,3 +51,7 @@ find "$1" -name \*.0 -type f -exec rm -f {} +
 
 # Fix permissions.
 find "$1/usr/lib" -type f -exec chmod 644 {} \;
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/perl"
+cp -f Artistic Copying "$1/usr/share/licenses/perl"

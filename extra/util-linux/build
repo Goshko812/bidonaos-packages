@@ -1,5 +1,37 @@
 #!/bin/sh -e
 
+# Build as C17 for compatibility with older embedded userspace code.
+export CFLAGS
+CFLAGS="$CFLAGS -std=gnu17 -Wno-implicit-function-declaration"
+
+# The errno/syscall header generators are bash scripts using here-strings,
+# while BidonaOS only ships a POSIX shell. Provide equivalent POSIX versions.
+cat > tools/all_errnos <<'EOF'
+#!/bin/sh
+set -e
+SED="$1"; shift
+OUTPUT="$1"; shift
+ERRNO_INCLUDES="
+#include <sys/errno.h>
+"
+printf '%s\n' "$ERRNO_INCLUDES" | "$@" -MD -MF "$OUTPUT.deps" -dM -E - \
+    | "$SED" -n -e 's/^[ \t]*#define[ \t]*E\([^ ]*\).*$/UL_ERRNO("E\1", E\1)/p' \
+    | sort > "$OUTPUT"
+EOF
+cat > tools/all_syscalls <<'EOF'
+#!/bin/sh
+set -e
+SED="$1"; shift
+OUTPUT="$1"; shift
+SYSCALL_INCLUDES="
+#include <sys/syscall.h>
+"
+printf '%s\n' "$SYSCALL_INCLUDES" | "$@" -MD -MF "$OUTPUT.deps" -dM -E - \
+    | "$SED" -n -e 's/^#define __NR_\([^ ]*\).*$/UL_SYSCALL("\1", __NR_\1)/p' \
+    | sort > "$OUTPUT"
+EOF
+chmod +x tools/all_errnos tools/all_syscalls
+
 ./configure \
     --prefix=/usr \
     --localstatedir=/var \

@@ -1,5 +1,9 @@
 #!/bin/sh -e
 
+# dhcpcd 9.4.1 predates GCC 16's C23 default; build it as C17.
+export CFLAGS
+CFLAGS="$CFLAGS -std=gnu17 -Wno-implicit-function-declaration"
+
 ./configure \
     --prefix=/usr \
     --sbindir=/usr/bin \

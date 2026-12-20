@@ -22,7 +22,11 @@ EOF
     ac_cv_snprintf_returns_bogus=no \
     ac_cv_fread_reads_directories=yes
 
-make LIBS="$(curl-config --static-libs) libgit.a xdiff/lib.a -lz"
-make install
+make NO_RUST=YesPlease LIBS="$(curl-config --static-libs) libgit.a -lz"
+make NO_RUST=YesPlease install
 
 cp -Rf man "$1/usr/share/man"
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/git"
+cp -f COPYING LGPL-2.1 "$1/usr/share/licenses/git"

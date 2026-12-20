@@ -1,9 +1,12 @@
 #!/bin/sh -e
 
-python setup.py build
-python setup.py install \
-    --root="$1" \
-    --optimize=1 \
-    --skip-build
+# Python's ensurepip no longer bundles setuptools, so install Meson's Python
+# package directly rather than relying on setup.py/pip build isolation.
+pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+site="$1/usr/lib/python$pyver/site-packages"
 
-rm -rf "$1/usr/share/polkit-1"
+mkdir -p "$site" "$1/usr/bin" "$1/usr/share/man/man1"
+cp -R mesonbuild "$site/"
+cp -f meson.py "$1/usr/bin/meson"
+chmod +x "$1/usr/bin/meson"
+cp -f man/meson.1 "$1/usr/share/man/man1/"

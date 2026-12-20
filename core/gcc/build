@@ -10,19 +10,18 @@ mv -f _ gcc/gcc/config/i386/t-linux64
 sed 's/lib64/lib/' gcc/gcc/config/i386/linux64.h > _
 mv -f _ gcc/gcc/config/i386/linux64.h
 
+# Keep the out-of-line definition consistent with the header's C++ standard
+# compatibility macro, which avoids a removed dynamic exception specification.
+sed -i 's/_M_get(size_t __sz) throw(std::bad_alloc)/_M_get(size_t __sz) _GLIBCXX_THROW(std::bad_alloc)/' \
+    gcc/libstdc++-v3/src/c++98/bitmap_allocator.cc
+sed -i '/  template basic_ios<char>::operator void\*() const;/i #if __cplusplus < 201103L' \
+    gcc/libstdc++-v3/src/c++98/ios_locale.cc
+sed -i '/  template basic_ios<wchar_t>::operator void\*() const;/a #endif' \
+    gcc/libstdc++-v3/src/c++98/ios_locale.cc
+
 # Build must happen outside of gcc source.
 mkdir -p gcc-build
 cd gcc-build
-
-# Grab the system's GCC version.
-IFS=. read -r gcc_version _ 2>/dev/null \
-    < "$BIDONOV_ROOT/var/db/bidonov/installed/gcc/version" || gcc_version=null
-
-# Skip the bootstrap process if we are able.
-case $2 in "$gcc_version"*)
-    printf '%s\n' "Minor version difference, disabling bootstrap."
-    bootstrap=--disable-bootstrap
-esac
 
 ../gcc/configure \
     libat_cv_have_ifunc=no \
@@ -52,10 +51,17 @@ esac
     --with-zstd=no \
     --with-system-zlib \
     --build=x86_64-pc-linux-musl \
-    "${bootstrap:---enable-bootstrap}"
+    --disable-bootstrap
 
-make
-make install
+make all-gcc
+./gcc/xgcc -### -shared-libgcc -B./gcc -nostdinc++ \
+    -std=gnu++98 -fno-implicit-templates -Wall -Wextra \
+    -Wwrite-strings -Wcast-qual -Wabi=19 \
+    -x c++ -c /dev/null
+./gcc/xgcc -B./gcc -std=gnu++98 -dM -E -x c++ /dev/null | grep -Fx '#define __cplusplus 199711L'
+
+make CXXFLAGS_FOR_TARGET="$CXXFLAGS"
+make CXXFLAGS_FOR_TARGET="$CXXFLAGS" install
 
 # Save 35MB.
 find "$1" -name libgtkpeer.a  -exec rm -f {} +
@@ -72,3 +78,7 @@ cp -f ../c99 "$1/usr/bin"
     ln -s "/usr/lib/gcc/x86_64-pc-linux-musl/$2/liblto_plugin.so" \
           "$1/usr/lib/bfd-plugins/liblto_plugin.so"
 }
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/gcc"
+cp -f COPYING COPYING3 COPYING3.LIB COPYING.LIB COPYING.RUNTIME "$1/usr/share/licenses/gcc"

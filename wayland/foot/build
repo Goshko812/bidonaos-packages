@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+# Older foot code triggers newer compiler diagnostics under -Werror.
+export CFLAGS="$CFLAGS -Wno-error"
+
 meson \
     --prefix=/usr \
     --buildtype=release \

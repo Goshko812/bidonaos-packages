@@ -1,0 +1,16 @@
+musl does not provide a separate fallocate64() on 64-bit systems; fallocate()
+already takes a 64-bit offset. Fall back to fallocate() when fallocate64() is
+unavailable.
+
+--- a/misc/e4defrag.c
++++ b/misc/e4defrag.c
+@@ -197,5 +197,9 @@
+ 
+ #ifndef HAVE_FALLOCATE64
++#ifdef HAVE_FALLOCATE
++#define fallocate64 fallocate
++#else
+ #error fallocate64 not available!
++#endif
+ #endif /* ! HAVE_FALLOCATE64 */
+ 

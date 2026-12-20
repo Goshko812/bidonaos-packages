@@ -1,6 +1,8 @@
 #!/bin/sh -e
 
-./configure \
-    --prefix=/usr
+meson \
+    --prefix=/usr \
+    . output
 
-make install
+ninja -C output
+DESTDIR="$1" ninja -C output install

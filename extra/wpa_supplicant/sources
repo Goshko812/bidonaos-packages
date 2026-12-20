@@ -1,4 +1,5 @@
 https://w1.fi/releases/wpa_supplicant-VERSION.tar.gz
-https://github.com/sabotage-linux/libnl-tiny/archive/4225e93bec5304abee3386213213718367e54a93.tar.gz libnl
+https://github.com/sabotage-linux/libnl-tiny/archive/39ec78bb012edc2739c3d3d0058e4076411068b1.tar.gz libnl
+patches/libnl-s8.patch
 files/.config wpa_supplicant
 files/wpa_supplicant.run wpa_supplicant

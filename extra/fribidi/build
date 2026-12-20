@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+meson \
+    --prefix=/usr \
+    --buildtype=release \
+    -Ddocs=false \
+    -Dtests=false \
+    . output
+
+ninja -C output
+DESTDIR="$1" ninja -C output install
+
+# Install license files.
+mkdir -p "$1/usr/share/licenses/fribidi"
+cp -f COPYING "$1/usr/share/licenses/fribidi"

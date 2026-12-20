@@ -1,3 +1,9 @@
 https://ftp.gnu.org/gnu/binutils/binutils-VERSION.tar.xz
-patches/fix-fd-issue.patch
-patches/fix-empty-man.patch
+patches/CVE-2026-19548.patch patch
+patches/CVE-2026-90828.patch patch
+patches/CVE-2026-91781.patch patch
+patches/CVE-2026-91782-1.patch patch
+patches/CVE-2026-91782-2.patch patch
+patches/CVE-2026-91782-3.patch patch
+patches/CVE-2026-91782-4.patch patch
+patches/CVE-2026-91782-5.patch patch

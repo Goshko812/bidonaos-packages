@@ -18,12 +18,20 @@ done
 export CFLAGS
 CFLAGS=$(printf %s "$CFLAGS" | sed 's/-march=[^ ]*//g')
 
+# Keep GRUB's bare-metal images compatible with modern GCC/binutils:
+# build as C17 for older bundled gnulib code, disable CET/used-note
+# emission so .note.gnu.property cannot shift image layout when objcopy
+# strips it, and avoid cold-block partitioning placing .text.unlikely
+# fragments ahead of startup.S's _start.
+export CFLAGS
+CFLAGS="$CFLAGS -std=gnu17 -fcf-protection=none -fno-reorder-blocks-and-partition"
+
 # Force bfd linker to fix issues with alternative linkers. Mold does not yet
 # have full linker script support and I'm not certain that lld or gold have
 # ever worked to build Grub.
 {
     mkdir -p .bin
-    ln -s "$BIDONOV_ROOT/usr/bin/ld.bfd" .bin/ld
+    ln -sf "$BIDONOV_ROOT/usr/bin/ld.bfd" .bin/ld
     export PATH="$PWD/.bin:$PATH"
 
     # Strip '-B<path>mold' and '--ld-path=<path>mold' from CFLAGS.
@@ -46,8 +54,8 @@ build_grub() (
         --disable-grub-mount \
         "$@"
 
-    make
-    make install
+    make CCASFLAGS="-Wa,-mx86-used-note=no"
+    make CCASFLAGS="-Wa,-mx86-used-note=no" install
 )
 
 build_grub --with-platform=pc

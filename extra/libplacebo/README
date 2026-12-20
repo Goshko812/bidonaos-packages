@@ -1,0 +1,39 @@
+libplacebo
+________________________________________________________________________________
+
+libplacebo is a GPU-accelerated image processing library providing advanced
+video rendering, color management, tone mapping, and shader generation. It is
+used by mpv and other media applications. [0]
+
+Upstream: https://code.videolan.org/videolan/libplacebo
+
+
+[000] Index
+________________________________________________________________________________
+
+* Installation ........................................................... [001]
+* Usage .................................................................. [002]
+* References ............................................................. [003]
+
+
+[001] Installation
+________________________________________________________________________________
+
++------------------------------------------------------------------------------+
+|                                                                              |
+|  $ bidonov b libplacebo                                                      |
+|                                                                              |
++------------------------------------------------------------------------------+
+
+
+[002] Usage
+________________________________________________________________________________
+
+No documentation is currently provided with the package, refer to online
+documentation for the time being.
+
+
+[003] References
+________________________________________________________________________________
+
+[0] https://code.videolan.org/videolan/libplacebo

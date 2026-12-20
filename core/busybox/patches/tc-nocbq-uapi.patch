@@ -1,0 +1,29 @@
+Subject: [PATCH] tc: build without kernel CBQ UAPI
+
+Linux 6.18 removed the CBQ qdisc UAPI from linux/pkt_sched.h. BusyBox
+1.38.0's tc applet unconditionally references TCA_CBQ_* and struct
+tc_cbq_* in cbq_print_opt(), so builds fail against 6.18+ headers.
+Guard the CBQ option decoder with #ifdef TCA_CBQ_MAX.
+
+Upstream-Status: Backport [local compatibility fix for Linux 6.18 headers]
+
+--- a/networking/tc.c	2026-12-18 11:24:13.106185707 +0200
++++ b/networking/tc.c	2026-12-18 11:24:13.126063452 +0200
+@@ -233,6 +233,7 @@
+ #endif
+ static int cbq_print_opt(struct rtattr *opt)
+ {
++#ifdef TCA_CBQ_MAX
+ 	struct rtattr *tb[TCA_CBQ_MAX+1];
+ 	struct tc_ratespec *r = NULL;
+ 	struct tc_cbq_lssopt *lss = NULL;
+@@ -320,6 +321,9 @@
+ 		}
+ 	}
+  done:
++#else
++	(void)opt;
++#endif
+ 	return 0;
+ }
+ 

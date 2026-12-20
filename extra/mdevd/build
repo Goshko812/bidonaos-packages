@@ -18,7 +18,7 @@ mkdir -p junk
     --enable-static-libc \
     --disable-shared \
     --with-sysdeps="$PWD/junk/usr/lib/skalibs/sysdeps" \
-    --with-lib="$PWD/junk/usr/lib/skalibs" \
+    --with-lib="$PWD/junk/usr/lib" \
     --with-include="$PWD/junk/usr/include"
 
 make

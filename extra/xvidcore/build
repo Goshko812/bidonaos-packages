@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+# Older sources still typedef bool, which is invalid in C23 mode.
+export CFLAGS="$CFLAGS -std=gnu17"
+
 cd build/generic
 
 ./configure \

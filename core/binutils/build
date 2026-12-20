@@ -1,11 +1,12 @@
 #!/bin/sh -e
 
-patch -p1 < fix-fd-issue.patch
+for patch in patch/*.patch; do
+    patch -p1 < "$patch"
+done
 
 # Latest binutils tarball has falsely generated (empty) manual pages.
 # Generating them requires perl. Temporary fix until next release.
 ! bidonov l perl || {
-    patch -p1 < fix-empty-man.patch
     rm -f binutils/doc/*.1 ld/ld.1 gas/doc/as.1 gprof/gprof.1
 }
 
@@ -38,5 +39,8 @@ export PATH="$PATH:$PWD"
 make configure-host
 make tooldir=/usr
 make tooldir=/usr install
+
+mkdir -p "$1/usr/share/licenses/binutils"
+cp -f COPYING COPYING.LIB COPYING3 COPYING3.LIB "$1/usr/share/licenses/binutils"
 
 ln -sf ld.bfd "$1/usr/bin/ld"

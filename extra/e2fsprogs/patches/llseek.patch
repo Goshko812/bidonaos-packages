@@ -1,0 +1,14 @@
+Fix 64-bit blkid builds: my_llseek is the name used by blkid_llseek(), so
+define it to lseek when off_t is already wide enough. GCC 15+ rejects the
+resulting implicit function declaration by default.
+
+--- a/lib/blkid/llseek.c
++++ b/lib/blkid/llseek.c
+@@ -53,6 +53,6 @@
+ #if SIZEOF_LONG == SIZEOF_LONG_LONG
+ 
+-#define llseek lseek
++#define my_llseek lseek
+ 
+ #else /* SIZEOF_LONG != SIZEOF_LONG_LONG */
+ 

@@ -1,1 +1,8 @@
 https://www.cpan.org/src/MAJOR.0/perl-VERSION.tar.xz
+patches/CVE-2026-148636.patch patch
+patches/CVE-2026-15534_p1.patch patch
+patches/CVE-2026-15534_p2.patch patch
+patches/CVE-2026-82560_p1.patch patch
+patches/CVE-2026-82560_p2.patch patch
+patches/File-Path-2.23.patch patch
+patches/Module-Load-0.40.patch patch

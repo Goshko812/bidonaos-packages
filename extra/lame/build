@@ -9,6 +9,7 @@ mv -f _ doc/Makefile.in
     ac_cv_lib_curses_initscr=no \
     --prefix=/usr \
     --enable-shared \
+    --disable-decoder \
     --disable-gtktest
 
 make

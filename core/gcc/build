@@ -81,4 +81,4 @@ cp -f ../c99 "$1/usr/bin"
 
 # Install license files.
 mkdir -p "$1/usr/share/licenses/gcc"
-cp -f COPYING COPYING3 COPYING3.LIB COPYING.LIB COPYING.RUNTIME "$1/usr/share/licenses/gcc"
+cp -f ../gcc/COPYING ../gcc/COPYING3 ../gcc/COPYING3.LIB ../gcc/COPYING.LIB ../gcc/COPYING.RUNTIME "$1/usr/share/licenses/gcc"

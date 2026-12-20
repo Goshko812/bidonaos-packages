@@ -26,6 +26,12 @@ CFLAGS=$(printf %s "$CFLAGS" | sed 's/-march=[^ ]*//g')
 export CFLAGS
 CFLAGS="$CFLAGS -std=gnu17 -fcf-protection=none -fno-reorder-blocks-and-partition"
 
+# Binutils 2.47 accepts --image-base for ELF targets, but it places the
+# first section after the ELF headers instead of at the requested address.
+# Force GRUB's configure probe to fall back to -Ttext, which provides the
+# fixed link address GRUB's bare-metal images expect.
+export ax_cv_check_ldflags___Wl___image_base_0x400000=no
+
 # Force bfd linker to fix issues with alternative linkers. Mold does not yet
 # have full linker script support and I'm not certain that lld or gold have
 # ever worked to build Grub.

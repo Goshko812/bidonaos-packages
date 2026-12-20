@@ -30,7 +30,7 @@ and filesystem support you will need later in the manual kernel build.
 
 Bootstrap archives are named `bidonov-chroot-VERSION.tar.xz` and are labelled
 as previews (for example, the tested preview is
-`bidonov-chroot-0.1.0-preview.3-binutils-backports.tar.xz`). Obtain the preview
+`bidonov-chroot-0.1.0-preview.4.tar.xz`). Obtain the preview
 archive, and any accompanying `.sha256` and detached `.asc` files, from the
 location provided with the preview. Publication and signing of refreshed
 previews are currently on hold; do not assume that an archive has been

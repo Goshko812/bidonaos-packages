@@ -4,7 +4,7 @@ Review date: 2026-12-21
 
 BidonaOS 0.1.0 review note (2026-12-21): this review covers the 0.1.0 bootstrap
 archive built from the release recipes. It contains the 20 base packages,
-including Binutils 2.47-2, OpenSSL 4.1.1-3 with bundled libretls 3.8.1, XZ
+including Binutils 2.47-2, OpenSSL 4.1.1-4 with bundled libretls 3.8.1, XZ
 5.8.5-2, Git 2.56.1-2, BusyBox 1.38.0-3, Perl 5.44.0-2, and musl 1.2.6-2.
 OpenSSL 4.1.1 was re-reviewed for this archive as documented below. Binutils
 2.47-2 remains the latest upstream release available at the review date, so
@@ -75,7 +75,7 @@ as vulnerable to the CVEs listed above. No fixed upstream Binutils release was
 available at the review date; the latest release in the upstream archives is
 still 2.47.
 
-## OpenSSL 4.1.1-3 and bundled libretls 3.8.1
+## OpenSSL 4.1.1-4 and bundled libretls 3.8.1
 
 OpenSSL 4.1.1 was released on 2026-12-01 as a security patch release in the
 current maintained 4.1 branch. It fixes 16 CVEs that affected 4.1.0 before
@@ -119,6 +119,9 @@ should be reviewed when updating it.
 - curl 8.24.0-3: disables legacy OpenSSL ENGINE code explicitly with
   `-DOPENSSL_NO_ENGINE`, matching OpenSSL 4.1.1, which removed engine support
   and no longer exports `ENGINE` symbols.
+- openssl 4.1.1-4: same upstream 4.1.1 sources and review as above; the
+  package revision makes the certificate-refresh hook honor `BIDONOV_ROOT` so
+  bootstrap stages populate `cert.pem` in the target root instead of the host.
 - pigz 2.8-1: upgraded from 2.6 because the 2.6 source archive is no longer
   published at the recipe URL; 2.8 is the current maintained upstream release.
 - XZ 5.8.5 and Git 2.56.1 were reviewed as current maintained releases

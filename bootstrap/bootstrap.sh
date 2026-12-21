@@ -227,10 +227,10 @@ EOF
 	done
 
 	if [ "$COMPRESS" = 1 ]; then
-		unshare -r tar --numeric-owner --owner=0 --group=0 \
+		unshare -r tar --numeric-owner \
 			-C "$TMPDIR/$STAGE2" -cJf "$OUTFILE" .
 	else
-		unshare -r tar --numeric-owner --owner=0 --group=0 \
+		unshare -r tar --numeric-owner \
 			-C "$TMPDIR/$STAGE2" -cf "$OUTFILE" .
 	fi
 

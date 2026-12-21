@@ -36,6 +36,8 @@ location provided with the preview. Publication and signing of refreshed
 previews are currently on hold; do not assume that an archive has been
 published or signed.
 
+The tested preview 4 archive has SHA-256
+`0452605a710c31c7613bed11ad873698d25d46b9fa7731025b7dc88b3cbee963`.
 Verify the checksum before extracting:
 
 ```sh

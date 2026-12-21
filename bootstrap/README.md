@@ -42,6 +42,13 @@ The script checks that the finished root contains `/etc/os-release`,
 it. Review the configuration and source licenses for every release, and keep
 the installed package database in the archive.
 
+Note: the `0.1.0-preview.4` preview archive was produced with the staging-root
+workflow below. The three-stage `bootstrap.sh` helper is retained from the
+upstream KISS tooling; its unprivileged stage 1 and 2 builds run installed
+packages directly on the host rather than in a chroot, so hosts with absolute
+runtime library paths (for example a shared `libperl`) or different tar
+ownership behavior may require host-specific adjustments.
+
 ## Package an existing bootstrap root
 
 To package a staging root that was built separately, install the base packages

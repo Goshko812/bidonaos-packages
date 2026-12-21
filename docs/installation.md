@@ -1,17 +1,15 @@
-# Installing the BidonaOS bootstrap preview
+# Installing BidonaOS 0.1.0
 
-This guide describes installing a BidonaOS bootstrap preview from the live
+This guide describes installing the BidonaOS 0.1.0 bootstrap from the live
 CD/USB of another Linux distribution, following the same general workflow as
 the KISS installation guide. The bootstrap is a minimal chroot build
-environment, not a full installable operating system release. The Linux kernel
+environment, not a full installable operating system image. The Linux kernel
 is built and installed manually, and the bootloader, hardware setup, services,
 and users remain the system maintainer's responsibility.
 
-> **Preview warning:** BidonaOS bootstrap archives are previews. The current
-> preview uses Binutils 2.47 and must not be treated as a hardened environment
-> for untrusted object files. See [security.md](security.md) for the reviewed
-> advisories and limitations. Signing and publication of refreshed previews
-> remain on hold unless explicitly authorized.
+> **Security notice:** BidonaOS 0.1.0 uses Binutils 2.47 and must not be
+> treated as a hardened environment for untrusted object files. See
+> [security.md](security.md) for the reviewed advisories and limitations.
 
 You need root access, network connectivity, partition and filesystem tools,
 `tar`, `xz`, and a prepared `/etc/fstab` for the target system.
@@ -28,16 +26,13 @@ and filesystem support you will need later in the manual kernel build.
 
 ## Download and verify the bootstrap
 
-Bootstrap archives are named `bidonov-chroot-VERSION.tar.xz` and are labelled
-as previews (for example, the tested preview is
-`bidonov-chroot-0.1.0-preview.4.tar.xz`). Obtain the preview
-archive, and any accompanying `.sha256` and detached `.asc` files, from the
-location provided with the preview. Publication and signing of refreshed
-previews are currently on hold; do not assume that an archive has been
-published or signed.
+Bootstrap archives are named `bidonov-chroot-VERSION.tar.xz`; the 0.1.0
+release is `bidonov-chroot-0.1.0.tar.xz`. Obtain the archive, and its
+accompanying `.sha256` and detached `.asc` files, from the release location.
+Release archives are signed with the BidonaOS release key.
 
-The tested preview 4 archive has SHA-256
-`0452605a710c31c7613bed11ad873698d25d46b9fa7731025b7dc88b3cbee963`.
+The 0.1.0 archive has SHA-256
+`6adacc71427a320592037fe483b3d784bdd0ff4fd46c7146d279a9aa00a6b81d`.
 Verify the checksum before extracting:
 
 ```sh
@@ -45,9 +40,9 @@ sha256sum -c bidonov-chroot-VERSION.tar.xz.sha256
 ```
 
 The checksum detects corruption and verifies that the archive matches the
-published checksum. If a detached signature is supplied, import the BidonaOS
-release key and verify the archive as well. Check the key fingerprint against
-the independently published value before importing it:
+published checksum. Verify the detached signature as well. Check the
+BidonaOS release key fingerprint against the independently published value
+before importing it:
 
 ```text
 E0FC EB23 1232 4D2C DF86 B89D A562 1356 2113 9F2F
@@ -55,11 +50,11 @@ E0FC EB23 1232 4D2C DF86 B89D A562 1356 2113 9F2F
 
 ```sh
 gpg --import bidonaos-release-key.asc
-gpg --verify bidonov-chroot-VERSION.tar.xz.asc bidonov-chroot-VERSION.tar.xz
+gpg --verify bidonov-chroot-0.1.0.tar.xz.asc bidonov-chroot-0.1.0.tar.xz
 ```
 
-The signature authenticates the release when a signed archive is provided;
-the checksum detects corruption. Verify both when available.
+The signature authenticates the archive; the checksum detects corruption.
+Verify both.
 
 ## Extract the bootstrap and enter the chroot
 
@@ -358,4 +353,4 @@ session after the base system boots successfully.
 - Package manager and package system documentation.
 - Device management, service management, and hostname configuration.
 - [Bootstrap security review](security.md), including the Binutils 2.47 CVE
-  disclosures and preview limitations.
+  disclosures and limitations.

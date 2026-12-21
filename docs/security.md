@@ -1,11 +1,14 @@
 # Bootstrap security review
 
-Review date: 2026-12-18
+Review date: 2026-12-21
 
-Refresh note (2026-12-20): core and extra recipes were updated to current
-upstream releases for the preview install test. OpenSSL was updated from
-3.5.10 to 4.1.1 (with bundled libretls 3.8.1); Binutils remains 2.47 and the
-CVE disclosures in this review still apply to the preview archive.
+Preview 4 refresh note (2026-12-21): the refreshed `0.1.0-preview.4` bootstrap
+archive was built from the updated recipes and passed the clean-room install
+test. It contains the 20 base packages, including Binutils 2.47-2, OpenSSL
+4.1.1-3 with bundled libretls 3.8.1, XZ 5.8.5-2, Git 2.56.1-2, BusyBox
+1.38.0-3, Perl 5.44.0-2, and musl 1.2.6-2. OpenSSL 4.1.1 was re-reviewed for
+this archive as documented below. Binutils remains 2.47-2 and the CVE
+disclosures in this review continue to apply to preview 4.
 
 This review covers the base package set used for the BidonaOS bootstrap preview.
 The preview is a minimal chroot build environment, not a full installable
@@ -65,9 +68,39 @@ and x86-64 TLS run passed 29 tests. The candidate hardening has been removed
 rather than shipped as a purported fix.
 
 Do not treat this bootstrap preview as a hardened environment for arbitrary
-untrusted object files. The unsigned `0.1.0-preview.3` archive contains
+untrusted object files. The unsigned `0.1.0-preview.4` archive contains
 Binutils 2.47 and should be treated as vulnerable to the CVEs listed above.
 Signing and publication of a refreshed preview remain on hold.
+
+## OpenSSL 4.1.1-3 and bundled libretls 3.8.1
+
+OpenSSL 4.1.1 was released on 2026-12-01 as a security patch release in the
+current maintained 4.1 branch. It fixes 16 CVEs that affected 4.1.0 before
+4.1.1. The most severe are rated Moderate:
+
+- CVE-2026-120665: ECH server name verification bypass after
+  HelloRetryRequest; affects TLS clients configured to use ECH.
+- CVE-2026-120667: heap buffer overflow when re-encoding cached ASN.1 items
+  larger than `INT_MAX`.
+- CVE-2026-123780: unbounded memory growth in the ECH transcript buffer from
+  repeated ClientHellos; affects default TLS/DTLS server configurations.
+
+The other advisories fixed in 4.1.1 are rated Low. They cover AES-SIV and
+AES-GCM-SIV authentication handling, Suite B TLS 1.3 key-share processing,
+QUIC stream/fragment and connection-ID resource handling, QUIC retransmission
+and peer-detection handling, DANE NULL dereference handling, PEM
+`X509_INFO` stack cleanup, CMS EC group-order handling, and relative CRL
+distribution point verification. The OpenSSL 4.1 vulnerability page listed no
+security advisories published after the 2026-12-01 4.1.1 release as of this
+review date.
+
+The recipe builds OpenSSL 4.1.1 from the verified upstream release tarball
+using the shared-library `linux-x86_64` configuration with `no-unit-test` and
+without an external FIPS provider. It also builds bundled libretls 3.8.1
+against the system OpenSSL for libtls consumers; libretls is not covered by
+OpenSSL's advisory process and had no separate advisories recorded in the
+distribution trackers checked at the review date, so its upstream changes
+should be reviewed when updating it.
 
 ## Other bootstrap packages
 
@@ -82,15 +115,14 @@ Signing and publication of a refreshed preview remain on hold.
 - bzip2 1.0.8-2: includes the CVE-2026-42250 fix.
 - pigz 2.8-1: upgraded from 2.6 because the 2.6 source archive is no longer
   published at the recipe URL; 2.8 is the current maintained upstream release.
-- OpenSSL 3.5.10, XZ 5.8.5, and Git 2.56.1 were reviewed as current
-  maintained releases covering the advisories cited during this audit. The
-  recipe refresh updates OpenSSL to 4.1.1 (with bundled libretls 3.8.1), which
-  should be re-reviewed before any signed preview is published.
+- XZ 5.8.5 and Git 2.56.1 were reviewed as current maintained releases
+  covering the advisories cited during this audit. OpenSSL 4.1.1 and bundled
+  libretls 3.8.1 are reviewed above.
 
 ## License and notice review
 
-The staging root retains license and notice files under
-`/usr/share/licenses/<package>/` for every installed package:
+The preview 4 archive was checked and carries license and notice files under
+`/usr/share/licenses/<package>/` for all 20 installed base packages:
 
 - GNU toolchain and utilities: binutils, bison, flex, gcc, gawk, m4, make.
 - System/runtime libraries and tools: musl, zlib, busybox, bzip2, curl, git,

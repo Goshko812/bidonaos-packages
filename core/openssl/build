@@ -1,6 +1,6 @@
 #!/bin/sh -e
 
-./Configure \
+/usr/bin/perl Configure \
     --prefix=/usr \
     --openssldir=/etc/ssl \
     --libdir=lib \

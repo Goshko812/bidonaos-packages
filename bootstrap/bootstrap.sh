@@ -21,6 +21,8 @@ set -eu
 : "${BIDONOV_BOOTSTRAP_CXXFLAGS:=-march=x86-64 -mtune=generic -pipe -Os}"
 : "${BIDONOV_BOOTSTRAP_MAKEFLAGS:=-j$(nproc 2>/dev/null || printf 1)}"
 : "${BIDONOV_PROFILE:=minimal}"
+: "${TAR_OPTIONS:=--no-same-owner}"
+export TAR_OPTIONS
 
 case $BIDONOV_PROFILE in
 	 minimal|full) ;;
@@ -245,6 +247,7 @@ EOF
 			LOGNAME=root \
 			BIDONOV_PROMPT=0 \
 			BIDONOV_PROFILE="$BIDONOV_PROFILE" \
+			TAR_OPTIONS="$TAR_OPTIONS" \
 			AR="$AR" \
 			CC="$CC" \
 			CXX="$CXX" \

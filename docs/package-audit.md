@@ -8,12 +8,13 @@ Audit headline:
 - 3 recipes were still behind upstream and were updated during this audit: `core/git` 2.56.1 → 2.98.0, `extra/firefox` 162.0.1 → 162.0.2, `extra/man-pages` 6.20 → 6.21. All three source tarballs were downloaded and checked against the new SHA-256 entries via `bidonov download`; `git` and `man-pages` then built successfully in the clean chroot, while `firefox` was source-verified only.
 - 25 recipes were updated in the preceding post-0.1.0 pass, 9 dependency recipes were added, and 5 lightweight desktop recipes were added in the desktop follow-up; all of those passed build tests except `foot-pgo` (needs a live Wayland session). `wlroots` and `sway` also built successfully after adding the `libinput` 1.33 symbol-compatibility patch to `sway`.
 - The 5 lightweight desktop recipes added in the follow-up (`brightnessctl`, `nnn`, `swayidle`, `swaylock`, `wmenu`) were source-verified and passed clean-chroot builds; `nnn` needed a small patch to drop an unused `<fts.h>` include on musl.
+- For the 0.2.0 profile work, `glibc` 2.44, `libxcrypt` 4.5.2, `dbus` 1.16.6, and `pam` 1.7.4 were added as full-profile core recipes; profile scaffolding and single-source conditionals were added without changing minimal behavior.
 - No further version gaps were found in the other recipes. Legacy/rolling/snapshot exceptions are called out in the table.
 
 Status values:
 - **Current** — matches the latest upstream stable release (or latest upstream tag for tag-only projects).
 - **Updated** — was behind upstream and updated in the post-0.1.0 pass or during this audit.
-- **New** — recipe added in the post-0.1.0 updates (desktop additions or dependencies).
+- **New** — recipe added in the post-0.1.0 updates (desktop additions, profile additions, or dependencies).
 - **Rolling** — intentionally tracks upstream git master rather than a release.
 - **Updated (LTS policy)** — latest release in the intentionally tracked LTS branch, not latest overall stable.
 - **Legacy final** — final release of a discontinued/legacy upstream branch; newer major/parallel branches are noted where applicable.
@@ -34,16 +35,20 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | core | `busybox` | 1.38.0 | 1.38.0 | Current | https://busybox.net/downloads/ | Latest busybox.net release tarball is 1.38.0. |
 | core | `bzip2` | 1.0.8 | 1.0.8 | Current | https://sourceware.org/pub/bzip2/ | Latest sourceware release tarball is 1.0.8. |
 | core | `curl` | 8.24.0 | 8.24.0 | Current | https://curl.se/download/ | Latest curl.se release tarball is 8.24.0. |
+| core | `dbus` | 1.16.6 | 1.16.6 | New | https://gitlab.freedesktop.org/dbus/dbus/-/tags | Added for the full profile; latest upstream stable release is 1.16.6. |
 | core | `flex` | 2.7.24 | 2.7.24 | Current | https://github.com/westes/flex/tags | Latest upstream tag is v2.7.24. |
 | core | `gawk` | 5.4.2 | 5.4.2 | Current | https://ftp.gnu.org/gnu/gawk/ | Latest GNU release tarball is 5.4.2. |
 | core | `gcc` | 16.2.0 | 16.2.0 | Current | https://ftp.gnu.org/gnu/gcc/ | Latest official GCC release is 16.2.0. |
 | core | `git` | 2.98.0 | 2.98.0 | Updated | https://www.kernel.org/pub/software/scm/git/ | Updated from 2.56.1 to 2.98.0 during this audit; built successfully; upstream released 2.98.0 on 2026-12-21. |
+| core | `glibc` | 2.44 | 2.44 | New | https://ftp.gnu.org/gnu/glibc/ | Added as the C library for the full profile; latest upstream GNU release is 2.44. |
 | core | `grub` | 2.16 | 2.16 | Updated | https://gitlab.freedesktop.org/gnu-grub/grub/-/releases | Updated from 2.14 to 2.16; 2.18-rc2 is a pre-release, so 2.16 is latest stable. |
+| core | `libxcrypt` | 4.5.2 | 4.5.2 | New | https://github.com/besser82/libxcrypt/tags | Added for the full/glibc profile because glibc 2.44 removed libcrypt; latest upstream tag is v4.5.2. |
 | core | `linux-headers` | 6.18.70 | 6.18.70 (LTS; latest stable 7.3.10) | Updated (LTS policy) | https://www.kernel.org/releases.json | Updated to latest 6.18 LTS per approval; latest overall stable is 7.3.10. |
 | core | `m4` | 1.4.21 | 1.4.21 | Current | https://ftp.gnu.org/gnu/m4/ | Latest GNU release tarball is 1.4.21. |
 | core | `make` | 4.4.1 | 4.4.1 | Current | https://ftp.gnu.org/gnu/make/ | Latest GNU release tarball is 4.4.1. |
 | core | `musl` | 1.2.6 | 1.2.6 | Current | https://git.musl-libc.org/cgit/musl/refs/tags | Latest upstream tag is 1.2.6. |
 | core | `openssl` | 4.1.1 | 4.1.1 | Current | https://www.openssl.org/source/ | Latest upstream release tarball is 4.1.1. |
+| core | `pam` | 1.7.4 | 1.7.4 | New | https://github.com/linux-pam/linux-pam/tags | Added for the full profile; latest upstream tag is v1.7.4. |
 | core | `pigz` | 2.8 | 2.8 | Current | https://zlib.net/pigz/ | Latest upstream release tarball is 2.8. |
 | core | `xz` | 5.8.5 | 5.8.5 | Current | https://github.com/tukaani-project/xz/tags | Latest stable upstream tag is v5.8.5. |
 | core | `zlib` | 1.4 | 1.4 | Current | https://zlib.net/ | Latest upstream release tarball is 1.4. |
@@ -167,4 +172,4 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | wayland | `wmenu` | 0.2.0 | 0.2.0 | New | https://codeberg.org/adnano/wmenu/refs/tags | Added as minimal Wayland launcher and provides wmenu-run expected by Sway's default config; latest upstream tag is 0.2.0. |
 | wayland | `xkeyboard-config` | 2.49 | 2.49 | Updated | https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/tags | Updated from 2.48 to 2.49. |
 
-Total recipes: 140.
+Total recipes: 144.

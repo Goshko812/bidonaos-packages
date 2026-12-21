@@ -1,5 +1,15 @@
 #!/bin/sh -e
 
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+case "$BIDONOV_PROFILE" in
+    full) target=x86_64-pc-linux-gnu ;;
+    *)    target=x86_64-pc-linux-musl ;;
+esac
+
 # Make sure gmp is built with generic options.
 cp gcc/gmp/configfsf.guess gcc/gmp/config.guess
 cp gcc/gmp/configfsf.sub   gcc/gmp/config.sub
@@ -50,7 +60,7 @@ cd gcc-build
     --without-included-gettext \
     --with-zstd=no \
     --with-system-zlib \
-    --build=x86_64-pc-linux-musl \
+    --build="$target" \
     --disable-bootstrap
 
 make all-gcc
@@ -75,7 +85,7 @@ cp -f ../c99 "$1/usr/bin"
 {
     mkdir -p "$1/usr/lib/bfd-plugins"
 
-    ln -s "/usr/lib/gcc/x86_64-pc-linux-musl/$2/liblto_plugin.so" \
+    ln -s "/usr/lib/gcc/$target/$2/liblto_plugin.so" \
           "$1/usr/lib/bfd-plugins/liblto_plugin.so"
 }
 

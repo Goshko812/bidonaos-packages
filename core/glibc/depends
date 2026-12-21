@@ -1,0 +1,4 @@
+binutils
+bison   make
+gawk    make
+linux-headers

@@ -1,0 +1,28 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dlibdir=/usr/lib \
+    -Dsysconfdir=/etc \
+    -Dlocalstatedir=/var \
+    -Druntime_dir=/run \
+    -Dmessage_bus=true \
+    -Dselinux=disabled \
+    -Dapparmor=disabled \
+    -Dlibaudit=disabled \
+    -Dx11_autolaunch=disabled \
+    -Dmodular_tests=disabled \
+    -Dxml_docs=disabled \
+    -Ddoxygen_docs=disabled \
+    -Dducktype_docs=disabled \
+    -Dqt_help=disabled \
+    build
+
+ninja -C build
+ninja -C build install
+
+rm -rf \
+    "$1/usr/share/doc" \
+    "$1/usr/share/man"

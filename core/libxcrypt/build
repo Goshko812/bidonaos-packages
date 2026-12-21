@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --disable-werror
+
+make
+make DESTDIR="$1" install
+
+mkdir -p "$1/usr/share/licenses/libxcrypt"
+cp -f LICENSING COPYING.LIB "$1/usr/share/licenses/libxcrypt/"

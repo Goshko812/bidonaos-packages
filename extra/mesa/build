@@ -12,12 +12,19 @@ cp -a pyyaml/lib/yaml "$site/"
 cp -a packaging/src/packaging "$site/"
 export PYTHONPATH="$site"
 
-# Fix issues with musl and firefox.
-# https://bugs.freedesktop.org/show_bug.cgi?id=35268
-# https://github.com/mesa3d/mesa/commit/9f37c9903b87f86a533bfaffa72f0ecb285b02b2
-# https://gitlab.freedesktop.org/mesa/mesa/-/issues/966
-sed "/pre_args += '-DUSE_ELF_TLS'/d" meson.build > _
-mv -f _ meson.build
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    # Fix issues with musl and firefox.
+    # https://bugs.freedesktop.org/show_bug.cgi?id=35268
+    # https://github.com/mesa3d/mesa/commit/9f37c9903b87f86a533bfaffa72f0ecb285b02b2
+    # https://gitlab.freedesktop.org/mesa/mesa/-/issues/966
+    sed "/pre_args += '-DUSE_ELF_TLS'/d" meson.build > _
+    mv -f _ meson.build
+fi
 
 # To prevent the need for users to fork the mesa package to add
 # libglvnd support, the below code checks for its availability

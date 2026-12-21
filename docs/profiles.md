@@ -1,0 +1,75 @@
+# Build profiles
+
+BidonaOS keeps one recipe tree (`core/`, `extra/`, `wayland/`) and uses build
+profiles to select the libc/toolchain and package set for a bootstrap root.
+A profile is a build configuration, not a separate repository tree.
+
+## Profiles
+
+- **`minimal`**: musl + BusyBox + `baseinit`/runit applets, no D-Bus/systemd
+  (the 0.1.0-era setup; kept and maintained as an option).
+- **`full`**: glibc + systemd + D-Bus + normal Linux services (work in progress
+  for 0.2.0).
+
+Profile bootstrap configurations live in:
+
+```text
+profiles/minimal.conf
+profiles/full.conf
+```
+
+Build a profile archive with the same bootstrap script and recipe tree:
+
+```sh
+BIDONOV_BOOTSTRAP_CONF=profiles/minimal.conf \
+    ./bootstrap/bootstrap.sh bidonov-chroot-0.2.0-minimal.tar.xz
+
+BIDONOV_BOOTSTRAP_CONF=profiles/full.conf \
+    ./bootstrap/bootstrap.sh bidonov-chroot-0.2.0-full.tar.xz
+```
+
+`BIDONOV_PROFILE` is exported by `bootstrap/bootstrap.sh` for all build stages.
+The generated `/etc/bidonaos/profile` records the profile in the resulting root;
+build scripts read the environment first, then that file, and default to
+`minimal` when neither is present (which keeps existing 0.1.0 chroots working).
+
+## Single-source recipe conditionals
+
+Shared recipes must not be duplicated into profile-specific directories. When a
+recipe has libc-specific build flags, patches, or source choices, it reads the
+active profile and branches inside the same recipe. For example:
+
+```sh
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+case "$BIDONOV_PROFILE" in
+    full) target=x86_64-pc-linux-gnu ;;
+    *)    target=x86_64-pc-linux-musl ;;
+esac
+```
+
+Currently this is used for `core/gcc` (target triple and LTO plugin path),
+`extra/mesa` (musl-only ELF TLS workaround), `extra/libelf` (musl-only patch),
+and `extra/firefox` (musl-only `prctl.h` workaround). `core/glibc` intentionally
+refuses to build outside the `full` profile.
+
+The full profile currently adds the foundation packages `glibc`, `libxcrypt`,
+`dbus`, and `pam`; systemd and the remaining full desktop services are the next
+integration step. `extra/rust` still needs a profile-aware source/target split
+for full builds.
+
+Packages that are different software (for example `core/musl` vs `core/glibc`,
+or `core/baseinit` vs `core/systemd`) remain separate recipes in `core/`.
+
+## Bootstrap artifacts
+
+The minimal and full profiles need separate prebuilt bootstrap archives because
+each contains a toolchain and core rootfs built for a different libc. They are
+generated from the same recipes and bootstrap script; no recipe tree is
+duplicated.
+
+Do not mix packages built for different profiles in the same root filesystem.
+Choose the profile when installing/building the bootstrap root and stay on it.

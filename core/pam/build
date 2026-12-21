@@ -1,0 +1,31 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dlibdir=/usr/lib \
+    -Dsysconfdir=/etc \
+    -Dsbindir=/usr/bin \
+    -Dbuildtype=release \
+    -Di18n=disabled \
+    -Ddocs=disabled \
+    -Daudit=disabled \
+    -Deconf=disabled \
+    -Dlogind=disabled \
+    -Delogind=disabled \
+    -Dopenssl=disabled \
+    -Dpwaccess=disabled \
+    -Dselinux=disabled \
+    -Dnis=disabled \
+    -Dexamples=false \
+    -Dpam_userdb=disabled \
+    -Dpam_lastlog=disabled \
+    build
+
+ninja -C build
+ninja -C build install
+
+rm -rf \
+    "$1/usr/share/doc" \
+    "$1/usr/share/man"

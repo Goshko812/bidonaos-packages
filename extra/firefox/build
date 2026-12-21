@@ -120,11 +120,18 @@ ac_add_options --disable-parental-controls
 ac_add_options --disable-system-extension-dirs
 EOF
 
-# musl's sys/prctl.h conflicts with the kernel UAPI header; the affected
-# sources only need PR_SET_NAME/PR_SET_PTRACER, which sys/prctl.h provides.
-sed -i '/#include <linux\/prctl.h>/d' \
-    third_party/libwebrtc/rtc_base/platform_thread_types.cc \
-    toolkit/crashreporter/breakpad-client/linux/crash_generation/crash_generation_client.cc
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    # musl's sys/prctl.h conflicts with the kernel UAPI header; the affected
+    # sources only need PR_SET_NAME/PR_SET_PTRACER, which sys/prctl.h provides.
+    sed -i '/#include <linux\/prctl.h>/d' \
+        third_party/libwebrtc/rtc_base/platform_thread_types.cc \
+        toolkit/crashreporter/breakpad-client/linux/crash_generation/crash_generation_client.cc
+fi
 
 # Disable the legacy X11 remote server/client when building Wayland-only
 # without DBus.

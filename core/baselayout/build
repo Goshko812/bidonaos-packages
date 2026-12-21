@@ -63,6 +63,10 @@ chmod 600 \
     "$1/etc/crypttab" \
     "$1/etc/shadow"
 
+mkdir -p "$1/etc/bidonaos"
+printf 'BIDONOV_PROFILE=%s\n' "${BIDONOV_PROFILE:-minimal}" \
+    > "$1/etc/bidonaos/profile"
+
 rm -f "$1/etc/LICENSE"
 mkdir -p "$1/usr/share/licenses/baselayout"
 cp -f ./LICENSE "$1/usr/share/licenses/baselayout/LICENSE"

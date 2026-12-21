@@ -1,6 +1,13 @@
 #!/bin/sh -e
 
-patch -p1 < musl.patch
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    patch -p1 < musl.patch
+fi
 
 # Build sometimes forces -Werror.
 export CFLAGS="$CFLAGS -Wno-error"

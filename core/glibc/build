@@ -1,0 +1,51 @@
+#!/bin/sh -e
+
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+if [ "$BIDONOV_PROFILE" != full ]; then
+    echo "glibc is only part of the full profile; use musl for the minimal profile" >&2
+    exit 1
+fi
+
+mkdir -p glibc-build
+cd glibc-build
+
+../configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/lib \
+    --bindir=/usr/bin \
+    --sbindir=/usr/bin \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --enable-kernel=6.1 \
+    --disable-werror \
+    --disable-profile \
+    libc_cv_slibdir=/usr/lib \
+    libc_cv_rtlddir=/usr/lib
+
+make
+make DESTDIR="$1" install
+
+# Keep all installed paths under the merged-/usr layout.
+for dir in "$1/usr/sbin" "$1/sbin"; do
+    if [ -d "$dir" ]; then
+        mv "$dir"/* "$1/usr/bin/" 2>/dev/null || true
+        rmdir "$dir" 2>/dev/null || true
+    fi
+done
+if [ -d "$1/lib64" ]; then
+    mv "$1/lib64"/* "$1/usr/lib/" 2>/dev/null || true
+    rmdir "$1/lib64" 2>/dev/null || true
+fi
+
+rm -f "$1/etc/ld.so.cache"
+mkdir -p "$1/etc"
+cp -f ../nsswitch.conf "$1/etc/nsswitch.conf"
+cp -f ../ld.so.conf "$1/etc/ld.so.conf"
+
+mkdir -p "$1/usr/share/licenses/glibc"
+cp -f ../COPYINGv2 ../COPYINGv3 ../COPYING.LESSERv2 ../LICENSES "$1/usr/share/licenses/glibc/"

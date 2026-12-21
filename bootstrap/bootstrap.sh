@@ -20,6 +20,15 @@ set -eu
 : "${BIDONOV_BOOTSTRAP_CFLAGS:=-march=x86-64 -mtune=generic -pipe -Os}"
 : "${BIDONOV_BOOTSTRAP_CXXFLAGS:=-march=x86-64 -mtune=generic -pipe -Os}"
 : "${BIDONOV_BOOTSTRAP_MAKEFLAGS:=-j$(nproc 2>/dev/null || printf 1)}"
+: "${BIDONOV_PROFILE:=minimal}"
+
+case $BIDONOV_PROFILE in
+	 minimal|full) ;;
+	 *)
+		printf "Unsupported BIDONOV_PROFILE '%s' (expected minimal or full)\n" "$BIDONOV_PROFILE" >&2
+		exit 1
+	;;
+esac
 
 for cmd in bidonov bidonov-new bwrap unshare tar xz sha256sum; do
 	command -v "$cmd" >/dev/null 2>&1 || {
@@ -77,6 +86,7 @@ setenv() {
 
 	export BIDONOV_ROOT="$1"
 	export BIDONOV_PATH="$BIDONOV_BOOTSTRAP_PATH"
+	export BIDONOV_PROFILE
 
 	# Don't use the host binary cache, just its source cache.
 	XDG_CACHE_HOME="$(mktemp -d "$TMPDIR/cache.XXXXXX")"
@@ -92,6 +102,7 @@ BIDONOV_BOOTSTRAP_PACKAGES = $BIDONOV_BOOTSTRAP_PACKAGES
 BIDONOV_BOOTSTRAP_CFLAGS = $BIDONOV_BOOTSTRAP_CFLAGS
 BIDONOV_BOOTSTRAP_CXXFLAGS = $BIDONOV_BOOTSTRAP_CXXFLAGS
 BIDONOV_BOOTSTRAP_MAKEFLAGS = $BIDONOV_BOOTSTRAP_MAKEFLAGS
+BIDONOV_PROFILE = $BIDONOV_PROFILE
 
 OUTFILE = $OUTFILE
 EOF
@@ -233,6 +244,7 @@ EOF
 			USER=root \
 			LOGNAME=root \
 			BIDONOV_PROMPT=0 \
+			BIDONOV_PROFILE="$BIDONOV_PROFILE" \
 			AR="$AR" \
 			CC="$CC" \
 			CXX="$CXX" \

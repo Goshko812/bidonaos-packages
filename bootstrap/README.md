@@ -25,13 +25,19 @@ shared Perl library path) should match the packages being built. Both
 for preparing such a host. The source cache is reused from
 `${XDG_CACHE_HOME:-$HOME/.cache}/bidonov/sources`.
 
-Create a local configuration from the example and adjust the repository paths
-and build flags:
+Use one of the profile configurations in `profiles/` (or copy
+`bootstrap/conf.example` to `bootstrap/conf` and adjust paths/build flags):
 
 ```sh
-cp bootstrap/conf.example bootstrap/conf
-./bootstrap/bootstrap.sh
+BIDONOV_BOOTSTRAP_CONF=profiles/minimal.conf ./bootstrap/bootstrap.sh
+BIDONOV_BOOTSTRAP_CONF=profiles/full.conf    ./bootstrap/bootstrap.sh
 ```
+
+`BIDONOV_BOOTSTRAP_CONF` may also be set to `bootstrap/conf`. The selected
+profile is passed to recipes as `BIDONOV_PROFILE` and recorded in the finished
+root at `/etc/bidonaos/profile`. See `docs/profiles.md` for details. Minimal
+and full archives are built from the same recipe tree but separate bootstrap
+runs because they use different libcs.
 
 The default output is `bidonov-chroot-YY.MM.DD.tar.xz` in the current
 directory. Pass an explicit versioned path to choose the release name:

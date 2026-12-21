@@ -2,6 +2,10 @@
 # Copy this file to bootstrap/conf and edit the paths for your environment.
 #
 # The first package in BIDONOV_BOOTSTRAP_PACKAGES must be baselayout.
+# Prefer the tracked profile configs in profiles/; this example is for local
+# path/flag overrides. BIDONOV_PROFILE must be minimal or full.
+
+BIDONOV_PROFILE="minimal"
 
 BIDONOV_BOOTSTRAP_CFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
 BIDONOV_BOOTSTRAP_CXXFLAGS="-march=x86-64 -mtune=generic -pipe -O2"

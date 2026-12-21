@@ -1,0 +1,6 @@
+bison make
+flex  make
+libxcrypt
+linux-headers
+meson make
+pkgconf make

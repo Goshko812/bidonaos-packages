@@ -1,0 +1,42 @@
+glibc
+________________________________________________________________________________
+
+The GNU C Library (glibc), used by the full BidonaOS profile. [0]
+
+Upstream: https://www.gnu.org/software/libc/
+
+
+[000] Index
+________________________________________________________________________________
+
+* Installation ........................................................... [001]
+* Usage .................................................................. [002]
+* References ............................................................. [003]
+
+
+[001] Installation
+________________________________________________________________________________
+
++------------------------------------------------------------------------------+
+|                                                                              |
+|  $ bidonov b glibc                                                           |
+|                                                                              |
++------------------------------------------------------------------------------+
+
+glibc is the C library for the full profile. Do not install it in the minimal
+musl profile; the two libraries provide the same core runtime ABI and profiles
+must not be mixed in one installation.
+
+
+[002] Usage
+________________________________________________________________________________
+
+This package installs the runtime libraries, headers, dynamic loader, standard
+NSS configuration (`/etc/nsswitch.conf`), and ld.so configuration
+(`/etc/ld.so.conf`).
+
+
+[003] References
+________________________________________________________________________________
+
+[0] https://www.gnu.org/software/libc/

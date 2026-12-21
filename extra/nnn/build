@@ -1,0 +1,6 @@
+#!/bin/sh -e
+
+patch -p1 < no-fts-header.patch
+
+make PREFIX=/usr O_NOX11=1
+make PREFIX=/usr DESTDIR="$1" O_NOX11=1 install

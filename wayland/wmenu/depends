@@ -1,0 +1,8 @@
+cairo
+libxkbcommon
+meson   make
+pango
+pkgconf make
+scdoc   make
+wayland
+wayland-protocols make

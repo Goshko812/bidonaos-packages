@@ -334,7 +334,8 @@ export BIDONOV_PATH="$BIDONOV_PATH:/root/bidonaos-packages/wayland"
 Graphical packages are built from the recipes like any other package. Typical
 choices include:
 
-- Wayland compositor: `sway` (`bidonov build sway`)
+- Wayland compositor: `sway` (`bidonov build sway`, includes `swaybar`/`swaynag`)
+- Launcher: `wmenu`
 - Terminal emulator: `foot`
 - Web browser: `firefox`
 - Media player: `mpv`
@@ -343,6 +344,13 @@ choices include:
 - Clipboard manager: `wl-clipboard`
 - Screenshot tool: `grim`
 - Region selector: `slurp`
+- Idle/lock: `swayidle`, `swaylock`
+- Brightness: `brightnessctl`
+- File manager: `nnn`
+
+See [the lightweight Wayland desktop guide](desktop.md) for setup details and
+the deliberately excluded components (D-Bus-dependent notifications/portals,
+GUI network/Bluetooth applets, audio servers, and display managers).
 
 A Wayland session requires a working kernel graphics driver, Mesa, and the
 relevant compositor/terminal configuration. Configure and start the graphical

@@ -1,0 +1,8 @@
+cairo
+gdk-pixbuf
+libxkbcommon
+meson make
+pkgconf make
+scdoc make
+wayland
+wayland-protocols make

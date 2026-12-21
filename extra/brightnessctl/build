@@ -1,0 +1,8 @@
+#!/bin/sh -e
+
+make
+make PREFIX=/usr DESTDIR="$1" INSTALL_UDEV_RULES=0 install
+
+# mdevd does not consume udev rules; allow unprivileged brightness control.
+mkdir -p "$1/usr/share/licenses/brightnessctl"
+cp -f LICENSE "$1/usr/share/licenses/brightnessctl/"

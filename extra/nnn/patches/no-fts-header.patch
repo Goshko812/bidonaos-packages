@@ -1,0 +1,10 @@
+--- a/src/nnn.c
++++ b/src/nnn.c
+@@ -75,7 +75,6 @@
+ #include <dirent.h>
+ #include <errno.h>
+ #include <fcntl.h>
+-#include <fts.h>
+ #include <libgen.h>
+ #include <limits.h>
+ #ifndef NOLC

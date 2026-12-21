@@ -6,13 +6,14 @@ This audit checks every recipe in `core/`, `extra/`, and `wayland/` directly aga
 
 Audit headline:
 - 3 recipes were still behind upstream and were updated during this audit: `core/git` 2.56.1 → 2.98.0, `extra/firefox` 162.0.1 → 162.0.2, `extra/man-pages` 6.20 → 6.21. All three source tarballs were downloaded and checked against the new SHA-256 entries via `bidonov download`; `git` and `man-pages` then built successfully in the clean chroot, while `firefox` was source-verified only.
-- 25 recipes were updated in the preceding post-0.1.0 pass and 9 dependency recipes were added; all of those passed build tests except `foot-pgo` (needs a live Wayland session). `wlroots` and `sway` also built successfully after adding the `libinput` 1.33 symbol-compatibility patch to `sway`.
+- 25 recipes were updated in the preceding post-0.1.0 pass, 9 dependency recipes were added, and 5 lightweight desktop recipes were added in the desktop follow-up; all of those passed build tests except `foot-pgo` (needs a live Wayland session). `wlroots` and `sway` also built successfully after adding the `libinput` 1.33 symbol-compatibility patch to `sway`.
+- The 5 lightweight desktop recipes added in the follow-up (`brightnessctl`, `nnn`, `swayidle`, `swaylock`, `wmenu`) were source-verified and passed clean-chroot builds; `nnn` needed a small patch to drop an unused `<fts.h>` include on musl.
 - No further version gaps were found in the other recipes. Legacy/rolling/snapshot exceptions are called out in the table.
 
 Status values:
 - **Current** — matches the latest upstream stable release (or latest upstream tag for tag-only projects).
 - **Updated** — was behind upstream and updated in the post-0.1.0 pass or during this audit.
-- **New** — dependency added in the post-0.1.0 pass.
+- **New** — recipe added in the post-0.1.0 updates (desktop additions or dependencies).
 - **Rolling** — intentionally tracks upstream git master rather than a release.
 - **Updated (LTS policy)** — latest release in the intentionally tracked LTS branch, not latest overall stable.
 - **Legacy final** — final release of a discontinued/legacy upstream branch; newer major/parallel branches are noted where applicable.
@@ -51,6 +52,7 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | extra | `alsa-utils` | 1.2.16 | 1.2.16 | Current | https://www.alsa-project.org/files/pub/utils/ | Latest ALSA utils tarball is 1.2.16. |
 | extra | `atk` | 2.38.0 | 2.38.0 | Legacy final | https://download.gnome.org/sources/atk/2.38/ | LATEST-IS-2.38.0; final standalone ATK release, superseded upstream by at-spi2-core. |
 | extra | `bkeymaps` | 1.13 | 1.13 | Current | https://dev.alpinelinux.org/bkeymaps/ | Only/latest Alpine bkeymaps tarball is 1.13. |
+| extra | `brightnessctl` | 0.5.1 | 0.5.1 | New | https://github.com/Hummer12007/brightnessctl/tags | Added for lightweight desktop backlight control; latest upstream tag is 0.5.1; installed setuid root because udev rules are unused. |
 | extra | `bubblewrap` | 0.13.1 | 0.13.1 | Updated | https://github.com/containers/bubblewrap/tags | Updated from 0.11.2 to 0.13.1. |
 | extra | `cairo` | 1.18.6 | 1.18.6 | Current | https://cairographics.org/releases/ | Latest cairo release tarball is 1.18.6. |
 | extra | `cbindgen` | 0.29.4 | 0.29.4 | Current | https://github.com/mozilla/cbindgen/tags | Latest upstream tag is 0.29.4; vendored crate list is pinned per release. |
@@ -109,6 +111,7 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | extra | `mutt` | 2.5.0 | 2.5.0 | Current | https://ftp.osuosl.org/pub/mutt/ | Latest release tarball is 2.5.0. |
 | extra | `nasm` | 3.02 | 3.02 | Current | https://www.nasm.us/pub/nasm/releasebuilds/ | Latest release directory is 3.02. |
 | extra | `ncurses` | 6.6 | 6.6 | Current | https://invisible-mirror.net/archives/ncurses/ | Latest archive release tarball is 6.6. |
+| extra | `nnn` | 5.3 | 5.3 | New | https://github.com/jarun/nnn/tags | Added as lightweight terminal file manager; latest upstream tag is v5.3. |
 | extra | `nodejs` | 26.15.1 | 26.15.1 | Current | https://nodejs.org/download/release/index.json | Latest stable release is v26.15.1; v27 alpha builds are pre-release. |
 | extra | `opendoas` | 6.8.2 | 6.8.2 | Current | https://github.com/Duncaen/OpenDoas/tags | Latest upstream tag is v6.8.2. |
 | extra | `openresolv` | 3.17.4 | 3.17.4 | Current | https://github.com/NetworkConfiguration/openresolv/tags | Latest upstream tag is v3.17.4. |
@@ -152,6 +155,8 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | wayland | `pixman` | 0.46.4 | 0.46.4 | Updated | https://www.x.org/releases/individual/lib/ | Updated from 0.40.0 to 0.46.4; switched to meson build. |
 | wayland | `slurp` | 1.5.0 | 1.5.0 | Updated | https://github.com/emersion/slurp/tags | Updated from 1.3.2 to 1.5.0. |
 | wayland | `sway` | 1.12 | 1.12 | Updated | https://github.com/swaywm/sway/tags | Updated from 1.6.1 to 1.12; adds libinput 1.33 symbol-compatibility patch; sway-no-seat removed with approval; built successfully. |
+| wayland | `swayidle` | 1.9.1 | 1.9.1 | New | https://github.com/swaywm/swayidle/tags | Added for lightweight Sway idle management; latest upstream tag is v1.9.1. |
+| wayland | `swaylock` | 1.8.6 | 1.8.6 | New | https://github.com/swaywm/swaylock/tags | Added for lightweight Sway screen locking; latest upstream tag is v1.8.6; built without PAM using shadow auth. |
 | wayland | `tllist` | 1.1.0 | 1.1.0 | New | https://codeberg.org/dnkl/tllist/refs/tags | Added for fcft/foot/wbg; latest upstream tag is 1.1.0. |
 | wayland | `wayland` | 1.26.0 | 1.26.0 | Current | https://gitlab.freedesktop.org/wayland/wayland/-/tags | Latest upstream tag is 1.26.0. |
 | wayland | `wayland-protocols` | 1.50 | 1.50 | Current | https://gitlab.freedesktop.org/wayland/wayland-protocols/-/tags | Latest upstream tag is 1.50. |
@@ -159,6 +164,7 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | wayland | `wl-clipboard` | 2.3.0 | 2.3.0 | Updated | https://github.com/bugaevc/wl-clipboard/tags | Updated from old pinned commit to v2.3.0; kept per approval instead of wayclip. |
 | wayland | `wlroots` | 0.20.3 | 0.20.3 | Updated | https://gitlab.freedesktop.org/wlroots/wlroots/-/tags | Updated from 0.14.1 to 0.20.3; includes libinput 1.33 compatibility patch. |
 | wayland | `wlsunset` | 0.4.0 | 0.4.0 | Updated | https://git.sr.ht/~kennylevinsen/wlsunset/refs/tags | Updated from 0.2.0 to 0.4.0. |
+| wayland | `wmenu` | 0.2.0 | 0.2.0 | New | https://codeberg.org/adnano/wmenu/refs/tags | Added as minimal Wayland launcher and provides wmenu-run expected by Sway's default config; latest upstream tag is 0.2.0. |
 | wayland | `xkeyboard-config` | 2.49 | 2.49 | Updated | https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/tags | Updated from 2.48 to 2.49. |
 
-Total recipes: 135.
+Total recipes: 140.

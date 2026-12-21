@@ -1,0 +1,42 @@
+brightnessctl
+________________________________________________________________________________
+
+Command-line brightness control for Linux backlights. [0]
+
+Upstream: https://github.com/Hummer12007/brightnessctl
+
+
+[000] Index
+________________________________________________________________________________
+
+* Installation ........................................................... [001]
+* Usage .................................................................. [002]
+* References ............................................................. [003]
+
+
+[001] Installation
+________________________________________________________________________________
+
++------------------------------------------------------------------------------+
+|                                                                              |
+|  $ bidonov b brightnessctl                                                  |
+|                                                                              |
++------------------------------------------------------------------------------+
+
+The binary is installed setuid root (mode 4711) so it can write to backlight
+sysfs entries. Sway key binding example:
+
+    bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+    bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+
+[002] Usage
+________________________________________________________________________________
+
+Refer to brightnessctl(1).
+
+
+[003] References
+________________________________________________________________________________
+
+[0] https://github.com/Hummer12007/brightnessctl

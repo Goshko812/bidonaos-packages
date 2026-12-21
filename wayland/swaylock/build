@@ -1,0 +1,19 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dpam=disabled \
+    -Dgdk-pixbuf=enabled \
+    -Dzsh-completions=false \
+    -Dbash-completions=false \
+    output
+
+ninja -C output
+ninja -C output install
+
+# Authenticate against /etc/shadow without PAM.
+chmod u+s "$1/usr/bin/swaylock"
+
+rm -rf "$1/usr/share/doc"

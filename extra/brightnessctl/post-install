@@ -1,0 +1,4 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+chmod 4711 /usr/bin/brightnessctl

@@ -184,12 +184,19 @@ EOF
 	rm -f "$XDG_CACHE_HOME/bidonov/sources"
 
 	# Rebuild stage2 using itself.
-	# The source cache stays writable because git recipes fetch during rebuild.
+	# The source cache stays writable because git recipes fetch during rebuild,
+	# and the host resolver configuration is exposed inside the rebuilt root.
+	created_resolv=""
+	if [ ! -e "$TMPDIR/$STAGE2/etc/resolv.conf" ]; then
+		created_resolv=1
+	fi
+
 	"$BWRAP" \
 		--bind "$TMPDIR/$STAGE2" / \
 		--dev /dev \
 		--proc /proc \
 		--tmpfs /tmp \
+		--ro-bind /etc/resolv.conf /etc/resolv.conf \
 		--bind "$TMPDIR" "$TMPDIR" \
 		--bind "$XDG_CACHE_HOME" "$XDG_CACHE_HOME" \
 		--bind "$srcdir_real" "$XDG_CACHE_HOME/bidonov/sources" \
@@ -215,6 +222,10 @@ EOF
 			XDG_CACHE_HOME="$XDG_CACHE_HOME" \
 			PATH="$CHROOT_HACK_PATH:/usr/bin" \
 			/bin/sh /tmp/rebuild.sh
+
+	if [ "$created_resolv" = 1 ]; then
+		rm -f "$TMPDIR/$STAGE2/etc/resolv.conf"
+	fi
 
 	for path in \
 		usr/bin/bidonov \

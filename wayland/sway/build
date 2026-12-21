@@ -1,24 +1,16 @@
 #!/bin/sh -e
 
-# Older sway code triggers newer compiler diagnostics under -Werror.
-export CFLAGS="$CFLAGS -Wno-error"
+patch -p1 < libinput-1.33-symbols.patch
 
-patch -p1 < no-evdev.patch
-patch -p1 < llvm-13.patch
+export DESTDIR="$1"
 
-# Default background color.
-sed 's/0.25f, 0.25f, 0.25f/0.929, 0.870, 0.678/' \
-    sway/desktop/render.c > _
-mv -f _ sway/desktop/render.c
-
-meson \
-    --prefix=/usr \
+meson setup \
+    -Dprefix=/usr \
     -Ddefault-wallpaper=false \
     -Dzsh-completions=false \
     -Dbash-completions=false \
     -Dfish-completions=false \
-    -Dxwayland=disabled \
-    . build
+    build
 
 ninja -C build
 ninja -C build install

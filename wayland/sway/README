@@ -19,24 +19,15 @@ ________________________________________________________________________________
   * Setup Seat Management ................................................ [004]
   * Set XDG_RUNTIME_DIR .................................................. [005]
 * Usage .................................................................. [006]
-* Troubleshooting ........................................................ [007]
-* References ............................................................. [008]
+* References ............................................................. [007]
 
 
 [001] Installation
 ________________________________________________________________________________
 
-There are two flavors of Sway in the repositories.
-
-1. 'sway': Sway as upstream intended. Comes with all the bells and whistles
-   and requires use of the seatd daemon.
-
-2. 'sway-no-seat': Sway without the seatd daemon requirement. Instead, the
-   libseat library embeds the daemon.
-
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ bidonov b [sway|sway-no-seat]                                             |
+|  $ bidonov b sway                                                           |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -44,7 +35,7 @@ If the system has no fonts, installation of a font is also required.
 
 +------------------------------------------------------------------------------+
 |                                                                              |
-|  $ bidonov b ttf-croscore                                                       |
+|  $ bidonov b ttf-croscore                                                   |
 |                                                                              |
 +------------------------------------------------------------------------------+
 
@@ -66,11 +57,8 @@ ________________________________________________________________________________
 
 --[004] Setup Seat Management --------------------------------------------------
 
-  If using the 'sway package, the seatd daemon must be setup. Refer to the
-  documentation found here @/libseat
-
-  If using the 'sway-no-seat' package, there is no seatd daemon requirement.
-  Instead you must be the first to call DRMSetMaster. [1]
+  One must either have the seatd daemon running or launch sway with
+  'seatd-launch [args] sway [args]'. Refer also to @/libseat.
 
 
 --[005] Set XDG_RUNTIME_DIR ----------------------------------------------------
@@ -86,13 +74,7 @@ No documentation is currently provided with the package, refer to online
 documentation for the time being.
 
 
-[007] Troubleshooting
-________________________________________________________________________________
-
-
-
-[008] References
+[007] References
 ________________________________________________________________________________
 
 [0] https://en.wikipedia.org/wiki/Sway_(window_manager)
-[1] $/torvalds/linux/commit/45bc3d26c95a8fc63a7d8668ca9e57ef0883351c

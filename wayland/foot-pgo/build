@@ -1,7 +1,6 @@
 #!/bin/sh -e
 
-# Older foot code triggers newer compiler diagnostics under -Werror.
-export CFLAGS="$CFLAGS -Wno-error"
+export DESTDIR="$1"
 
 [ "$WAYLAND_DISPLAY" ] || {
     printf 'error: foot-pgo requires a running wayland session\n' >&2
@@ -23,22 +22,23 @@ esac
 mkdir -p bld/release
 cd bld/release
 
-meson \
-    --prefix=/usr \
-    --buildtype=release \
-    --force-fallback-for=fcft,tllist \
+meson setup \
+    -Dprefix=/usr \
+    -Dbuildtype=release \
     -Dime=false \
+    -Dwerror=false \
     ../..
 
 # Generate PGO data.
 {
     meson configure \
-        -Db_pgo=generate \
+        -Db_pgo=generate
 
     ninja
     ninja test
 
     # Required (gives some profiling data).
+    ./utils/xtgettcap
     ./footclient --version
 
     set -- \
@@ -57,6 +57,7 @@ meson \
 
     ./foot \
         --config=/dev/null \
+        --override tweak.grapheme-shaping=no \
         --term=xterm \
         sh -c "$* && cat .pgotmp"
 }

@@ -1,11 +1,11 @@
 #!/bin/sh -e
 
-: > completions/meson.build
-
-meson \
+meson setup \
     --prefix=/usr \
     --buildtype=release \
-    . output
+    -Dzshcompletiondir=no \
+    -Dfishcompletiondir=no \
+    output
 
 ninja -C output
 ninja -C output install

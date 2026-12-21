@@ -4,7 +4,7 @@ ________________________________________________________________________________
 eiwd is iNet Wireless Daemon (iwd) without dbus. This package only provides
 the iwd daemon and does not include any clients. Usage is config file based.
 
-Upstream: https://github.com/illiliti/eiwd
+Upstream: https://github.com/ioraff/eiwd
 
 
 [000] Index
@@ -145,6 +145,6 @@ ________________________________________________________________________________
 [010] References
 ________________________________________________________________________________
 
-[0] https://github.com/illiliti/eiwd
+[0] https://github.com/ioraff/eiwd
 [1] #/wiki/service-management
 

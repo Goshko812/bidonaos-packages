@@ -1,2 +1,3 @@
 libcap
 meson         make
+pkgconf make

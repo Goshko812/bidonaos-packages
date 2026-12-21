@@ -1,0 +1,6 @@
+libevdev
+________________________________________________________________________________
+
+Wrapper library for evdev devices.
+
+Upstream: https://www.freedesktop.org/wiki/Software/libevdev/

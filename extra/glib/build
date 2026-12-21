@@ -1,27 +1,21 @@
 #!/bin/sh -e
 
-# Remove 'libelf' dependency.
-sed 's/HAVE_LIBELF/HAVE_BIDONOV/' gio/meson.build > _
-mv -f _ gio/meson.build
+export DESTDIR="$1"
 
-# Remove 'util-linux' dependency.
-sed 's/libmount_dep.found()/false/' meson.build > _
-mv -f _ meson.build
-
-: > glib/tests/meson.build
-: > tests/meson.build
-: > gobject/tests/mesom.build
-: > gio/tests/meson.build
 : > fuzzing/meson.build
 
-meson \
-    --prefix=/usr \
+meson setup \
+    -Dprefix=/usr \
+    -Dlibexecdir=/usr/lib \
     -Dlibmount=disabled \
-    -Dlibelf=disabled \
     -Dinstalled_tests=false \
     -Ddefault_library=both \
     -Dman=false \
-    . build
+    -Dtests=false \
+    -Dlibelf=disabled \
+    -Dnls=disabled \
+    -Dsysprof=disabled \
+    build
 
 ninja -C build
 ninja -C build install

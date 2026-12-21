@@ -19,12 +19,10 @@ done
     --prefix=/usr \
     --enable-shared \
     --with-system-expat \
-    --with-system-ffi \
-    --with-ensurepip=yes \
-    --without-doc-strings
+    --with-ensurepip=yes
 
 make EXTRA_CFLAGS="$CFLAGS -DTHREAD_STACK_SIZE=0x100000"
-make install
+make DESTDIR="$1" install
 
 ln -s python3 "$1/usr/bin/python"
 ln -s pip3    "$1/usr/bin/pip"

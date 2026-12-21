@@ -16,28 +16,17 @@ done
 # Strip '-march' from 'CFLAGS' as per advice from upstream.
 # Fixes build fails on specific hardware.
 export CFLAGS
-CFLAGS=$(printf %s "$CFLAGS" | sed 's/-march=[^ ]*//g')
+CFLAGS=$(printf %s "$CFLAGS" | sed 's/-march=[^ ]*//g;s/-fcf-protection//g')
 
-# Keep GRUB's bare-metal images compatible with modern GCC/binutils:
-# build as C17 for older bundled gnulib code, disable CET/used-note
-# emission so .note.gnu.property cannot shift image layout when objcopy
-# strips it, and avoid cold-block partitioning placing .text.unlikely
-# fragments ahead of startup.S's _start.
-export CFLAGS
-CFLAGS="$CFLAGS -std=gnu17 -fcf-protection=none -fno-reorder-blocks-and-partition"
-
-# Binutils 2.47 accepts --image-base for ELF targets, but it places the
-# first section after the ELF headers instead of at the requested address.
-# Force GRUB's configure probe to fall back to -Ttext, which provides the
-# fixed link address GRUB's bare-metal images expect.
-export ax_cv_check_ldflags___Wl___image_base_0x400000=no
+pkg_dir=$1
 
 # Force bfd linker to fix issues with alternative linkers. Mold does not yet
 # have full linker script support and I'm not certain that lld or gold have
 # ever worked to build Grub.
 {
     mkdir -p .bin
-    ln -sf "$BIDONOV_ROOT/usr/bin/ld.bfd" .bin/ld
+    bfd_path=$(command -v ld.bfd)
+    ln -s "${bfd_path:?}" .bin/ld
     export PATH="$PWD/.bin:$PATH"
 
     # Strip '-B<path>mold' and '--ld-path=<path>mold' from CFLAGS.
@@ -48,6 +37,11 @@ export ax_cv_check_ldflags___Wl___image_base_0x400000=no
 
 build_grub() (
     cd "grub-${1##*=}"
+
+    patch -p1 < ../no-asorti.patch
+
+    # This file is missing from the release tarball.
+    touch grub-core/extra_deps.lst
 
     ./configure \
         HELP2MAN="$OLDPWD/help2man" \
@@ -60,8 +54,8 @@ build_grub() (
         --disable-grub-mount \
         "$@"
 
-    make CCASFLAGS="-Wa,-mx86-used-note=no"
-    make CCASFLAGS="-Wa,-mx86-used-note=no" install
+    make
+    make DESTDIR="$pkg_dir" install
 )
 
 build_grub --with-platform=pc

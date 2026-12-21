@@ -1,16 +1,16 @@
 #!/bin/sh -e
 
-# Older wlroots code triggers newer compiler diagnostics under -Werror.
-export CFLAGS="$CFLAGS -Wno-error"
+patch -p1 < libinput-1.33.patch
 
-meson \
-    --prefix=/usr \
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
     -Ddefault_library=both \
     -Dexamples=false \
     -Dxcb-errors=disabled \
-    -Dx11-backend=disabled \
     -Drenderers=gles2 \
-    . build
+    build
 
 ninja -C build
 ninja -C build install

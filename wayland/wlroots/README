@@ -4,7 +4,7 @@ ________________________________________________________________________________
 Pluggable, composable, unopinionated modules for building a Wayland compositor;
 or about 50,000 lines of code you were going to write anyway. [0]
 
-Upstream: https://github.com/swaywm/wlroots
+Upstream: https://gitlab.freedesktop.org/wlroots/wlroots
 
 
 [000] Index
@@ -36,5 +36,5 @@ documentation for the time being.
 [003] References
 ________________________________________________________________________________
 
-[0] https://github.com/swaywm/wlroots
+[0] https://gitlab.freedesktop.org/wlroots/wlroots
 

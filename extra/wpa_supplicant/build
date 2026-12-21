@@ -16,7 +16,7 @@ export CFLAGS="$CFLAGS -static -D_GNU_SOURCE -DLIBNL1_COMPAT"
 cd wpa_supplicant
 
 make LIBDIR=/usr/lib BINDIR=/usr/bin DRV_LIBS="$CFLAGS"
-make LIBDIR=/usr/lib BINDIR=/usr/bin install
+make LIBDIR=/usr/lib BINDIR=/usr/bin DESTDIR="$1" install
 
 mkdir -p \
     "$1/usr/share/man/man5" \

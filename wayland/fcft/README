@@ -1,0 +1,7 @@
+fcft
+________________________________________________________________________________
+
+A small font loading and glyph rasterisation library built on FreeType and
+HarfBuzz.
+
+Upstream: https://codeberg.org/dnkl/fcft

@@ -1,0 +1,6 @@
+libdisplay-info
+________________________________________________________________________________
+
+EDID and DisplayID parsing library for Wayland compositors.
+
+Upstream: https://gitlab.freedesktop.org/emersion/libdisplay-info

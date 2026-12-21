@@ -1,0 +1,8 @@
+bubblewrap
+________________________________________________________________________________
+
+Bubblewrap is a setuid-free sandboxing tool for unprivileged users using Linux
+user namespaces. It is used by the maintainer bootstrap helper to rebuild the
+final root filesystem in an isolated root.
+
+Upstream: https://github.com/containers/bubblewrap

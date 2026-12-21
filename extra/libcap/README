@@ -1,0 +1,7 @@
+libcap
+________________________________________________________________________________
+
+The libcap package contains the userspace interfaces for the Linux kernel
+capabilities.
+
+Upstream: https://sites.google.com/site/fullycapable/

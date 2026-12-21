@@ -191,6 +191,28 @@ EOF
 		created_resolv=1
 	fi
 
+	# The bind targets for TMPDIR and XDG_CACHE_HOME use absolute host paths.
+	# Find the highest missing ancestor inside the stage root so bubblewrap's
+	# mountpoint directories can be removed before creating the archive.
+	created_tmp=""
+	case $TMPDIR in
+		/*)
+			_rel=${TMPDIR#/}
+			_walk="$TMPDIR/$STAGE2"
+			while [ -n "$_rel" ]; do
+				case $_rel in
+					*/*) _part=${_rel%%/*}; _rel=${_rel#*/} ;;
+					*)   _part=$_rel; _rel= ;;
+				esac
+				_walk="$_walk/$_part"
+				if [ ! -e "$_walk" ]; then
+					created_tmp=$_walk
+					break
+				fi
+			done
+			;;
+	esac
+
 	"$BWRAP" \
 		--bind "$TMPDIR/$STAGE2" / \
 		--dev /dev \
@@ -225,6 +247,9 @@ EOF
 
 	if [ "$created_resolv" = 1 ]; then
 		rm -f "$TMPDIR/$STAGE2/etc/resolv.conf"
+	fi
+	if [ -n "$created_tmp" ]; then
+		rm -rf "$created_tmp"
 	fi
 
 	for path in \

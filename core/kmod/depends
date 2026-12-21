@@ -1,0 +1,7 @@
+linux-headers
+meson   make
+openssl
+pkgconf make
+xz
+zlib
+zstd

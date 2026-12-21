@@ -1,0 +1,41 @@
+systemd
+________________________________________________________________________________
+
+System and service manager for the full BidonaOS profile. [0]
+
+Upstream: https://systemd.io/
+
+
+[000] Index
+________________________________________________________________________________
+
+* Installation ........................................................... [001]
+* Usage .................................................................. [002]
+* References ............................................................. [003]
+
+
+[001] Installation
+________________________________________________________________________________
+
++------------------------------------------------------------------------------+
+|                                                                              |
+|  $ bidonov b systemd                                                        |
+|                                                                              |
++------------------------------------------------------------------------------+
+
+systemd is only supported in the full profile. The minimal profile continues to
+use BusyBox init and baseinit. Build dependencies include kmod, libcap,
+libseccomp, PAM, libxcrypt, util-linux, and the Python Jinja2 stack.
+
+
+[002] Usage
+________________________________________________________________________________
+
+The full profile uses systemd as PID 1 and systemd-udev for device management;
+see systemd(1) and systemctl(1).
+
+
+[003] References
+________________________________________________________________________________
+
+[0] https://systemd.io/

@@ -57,7 +57,8 @@ and `extra/firefox` (musl-only `prctl.h` workaround). `core/glibc` intentionally
 refuses to build outside the `full` profile.
 
 The full profile currently adds the foundation packages `glibc`, `libxcrypt`,
-`dbus`, and `pam`; systemd and the remaining full desktop services are the next
+`dbus`, `pam`, `kmod`, `libseccomp`, `systemd`, and the Python Jinja2 stack
+needed to build systemd. The remaining full desktop services are the next
 integration step. `extra/rust` still needs a profile-aware source/target split
 for full builds.
 

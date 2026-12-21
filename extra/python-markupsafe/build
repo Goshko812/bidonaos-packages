@@ -1,0 +1,7 @@
+#!/bin/sh -e
+
+pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+site="$1/usr/lib/python$pyver/site-packages"
+
+mkdir -p "$site"
+cp -R src/markupsafe "$site/"

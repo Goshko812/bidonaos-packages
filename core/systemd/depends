@@ -1,0 +1,17 @@
+gperf       make
+kmod
+libcap
+libseccomp
+libxcrypt
+linux-headers
+meson       make
+openssl
+pam
+pcre2
+pkgconf     make
+python      make
+python-jinja2    make
+python-markupsafe make
+util-linux
+xz
+zstd

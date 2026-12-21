@@ -8,7 +8,7 @@ Audit headline:
 - 3 recipes were still behind upstream and were updated during this audit: `core/git` 2.56.1 → 2.98.0, `extra/firefox` 162.0.1 → 162.0.2, `extra/man-pages` 6.20 → 6.21. All three source tarballs were downloaded and checked against the new SHA-256 entries via `bidonov download`; `git` and `man-pages` then built successfully in the clean chroot, while `firefox` was source-verified only.
 - 25 recipes were updated in the preceding post-0.1.0 pass, 9 dependency recipes were added, and 5 lightweight desktop recipes were added in the desktop follow-up; all of those passed build tests except `foot-pgo` (needs a live Wayland session). `wlroots` and `sway` also built successfully after adding the `libinput` 1.33 symbol-compatibility patch to `sway`.
 - The 5 lightweight desktop recipes added in the follow-up (`brightnessctl`, `nnn`, `swayidle`, `swaylock`, `wmenu`) were source-verified and passed clean-chroot builds; `nnn` needed a small patch to drop an unused `<fts.h>` include on musl.
-- For the 0.2.0 profile work, `glibc` 2.44, `libxcrypt` 4.5.2, `dbus` 1.16.6, and `pam` 1.7.4 were added as full-profile core recipes; profile scaffolding and single-source conditionals were added without changing minimal behavior.
+- For the 0.2.0 profile work, `glibc` 2.44, `libxcrypt` 4.5.2, `dbus` 1.16.6, `pam` 1.7.4, `systemd` 263, `kmod` 34.4, `libseccomp` 2.6.2, `python-jinja2` 3.1.6, and `python-markupsafe` 3.0.4 were added as full-profile core/build recipes; profile scaffolding and single-source conditionals were added without changing minimal behavior.
 - No further version gaps were found in the other recipes. Legacy/rolling/snapshot exceptions are called out in the table.
 
 Status values:
@@ -42,6 +42,8 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | core | `git` | 2.98.0 | 2.98.0 | Updated | https://www.kernel.org/pub/software/scm/git/ | Updated from 2.56.1 to 2.98.0 during this audit; built successfully; upstream released 2.98.0 on 2026-12-21. |
 | core | `glibc` | 2.44 | 2.44 | New | https://ftp.gnu.org/gnu/glibc/ | Added as the C library for the full profile; latest upstream GNU release is 2.44. |
 | core | `grub` | 2.16 | 2.16 | Updated | https://gitlab.freedesktop.org/gnu-grub/grub/-/releases | Updated from 2.14 to 2.16; 2.18-rc2 is a pre-release, so 2.16 is latest stable. |
+| core | `kmod` | 34.4 | 34.4 | New | https://github.com/kmod-project/kmod/tags | Added for the full profile/systemd-udev; latest upstream tag is v34.4. |
+| core | `libseccomp` | 2.6.2 | 2.6.2 | New | https://github.com/seccomp/libseccomp/tags | Added for systemd sandboxing support; latest upstream tag is v2.6.2. |
 | core | `libxcrypt` | 4.5.2 | 4.5.2 | New | https://github.com/besser82/libxcrypt/tags | Added for the full/glibc profile because glibc 2.44 removed libcrypt; latest upstream tag is v4.5.2. |
 | core | `linux-headers` | 6.18.70 | 6.18.70 (LTS; latest stable 7.3.10) | Updated (LTS policy) | https://www.kernel.org/releases.json | Updated to latest 6.18 LTS per approval; latest overall stable is 7.3.10. |
 | core | `m4` | 1.4.21 | 1.4.21 | Current | https://ftp.gnu.org/gnu/m4/ | Latest GNU release tarball is 1.4.21. |
@@ -50,6 +52,7 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | core | `openssl` | 4.1.1 | 4.1.1 | Current | https://www.openssl.org/source/ | Latest upstream release tarball is 4.1.1. |
 | core | `pam` | 1.7.4 | 1.7.4 | New | https://github.com/linux-pam/linux-pam/tags | Added for the full profile; latest upstream tag is v1.7.4. |
 | core | `pigz` | 2.8 | 2.8 | Current | https://zlib.net/pigz/ | Latest upstream release tarball is 2.8. |
+| core | `systemd` | 263 | 263 | New | https://github.com/systemd/systemd/tags | Added as PID 1/service manager for the full profile; latest upstream tag is v263. |
 | core | `xz` | 5.8.5 | 5.8.5 | Current | https://github.com/tukaani-project/xz/tags | Latest stable upstream tag is v5.8.5. |
 | core | `zlib` | 1.4 | 1.4 | Current | https://zlib.net/ | Latest upstream release tarball is 1.4. |
 | extra | `adwaita-icon-theme` | 51.0 | 51.0 | Current | https://download.gnome.org/sources/adwaita-icon-theme/51/ | GNOME directory LATEST-IS-51.0. |
@@ -128,6 +131,8 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | extra | `perl` | 5.44.0 | 5.44.0 | Current | https://www.cpan.org/src/5.0/ | Latest stable release is 5.44.0; 5.45.x files are development releases. |
 | extra | `pkgconf` | 3.0.11 | 3.0.11 | Current | https://distfiles.dereferenced.org/pkgconf/ | Latest release tarball is 3.0.11. |
 | extra | `python` | 3.15.3 | 3.15.3 (3.16.0 only alphas) | Updated | https://www.python.org/ftp/python/ | Updated from 3.14.10 to 3.15.3; 3.16.0 directory currently contains only alpha pre-releases. |
+| extra | `python-jinja2` | 3.1.6 | 3.1.6 | New | https://pypi.org/project/Jinja2/ | Added as a build dependency of systemd; latest upstream release is 3.1.6. |
+| extra | `python-markupsafe` | 3.0.4 | 3.0.4 | New | https://pypi.org/project/MarkupSafe/ | Added as a dependency of python-jinja2/systemd; latest upstream release is 3.0.4. |
 | extra | `python-packaging` | 26.4 | 26.4 | New | https://github.com/pypa/packaging/tags | Added as build dependency for glib; latest upstream tag is 26.4. |
 | extra | `rust` | 1.100.1 | 1.100.1 | Current | https://static.rust-lang.org/dist/channel-rust-stable.toml | Latest stable channel is 1.100.1; recipe bootstrap downloads are pinned to 1.99.0 stage binaries. |
 | extra | `samurai` | 1.3 | 1.3 | Current | https://github.com/michaelforney/samurai/tags | Latest upstream tag is 1.3. |
@@ -172,4 +177,4 @@ Outstanding question: `extra/ttf-croscore` still uses the final tarball (1.31.0)
 | wayland | `wmenu` | 0.2.0 | 0.2.0 | New | https://codeberg.org/adnano/wmenu/refs/tags | Added as minimal Wayland launcher and provides wmenu-run expected by Sway's default config; latest upstream tag is 0.2.0. |
 | wayland | `xkeyboard-config` | 2.49 | 2.49 | Updated | https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/tags | Updated from 2.48 to 2.49. |
 
-Total recipes: 144.
+Total recipes: 149.

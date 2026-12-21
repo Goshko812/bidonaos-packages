@@ -1,0 +1,24 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dlibdir=/usr/lib \
+    -Dsysconfdir=/etc \
+    -Dbindir=/usr/bin \
+    -Dsbindir=/usr/bin \
+    -Dbuildtype=release \
+    -Dmanpages=false \
+    -Ddocs=false \
+    -Dbashcompletiondir=no \
+    -Dfishcompletiondir=no \
+    -Dzshcompletiondir=no \
+    -Ddistconfdir=/usr/lib/modprobe.d \
+    -Dmoduledir=/usr/lib/modules \
+    build
+
+ninja -C build
+ninja -C build install
+
+rm -rf "$1/usr/share/doc"

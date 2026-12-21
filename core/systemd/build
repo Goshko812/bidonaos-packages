@@ -1,0 +1,41 @@
+#!/bin/sh -e
+
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+if [ "$BIDONOV_PROFILE" != full ]; then
+    echo "systemd is only part of the full profile" >&2
+    exit 1
+fi
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dlibdir=/usr/lib \
+    -Dsysconfdir=/etc \
+    -Dlocalstatedir=/var \
+    -Dbuildtype=release \
+    -Dmode=release \
+    -Dlibc=glibc \
+    -Dsplit-bin=false \
+    -Dtests=false \
+    -Dman=disabled \
+    -Dhtml=disabled \
+    -Dtranslations=false \
+    -Ddbus=disabled \
+    -Dpamconfdir=/etc/pam.d \
+    -Dpamlibdir=/usr/lib/security \
+    -Ddefault-user-shell=/bin/sh \
+    -Defi=false \
+    -Dukify=disabled \
+    build
+
+ninja -C build
+ninja -C build install
+
+rm -rf \
+    "$1/usr/share/doc" \
+    "$1/usr/share/man"

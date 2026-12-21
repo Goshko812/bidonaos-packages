@@ -1,5 +1,10 @@
 #!/bin/sh -e
 
+# OpenSSL 4.x removed ENGINE support and no longer exports ENGINE symbols.
+# Disable the legacy engine code explicitly so builds against older host
+# OpenSSL headers do not leave stale ENGINE references in static libcurl.
+export CFLAGS="$CFLAGS -DOPENSSL_NO_ENGINE"
+
 # Upstream recently broke static linking. It is still supported via LDFLAGS but
 # this disables output of the shared library. This sed call adds -all-static to
 # the curl commands' compilation (keeping libraries in tact).

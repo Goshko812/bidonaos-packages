@@ -2,18 +2,20 @@
 
 Review date: 2026-12-21
 
-Preview 4 refresh note (2026-12-21): the refreshed `0.1.0-preview.4` bootstrap
-archive was built from the updated recipes and passed the clean-room install
-test. It contains the 20 base packages, including Binutils 2.47-2, OpenSSL
-4.1.1-3 with bundled libretls 3.8.1, XZ 5.8.5-2, Git 2.56.1-2, BusyBox
-1.38.0-3, Perl 5.44.0-2, and musl 1.2.6-2. OpenSSL 4.1.1 was re-reviewed for
-this archive as documented below. Binutils remains 2.47-2 and the CVE
-disclosures in this review continue to apply to preview 4.
+BidonaOS 0.1.0 review note (2026-12-21): this review covers the 0.1.0 bootstrap
+archive built from the release recipes. It contains the 20 base packages,
+including Binutils 2.47-2, OpenSSL 4.1.1-3 with bundled libretls 3.8.1, XZ
+5.8.5-2, Git 2.56.1-2, BusyBox 1.38.0-3, Perl 5.44.0-2, and musl 1.2.6-2.
+OpenSSL 4.1.1 was re-reviewed for this archive as documented below. Binutils
+2.47-2 remains the latest upstream release available at the review date, so
+the CVE disclosures in this review continue to apply to the 0.1.0 archive.
 
-This review covers the base package set used for the BidonaOS bootstrap preview.
-The preview is a minimal chroot build environment, not a full installable
-operating system release. Security-sensitive or untrusted workloads should not
-rely on this preview as a hardened system.
+This review covers the base package set used for the BidonaOS 0.1.0 bootstrap
+archive. The bootstrap is a minimal chroot build environment, not a full
+installable operating system image; the Linux kernel, bootloader, hardware
+setup, services, and users remain the system maintainer's responsibility.
+Security-sensitive or untrusted workloads should not rely on this bootstrap as
+a hardened system.
 
 ## Binutils 2.47-2
 
@@ -48,7 +50,7 @@ patches:
 
 The package does not include the unverified candidate hardening for these
 reports. CVE records list Binutils 2.47 as affected; treat this package and any
-preview containing it as vulnerable when processing untrusted object files:
+bootstrap containing it as vulnerable when processing untrusted object files:
 
 - CVE-2026-90801 (PR 34442)
 - CVE-2026-90802 (PR 34443)
@@ -67,10 +69,11 @@ check-ld` run also had 37 unexplained failures; a targeted ELF group, EH-frame,
 and x86-64 TLS run passed 29 tests. The candidate hardening has been removed
 rather than shipped as a purported fix.
 
-Do not treat this bootstrap preview as a hardened environment for arbitrary
-untrusted object files. The unsigned `0.1.0-preview.4` archive contains
-Binutils 2.47 and should be treated as vulnerable to the CVEs listed above.
-Signing and publication of a refreshed preview remain on hold.
+Do not treat this bootstrap as a hardened environment for arbitrary untrusted
+object files. The `0.1.0` archive contains Binutils 2.47 and should be treated
+as vulnerable to the CVEs listed above. No fixed upstream Binutils release was
+available at the review date; the latest release in the upstream archives is
+still 2.47.
 
 ## OpenSSL 4.1.1-3 and bundled libretls 3.8.1
 
@@ -113,6 +116,9 @@ should be reviewed when updating it.
 - musl 1.2.6-2: existing patches cover CVE-2026-6042, CVE-2026-40200, and
   CVE-2026-107891.
 - bzip2 1.0.8-2: includes the CVE-2026-42250 fix.
+- curl 8.24.0-3: disables legacy OpenSSL ENGINE code explicitly with
+  `-DOPENSSL_NO_ENGINE`, matching OpenSSL 4.1.1, which removed engine support
+  and no longer exports `ENGINE` symbols.
 - pigz 2.8-1: upgraded from 2.6 because the 2.6 source archive is no longer
   published at the recipe URL; 2.8 is the current maintained upstream release.
 - XZ 5.8.5 and Git 2.56.1 were reviewed as current maintained releases
@@ -121,7 +127,7 @@ should be reviewed when updating it.
 
 ## License and notice review
 
-The preview 4 archive was checked and carries license and notice files under
+The 0.1.0 archive carries license and notice files under
 `/usr/share/licenses/<package>/` for all 20 installed base packages:
 
 - GNU toolchain and utilities: binutils, bison, flex, gcc, gawk, m4, make.

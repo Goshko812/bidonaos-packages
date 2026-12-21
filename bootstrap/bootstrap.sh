@@ -184,6 +184,7 @@ EOF
 	rm -f "$XDG_CACHE_HOME/bidonov/sources"
 
 	# Rebuild stage2 using itself.
+	# The source cache stays writable because git recipes fetch during rebuild.
 	"$BWRAP" \
 		--bind "$TMPDIR/$STAGE2" / \
 		--dev /dev \
@@ -191,7 +192,7 @@ EOF
 		--tmpfs /tmp \
 		--bind "$TMPDIR" "$TMPDIR" \
 		--bind "$XDG_CACHE_HOME" "$XDG_CACHE_HOME" \
-		--ro-bind "$srcdir_real" "$XDG_CACHE_HOME/bidonov/sources" \
+		--bind "$srcdir_real" "$XDG_CACHE_HOME/bidonov/sources" \
 		--ro-bind "$BASEDIR/rebuild.sh" /tmp/rebuild.sh \
 		--ro-bind "$DUMMY_PACKAGE_DIR/depends" /tmp/depends \
 		--uid 0 \

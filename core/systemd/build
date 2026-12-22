@@ -16,6 +16,11 @@ export DESTDIR="$1"
 # without the staging DESTDIR prefix for systemd's install-time links.
 sed -i 's|-frsT -- "${DESTDIR:-}@0@"|-fsT -- "@0@"|' meson.build
 
+# BusyBox printf does not support GNU's %q. The generated test environment
+# only contains simple relative paths, so %s produces the same output.
+sed -i 's|SYSTEMD_TEST_DATA=%q\\nSYSTEMD_CATALOG_DIR=%q\\n|SYSTEMD_TEST_DATA=%s\\nSYSTEMD_CATALOG_DIR=%s\\n|' \
+    meson.build
+
 meson setup \
     -Dprefix=/usr \
     -Dlibdir=/usr/lib \

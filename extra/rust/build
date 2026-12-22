@@ -1,5 +1,15 @@
 #!/bin/sh -e
 
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+case "$BIDONOV_PROFILE" in
+    full) target=x86_64-unknown-linux-gnu ;;
+    *)    target=x86_64-unknown-linux-musl ;;
+esac
+
 patch -p1 < fix-curl.patch
 
 # Instruct the compiler to trim absolute paths in resulting binaries and instead
@@ -12,9 +22,13 @@ export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD=."
 {
     mkdir -p "${cache_dir:=build/cache/2026-10-01}"
 
-    for tarball in *.tar.xz\?no-extract; do
+    for tarball in *-"$target".tar.xz\?no-extract; do
+        [ -f "$tarball" ] || continue
         mv -f "$tarball" "$cache_dir/${tarball%%\?no-extract}"
     done
+
+    # The other profile's bootstrap tarballs are unused here.
+    rm -f ./*.tar.xz\?no-extract
 }
 
 # Ignore checksums of files modified above.
@@ -24,11 +38,13 @@ for f in vendor/curl-sys-*/.cargo-checksum.json; do
     mv -f _ "$f"
 done
 
-# Set shared linking as the default for the musl target.
-f=compiler/rustc_target/src/spec/targets/x86_64_unknown_linux_musl.rs
-if [ -f "$f" ]; then
-    sed 's/\(crt_static_default = \)true/\1false/' "$f" > _
-    mv -f _ "$f"
+if [ "$target" = x86_64-unknown-linux-musl ]; then
+    # Set shared linking as the default for the musl target.
+    f=compiler/rustc_target/src/spec/targets/x86_64_unknown_linux_musl.rs
+    if [ -f "$f" ]; then
+        sed 's/\(crt_static_default = \)true/\1false/' "$f" > _
+        mv -f _ "$f"
+    fi
 fi
 
 cat > config.toml <<EOF
@@ -36,9 +52,9 @@ cat > config.toml <<EOF
 link-shared = true
 
 [build]
-build     = "x86_64-unknown-linux-musl"
-host      = [ "x86_64-unknown-linux-musl" ]
-target    = [ "x86_64-unknown-linux-musl" ]
+build     = "$target"
+host      = [ "$target" ]
+target    = [ "$target" ]
 
 docs           = false
 compiler-docs  = false
@@ -55,7 +71,7 @@ full-bootstrap = false
 [install]
 prefix = "/usr"
 
-[target.x86_64-unknown-linux-musl]
+[target.$target]
 llvm-config = "/usr/bin/llvm-config"
 crt-static  = false
 sanitizers  = false

@@ -53,14 +53,14 @@ esac
 
 Currently this is used for `core/gcc` (target triple and LTO plugin path),
 `extra/mesa` (musl-only ELF TLS workaround), `extra/libelf` (musl-only patch),
-and `extra/firefox` (musl-only `prctl.h` workaround). `core/glibc` intentionally
+`extra/firefox` (musl-only `prctl.h` workaround), and `extra/rust` (musl or
+glibc bootstrap artifacts and target triple). `core/glibc` intentionally
 refuses to build outside the `full` profile.
 
 The full profile currently adds the foundation packages `glibc`, `libxcrypt`,
 `dbus`, `pam`, `kmod`, `libseccomp`, `systemd`, and the Python Jinja2 stack
 needed to build systemd. The remaining full desktop services are the next
-integration step. `extra/rust` still needs a profile-aware source/target split
-for full builds.
+integration step.
 
 ## Full-profile bootstrap host
 

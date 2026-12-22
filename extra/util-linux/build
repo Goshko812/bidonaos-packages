@@ -44,6 +44,9 @@ chmod +x tools/all_errnos tools/all_syscalls
     --disable-makeinstall-chown \
     --disable-rpath \
     --without-udev \
+    --without-cap-ng \
+    --without-libmagic \
+    --without-readline \
     --without-python \
     --without-systemd
 

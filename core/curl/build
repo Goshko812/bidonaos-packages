@@ -29,6 +29,7 @@ fi
     --disable-ares \
     --with-openssl \
     --with-pic \
+    --with-ca-bundle=/etc/ssl/cert.pem \
     --with-ca-fallback \
     --without-librtmp \
     --without-icu \

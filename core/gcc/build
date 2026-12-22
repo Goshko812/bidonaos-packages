@@ -33,9 +33,8 @@ sed -i '/  template basic_ios<wchar_t>::operator void\*() const;/a #endif' \
 mkdir -p gcc-build
 cd gcc-build
 
-../gcc/configure \
+gcc_cv_sys_sdt_h=no ../gcc/configure \
     libat_cv_have_ifunc=no \
-    gcc_cv_sys_sdt_h=no \
     --prefix=/usr \
     --libexecdir=/usr/lib \
     --mandir=/usr/share/man \

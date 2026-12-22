@@ -20,17 +20,8 @@ set -eu
 : "${BIDONOV_BOOTSTRAP_CFLAGS:=-march=x86-64 -mtune=generic -pipe -Os}"
 : "${BIDONOV_BOOTSTRAP_CXXFLAGS:=-march=x86-64 -mtune=generic -pipe -Os}"
 : "${BIDONOV_BOOTSTRAP_MAKEFLAGS:=-j$(nproc 2>/dev/null || printf 1)}"
-: "${BIDONOV_PROFILE:=minimal}"
 : "${TAR_OPTIONS:=--no-same-owner}"
 export TAR_OPTIONS
-
-case $BIDONOV_PROFILE in
-	 minimal|full) ;;
-	 *)
-		printf "Unsupported BIDONOV_PROFILE '%s' (expected minimal or full)\n" "$BIDONOV_PROFILE" >&2
-		exit 1
-	;;
-esac
 
 for cmd in bidonov bidonov-new bwrap unshare tar xz sha256sum; do
 	command -v "$cmd" >/dev/null 2>&1 || {
@@ -92,7 +83,6 @@ setenv() {
 
 	export BIDONOV_ROOT="$1"
 	export BIDONOV_PATH="$BIDONOV_BOOTSTRAP_PATH"
-	export BIDONOV_PROFILE
 
 	# Don't use the host binary cache, just its source cache.
 	XDG_CACHE_HOME="$(mktemp -d "$TMPDIR/cache.XXXXXX")"
@@ -108,7 +98,6 @@ BIDONOV_BOOTSTRAP_PACKAGES = $BIDONOV_BOOTSTRAP_PACKAGES
 BIDONOV_BOOTSTRAP_CFLAGS = $BIDONOV_BOOTSTRAP_CFLAGS
 BIDONOV_BOOTSTRAP_CXXFLAGS = $BIDONOV_BOOTSTRAP_CXXFLAGS
 BIDONOV_BOOTSTRAP_MAKEFLAGS = $BIDONOV_BOOTSTRAP_MAKEFLAGS
-BIDONOV_PROFILE = $BIDONOV_PROFILE
 
 OUTFILE = $OUTFILE
 EOF
@@ -152,25 +141,23 @@ set +e
 		setenv "$TMPDIR/$STAGE1"
 		# Let the host git use its own installed helpers during stage 1.
 		unset GIT_EXEC_PATH
-		if [ "$BIDONOV_PROFILE" = full ]; then
-			# Use metadata from the growing stage-1 sysroot so packages
-			# compile against matching headers and libraries instead of
-			# host distribution pkg-config files.
-			export PKG_CONFIG_PATH=
-			# shellcheck disable=2030
-			export PKG_CONFIG_SYSROOT_DIR="$TMPDIR/$STAGE1"
-			# shellcheck disable=2030
-			export PKG_CONFIG_LIBDIR="$TMPDIR/$STAGE1/usr/lib/pkgconfig:$TMPDIR/$STAGE1/usr/share/pkgconfig"
-			# pkg-config would emit -I$STAGE1/usr/include here, which
-			# precedes -isystem overrides such as systemd's. Suppress it
-			# and provide the same directory as a system include path.
-			# shellcheck disable=2030
-			export PKG_CONFIG_SYSTEM_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include"
-			# shellcheck disable=2030
-			export C_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
-			# shellcheck disable=2030
-			export CPLUS_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
-		fi
+		# Use metadata from the growing stage-1 sysroot so packages
+		# compile against matching headers and libraries instead of
+		# host distribution pkg-config files.
+		export PKG_CONFIG_PATH=
+		# shellcheck disable=2030
+		export PKG_CONFIG_SYSROOT_DIR="$TMPDIR/$STAGE1"
+		# shellcheck disable=2030
+		export PKG_CONFIG_LIBDIR="$TMPDIR/$STAGE1/usr/lib/pkgconfig:$TMPDIR/$STAGE1/usr/share/pkgconfig"
+		# pkg-config would emit -I$STAGE1/usr/include here, which
+		# precedes -isystem overrides such as systemd's. Suppress it
+		# and provide the same directory as a system include path.
+		# shellcheck disable=2030
+		export PKG_CONFIG_SYSTEM_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include"
+		# shellcheck disable=2030
+		export C_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+		# shellcheck disable=2030
+		export CPLUS_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
 		# shellcheck disable=2030
 		export LD_LIBRARY_PATH="$TMPDIR/$STAGE1/lib"
 		# shellcheck disable=2030
@@ -280,7 +267,6 @@ EOF
 			USER=root \
 			LOGNAME=root \
 			BIDONOV_PROMPT=0 \
-			BIDONOV_PROFILE="$BIDONOV_PROFILE" \
 			TAR_OPTIONS="$TAR_OPTIONS" \
 			AR="$AR" \
 			CC="$CC" \

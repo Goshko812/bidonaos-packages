@@ -1,7 +1,7 @@
 glibc
 ________________________________________________________________________________
 
-The GNU C Library (glibc), used by the full BidonaOS profile. [0]
+The GNU C Library (glibc), the C library of BidonaOS. [0]
 
 Upstream: https://www.gnu.org/software/libc/
 

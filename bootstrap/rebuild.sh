@@ -31,17 +31,15 @@ export BIDONOV_PATH="${DUMMY_PACKAGE_DIR%/*}"
 # they conflict with BusyBox applet symlinks.  Activate those alternatives
 # before the final rebuild so normal tools are used and remain active after
 # BusyBox is rebuilt without the conflicting applet links.
-if [ "${BIDONOV_PROFILE:-minimal}" = full ]; then
-	for choice in /var/db/bidonov/choices/*; do
-		[ -f "$choice" ] || [ -h "$choice" ] || continue
-		name=${choice##*/}
-		pkg=${name%%>*}
-		[ "$pkg" = busybox ] && continue
-		rest=${name#*>}
-		path="/$(printf '%s' "$rest" | tr '>' '/')"
-		BIDONOV_PROMPT=0 bidonov a "$pkg" "$path" || :
-	done
-fi
+for choice in /var/db/bidonov/choices/*; do
+	[ -f "$choice" ] || [ -h "$choice" ] || continue
+	name=${choice##*/}
+	pkg=${name%%>*}
+	[ "$pkg" = busybox ] && continue
+	rest=${name#*>}
+	path="/$(printf '%s' "$rest" | tr '>' '/')"
+	BIDONOV_PROMPT=0 bidonov a "$pkg" "$path" || :
+done
 
 cd "$DB_DIR"
 

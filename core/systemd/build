@@ -1,19 +1,8 @@
 #!/bin/sh -e
 
-if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
-    # shellcheck source=/dev/null
-    . /etc/bidonaos/profile
-fi
-: "${BIDONOV_PROFILE:=minimal}"
-
-if [ "$BIDONOV_PROFILE" != full ]; then
-    echo "systemd is only part of the full profile" >&2
-    exit 1
-fi
-
 export DESTDIR="$1"
 
-# The bootstrap profile ships POSIX sh and gawk, not bash.  Convert the
+# The bootstrap base ships POSIX sh and gawk, not bash.  Convert the
 # build-time generator scripts from bash to POSIX sh (they only use pipefail)
 # and point meson's explicit 'bash' invocations at sh.
 for f in src/basic/generate-*.sh src/journal/generate-*.sh \

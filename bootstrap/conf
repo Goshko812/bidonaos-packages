@@ -1,5 +1,4 @@
-# BidonaOS full bootstrap profile (glibc + systemd/D-Bus stack).
-BIDONOV_PROFILE="full"
+# BidonaOS bootstrap build configuration (glibc + systemd/D-Bus base).
 
 BIDONOV_BOOTSTRAP_CFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
 BIDONOV_BOOTSTRAP_CXXFLAGS="-march=x86-64 -mtune=generic -pipe -O2"

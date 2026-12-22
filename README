@@ -12,15 +12,15 @@ and package-specific licenses are retained in the individual files.
 The package manager is bidonov. Repository search paths are configured with
 BIDONOV_PATH.
 
-Bootstrap archives are minimal chroot build environments and are not full
-installable OS images. The 0.2.0 release provides separate `minimal`
-(musl/BusyBox) and `full` (glibc/systemd/D-Bus) bootstrap archives built from
-the same recipe tree; do not mix packages between profiles. Both profiles use
-Binutils 2.47, which is not hardened for untrusted object files. Release
-archives are signed with the BidonaOS release key published at
-`signing/bidonaos-release-key.asc`; verify the key fingerprint and detached
-signature as described in `docs/installation.md`.
+The `master` branch now targets BidonaOS 0.3.0: one glibc/systemd base and an
+installer-only ISO with a TTY installer and package presets. Profiles are no
+longer used on this branch; the old musl/BusyBox `minimal` and glibc `full`
+bootstrap profiles remain available from the `0.2.0` tag and release. Do not
+mix musl and glibc packages in one root.
 
-The Linux kernel and bootloader are built and configured manually as described
-in `docs/installation.md`; no automated installer workflow is provided. The
-security review and residual risk notes are in `docs/security.md`.
+The 0.3.0 release is under development; see `docs/0.3.0-plan.md` for the
+current architecture and status. The 0.2.0 bootstrap archives are chroot build
+environments, not installable OS images. Binutils 2.47 is not hardened for
+untrusted object files. Release artifacts are signed with the BidonaOS release
+key published at `signing/bidonaos-release-key.asc`; the security review and
+residual risk notes are in `docs/security.md`.

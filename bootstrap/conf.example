@@ -2,14 +2,12 @@
 # Copy this file to bootstrap/conf and edit the paths for your environment.
 #
 # The first package in BIDONOV_BOOTSTRAP_PACKAGES must be baselayout.
-# Prefer the tracked profile configs in profiles/; this example is for local
-# path/flag overrides. BIDONOV_PROFILE must be minimal or full.
-
-BIDONOV_PROFILE="minimal"
+# This example is for local path/flag overrides; the tracked default is
+# bootstrap/conf.
 
 BIDONOV_BOOTSTRAP_CFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
 BIDONOV_BOOTSTRAP_CXXFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
 BIDONOV_BOOTSTRAP_MAKEFLAGS="-j2"
 
 BIDONOV_BOOTSTRAP_PATH="/path/to/BidonaOS-packages/core:/path/to/BidonaOS-packages/extra"
-BIDONOV_BOOTSTRAP_PACKAGES="baselayout bidonov binutils bison busybox bzip2 curl flex gawk gcc git linux-headers m4 make musl openssl perl pigz xz zlib"
+BIDONOV_BOOTSTRAP_PACKAGES="baselayout bidonov binutils bison busybox bzip2 curl flex gawk gcc git linux-headers m4 make glibc libxcrypt openssl pam dbus gperf kmod libseccomp python python-markupsafe python-jinja2 systemd perl pigz xz zlib"

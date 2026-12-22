@@ -25,25 +25,23 @@ shared Perl library path) should match the packages being built. Both
 for preparing such a host. The source cache is reused from
 `${XDG_CACHE_HOME:-$HOME/.cache}/bidonov/sources`.
 
-Use one of the profile configurations in `profiles/` (or copy
-`bootstrap/conf.example` to `bootstrap/conf` and adjust paths/build flags):
+The default build configuration is `bootstrap/conf` (one glibc/systemd base).
+Copy `bootstrap/conf.example` to `bootstrap/conf` and adjust paths or build
+flags for a local build, or point `BIDONOV_BOOTSTRAP_CONF` at another config:
 
 ```sh
-BIDONOV_BOOTSTRAP_CONF=profiles/minimal.conf ./bootstrap/bootstrap.sh
-BIDONOV_BOOTSTRAP_CONF=profiles/full.conf    ./bootstrap/bootstrap.sh
+./bootstrap/bootstrap.sh
 ```
 
-`BIDONOV_BOOTSTRAP_CONF` may also be set to `bootstrap/conf`. The selected
-profile is passed to recipes as `BIDONOV_PROFILE` and recorded in the finished
-root at `/etc/bidonaos/profile`. See `docs/profiles.md` for details. Minimal
-and full archives are built from the same recipe tree but separate bootstrap
-runs because they use different libcs.
+The `master` branch no longer has build profiles: there is one glibc/systemd
+base, and installer presets only select packages to add to it. The 0.2.0
+musl/BusyBox and glibc profile configs are preserved by the `0.2.0` tag.
 
 The default output is `bidonov-chroot-YY.MM.DD.tar.xz` in the current
-directory. Pass an explicit versioned path to choose the release name:
+directory. Pass an explicit path to choose the output name:
 
 ```sh
-./bootstrap/bootstrap.sh bidonov-chroot-0.2.0-minimal.tar.xz
+./bootstrap/bootstrap.sh bidonov-chroot-0.3.0-seed.tar.xz
 ```
 
 The script also writes a matching `.sha256` checksum. It reuses the host's

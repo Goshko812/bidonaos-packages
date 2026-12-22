@@ -41,6 +41,12 @@ for f in ../gcc/configure ../gcc/gcc/configure; do
     sed -i 's|if test -f $target_header_dir/sys/sdt.h; then|if false; then|' "$f"
 done
 
+# libstdc++ probes sys/sdt.h with the preprocessor, which can see the host
+# header even when the target sysroot lacks it.  Force the probe off for
+# bootstrap builds.
+sed -i 's/glibcxx_cv_sys_sdt_h=yes/glibcxx_cv_sys_sdt_h=no/' \
+    ../gcc/libstdc++-v3/configure
+
 gcc_cv_sys_sdt_h=no ../gcc/configure \
     libat_cv_have_ifunc=no \
     --prefix=/usr \

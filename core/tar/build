@@ -1,0 +1,13 @@
+#!/bin/sh -e
+
+# GNU tar refuses to run configure as root unless this is overridden; package
+# builds run in a user namespace where the build user is uid 0.
+FORCE_UNSAFE_CONFIGURE=1 ./configure \
+    --prefix=/usr \
+    --disable-nls \
+    --without-selinux
+
+make
+make DESTDIR="$1" install
+
+rm -rf "$1/usr/share/doc" "$1/usr/share/info" "$1/usr/share/man"

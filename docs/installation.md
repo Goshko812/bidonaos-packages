@@ -1,5 +1,11 @@
 # Installing BidonaOS 0.2.0
 
+> **0.2.0 documentation:** This guide describes the 0.2.0 chroot bootstrap
+> archives and manual installation. For the 0.3.0 installer ISO, TTY installer,
+> NetworkManager, and source-based preset installation, see
+> [0.3.0-installation.md](0.3.0-installation.md). The 0.2.0 archives remain
+> available from the `0.2.0` tag/release.
+
 This guide describes installing the BidonaOS 0.2.0 bootstrap from the live
 CD/USB of another Linux distribution, following the same general workflow as
 the KISS installation guide. The 0.2.0 release ships two bootstrap archives

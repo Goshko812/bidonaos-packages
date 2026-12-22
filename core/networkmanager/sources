@@ -1,0 +1,2 @@
+git+https://github.com/NetworkManager/NetworkManager.git@1.58.1
+files/NetworkManager.conf

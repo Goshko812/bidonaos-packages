@@ -1,0 +1,15 @@
+linux
+________________________________________________________________________________
+
+The BidonaOS Linux kernel, built from the same 6.18 LTS source as
+linux-headers. The kernel image, System.map, config, and modules are
+installed as a package so the installed system and installer ISO can update
+them with bidonov.
+
+The configuration starts from the upstream x86_64 defconfig and applies
+files/config.fragment. Root filesystems on ATA/AHCI, NVMe, virtio-blk,
+virtio-scsi, USB storage, Hyper-V, VMware PVSCSI, and Xen are built in so the
+kernel can mount the root filesystem without an initramfs. Most additional
+drivers and filesystems are modules loaded by udev after root is mounted.
+
+Upstream: https://www.kernel.org/

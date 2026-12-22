@@ -1,0 +1,7 @@
+bc
+________________________________________________________________________________
+
+An arbitrary precision calculator language. Required by the Linux kernel
+build for generated time constants.
+
+Upstream: https://www.gnu.org/software/bc/

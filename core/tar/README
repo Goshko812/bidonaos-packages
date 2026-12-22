@@ -1,0 +1,7 @@
+tar
+________________________________________________________________________________
+
+GNU tar. Used by the installer seed extraction, bidonov package builds, and
+the installed system for backup and source archive extraction.
+
+Upstream: https://www.gnu.org/software/tar/

@@ -1,5 +1,16 @@
 # Bootstrap security review
 
+BidonaOS 0.3.0 development note (2026-12-22): the master branch now builds
+one glibc/systemd base and an installer-only live ISO. New base components
+(Linux 6.18.70, linux-firmware 20261124, NetworkManager 1.58.1, wpa_supplicant
+2.12.2, GRUB 2.16, OpenSSH 10.6p2, e2fsprogs 1.47.4, dosfstools 4.2, efivar 39,
+efibootmgr 18, bash 5.3, tar 1.35, gzip 1.15, readline 8.3, libndp 1.9, and
+bc 1.08.2) have been built from upstream sources but do not yet have the
+package-by-package CVE review below. The live image runs the installer as root
+and the installed system inherits the same Binutils 2.47 limitation for
+untrusted object files. Do not treat this development snapshot as a hardened
+release.
+
 Review date: 2026-12-21
 
 BidonaOS 0.2.0 note (2026-12-22): the 0.2.0 release provides separate

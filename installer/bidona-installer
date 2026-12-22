@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""BidonaOS TTY installer launcher."""
+
+import os
+import sys
+
+
+def _add_sys_path() -> None:
+    here = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        here,  # running from an unpacked repository/installer directory
+        os.path.join(here, "..", "lib", "bidona-installer"),
+        "/usr/lib/bidona-installer",
+    ]
+    for candidate in candidates:
+        candidate = os.path.normpath(candidate)
+        if os.path.isdir(os.path.join(candidate, "bidona_installer")):
+            sys.path.insert(0, candidate)
+            return
+    raise SystemExit("bidona_installer package not found")
+
+
+_add_sys_path()
+
+from bidona_installer.tui import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

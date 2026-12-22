@@ -11,7 +11,7 @@
     --with-mantype=doc \
     --without-rpath \
     --disable-strip \
-    --with-ssl-engine \
+    --without-ssl-engine \
     --with-pid-dir=/run \
     --disable-wtmp \
     --disable-utmp
@@ -23,7 +23,13 @@ cp -f contrib/ssh-copy-id   "$1/usr/bin"
 cp -f contrib/ssh-copy-id.1 "$1/usr/share/man/man1"
 chmod +x "$1/usr/bin/ssh-copy-id"
 
-# Install runit services.
+# Install a systemd unit (disabled by default; the base installer leaves
+# remote login disabled unless the administrator enables sshd).
+mkdir -p "$1/usr/lib/systemd/system"
+cp -f sshd.service "$1/usr/lib/systemd/system/sshd.service"
+cp -f sshdgenkeys.service "$1/usr/lib/systemd/system/sshdgenkeys.service"
+
+# Keep the legacy runit service for non-systemd installs.
 mkdir -p "$1/etc/sv/sshd"
 cp -f sshd.run "$1/etc/sv/sshd/run"
 ln -sf /run/runit/supervise.sshd "$1/etc/sv/sshd/supervise"

@@ -1,0 +1,7 @@
+libndp
+________________________________________________________________________________
+
+A library for Neighbor Discovery Protocol, used by NetworkManager for IPv6
+router advertisements and CLAT support.
+
+Upstream: http://www.libndp.org/

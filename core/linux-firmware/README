@@ -1,0 +1,9 @@
+linux-firmware
+________________________________________________________________________________
+
+Firmware files from the upstream kernel.org linux-firmware repository snapshot
+20261124. Includes firmware for common Intel, AMD, NVIDIA, Realtek, Broadcom,
+MediaTek, Qualcomm, and other wired, wireless, GPU, audio, and Bluetooth
+hardware supported by the BidonaOS kernel.
+
+Upstream: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git

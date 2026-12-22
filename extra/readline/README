@@ -1,0 +1,6 @@
+readline
+________________________________________________________________________________
+
+The GNU Readline library, used by bash, nmcli, and other interactive tools.
+
+Upstream: https://tiswww.case.edu/php/chet/readline/rltop.html

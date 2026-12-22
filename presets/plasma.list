@@ -3,6 +3,9 @@
 # Dependencies are resolved by bidonov once the corresponding recipes exist.
 # Keep this list in sync with docs/0.3.0-plan.md and docs/0.3.0-kde-reference.list.
 
+# Start with the bootable base system, then add the desktop.
+include base.list
+
 # Plasma 6 desktop and session
 aurorae
 bluedevil

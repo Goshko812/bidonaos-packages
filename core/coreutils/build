@@ -1,0 +1,17 @@
+#!/bin/sh -e
+
+# GNU configure refuses to run as root unless this override is set; package
+# builds execute as uid 0 inside a user namespace.
+FORCE_UNSAFE_CONFIGURE=1 ./configure \
+    --prefix=/usr \
+    --disable-nls \
+    --disable-acl \
+    --disable-xattr \
+    --disable-libcap \
+    --without-selinux \
+    --without-libgmp
+
+make
+make DESTDIR="$1" install
+
+rm -rf "$1/usr/share/doc" "$1/usr/share/info" "$1/usr/share/man"

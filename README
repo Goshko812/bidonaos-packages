@@ -19,7 +19,8 @@ bootstrap profiles remain available from the `0.2.0` tag and release. Do not
 mix musl and glibc packages in one root.
 
 The 0.3.0 release is under development; see `docs/0.3.0-plan.md` for the
-current architecture and status. The 0.2.0 bootstrap archives are chroot build
+current architecture and status and `docs/0.3.0-installation.md` for the
+installer ISO pipeline and TTY workflow. The 0.2.0 bootstrap archives are chroot build
 environments, not installable OS images. Binutils 2.47 is not hardened for
 untrusted object files. Release artifacts are signed with the BidonaOS release
 key published at `signing/bidonaos-release-key.asc`; the security review and

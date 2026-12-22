@@ -1,5 +1,14 @@
 # Package version audit (upstream sources only)
 
+0.3.0 development additions (2026-12-22): `core/bash`, `core/coreutils`,
+`core/diffutils`, `core/findutils`, `core/grep`, `core/gzip`, `core/less`,
+`core/linux`, `core/linux-firmware`, `core/networkmanager`, `core/patch`,
+`core/sed`, `core/tar`, `extra/bc`, `extra/libndp`, and `extra/readline` were
+added for the installer base seed. `extra/efivar`, `extra/openssh`, and
+`extra/wpa_supplicant` were adjusted for a systemd/NetworkManager desktop base.
+These recipes were build-tested against the 0.2.0 glibc/systemd base; they are
+not yet part of the per-package upstream version/CVE audit table below.
+
 Check date: 2026-12-21
 
 This audit checks every recipe in `core/`, `extra/`, and `wayland/` directly against the project's own upstream release pages, Git tags, or release tarball directories. No third-party distribution package databases were used as a version source. Upstream pre-releases and release candidates are ignored unless noted. The official KISS repository (`kisslinux/repo`) is archived (last activity 2024-04-26); the package recipes and BidonaOS-specific files in this repository are maintained here.

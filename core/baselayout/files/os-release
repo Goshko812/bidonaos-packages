@@ -1,7 +1,7 @@
 NAME="BidonaOS"
-PRETTY_NAME="BidonaOS 0.2.0"
+PRETTY_NAME="BidonaOS 0.3.0"
 ID=bidonov
-VERSION_ID="0.2.0"
+VERSION_ID="0.3.0"
 VERSION_CODENAME="stable"
 BUILD_ID=rolling
 HOME_URL="https://github.com/Goshko812/bidonaos-packages"

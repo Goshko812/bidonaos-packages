@@ -1,0 +1,8 @@
+coreutils
+________________________________________________________________________________
+
+GNU coreutils (file, text, shell, and process utilities). Replaces the subset
+of BusyBox applets that lack GNU-compatible options needed by desktop build
+systems.
+
+Upstream: https://www.gnu.org/software/coreutils/

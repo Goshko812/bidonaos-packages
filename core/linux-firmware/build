@@ -1,0 +1,23 @@
+#!/bin/sh -e
+
+mkdir -p "$1/usr/lib/firmware" "$1/usr/share/licenses/linux-firmware"
+cp -a . "$1/usr/lib/firmware/"
+
+# Keep the provenance and license notices in the standard license directory;
+# WHENCE is large but is the authoritative per-file license/version record.
+cp -f WHENCE COPYRIGHT "$1/usr/share/licenses/linux-firmware/" 2>/dev/null || :
+cp -a LICENSES "$1/usr/share/licenses/linux-firmware/" 2>/dev/null || :
+
+# Remove source-tree-only documentation and metadata from the firmware path.
+# Qualcomm qcom and NXP dpaa2 firmware targets ARM/embedded SoCs, not the
+# x86_64 BidonaOS kernel ABI. Keep all x86-relevant GPU, Wi-Fi, Bluetooth,
+# audio, camera, Ethernet, and server NIC firmware.
+rm -rf "$1/usr/lib/firmware/LICENSES" \
+       "$1/usr/lib/firmware/.git" \
+       "$1/usr/lib/firmware/WHENCE" \
+       "$1/usr/lib/firmware/nostrip" \
+       "$1/usr/lib/firmware/qcom" \
+       "$1/usr/lib/firmware/dpaa2" \
+       "$1/usr/lib/firmware/netronome" \
+       "$1/usr/lib/firmware/mrvl" \
+       "$1/usr/lib/firmware/qed"

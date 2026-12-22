@@ -1,0 +1,8 @@
+bash
+________________________________________________________________________________
+
+The GNU Bourne Again SHell. The 0.3.0 base uses systemd and standard desktop
+build systems/scripts that expect bash; it is also the login shell for normal
+users. Installed as /usr/bin/bash (BusyBox ash remains /bin/sh).
+
+Upstream: https://www.gnu.org/software/bash/

@@ -1,0 +1,10 @@
+bc make
+bison make
+flex make
+gawk make
+gcc make
+libelf
+linux-headers make
+openssl make
+perl make
+xz

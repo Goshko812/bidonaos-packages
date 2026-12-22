@@ -1,0 +1,57 @@
+#!/bin/sh -e
+
+version=$2
+
+make defconfig
+
+# Apply the BidonaOS fragment after defconfig and let Kconfig resolve
+# dependencies. Do not use merge_config.sh here: it requires bash, which is
+# not part of the minimal bootstrap base.
+cat config.fragment >> .config
+make olddefconfig
+
+# Keep the final configuration next to the image for reference.
+cp -f .config .config.bidonaos
+
+make -j"${MAKEFLAGS#-j}" bzImage modules
+
+make INSTALL_PATH="$1/boot" install
+# kmod's depmod is built with /usr/lib/modules as its default module root on
+# this merged-/usr base, while the kernel installs modules under /lib/modules.
+# Tell depmod the module directory explicitly so it works on the staging tree
+# (which only has the final /lib -> usr/lib symlink, not a real /lib directory).
+# Run depmod ourselves below so it can be passed the explicit module directory
+# as separate arguments; the kernel wrapper quotes DEPMOD as a single command.
+make INSTALL_MOD_PATH="$1" DEPMOD=true modules_install
+
+install -m 0644 -D .config.bidonaos "$1/boot/config-$version"
+
+# modules_install creates convenience symlinks into the build tree; never ship
+# them in a binary package.
+rm -f "$1/lib/modules/$version/build" \
+      "$1/lib/modules/$version/source"
+
+# Build a fresh dependency index in the staged package.
+depmod -b "$1" -m /lib/modules "$version" 2>/dev/null || :
+
+# Kernel images use the package version in their filenames. make install
+# creates vmlinuz, System.map, and vmlinux; keep versioned copies only.
+(
+    cd "$1/boot"
+    for f in vmlinuz System.map vmlinux; do
+        [ -e "$f" ] || continue
+        mv -f "$f" "$f-$version"
+    done
+    rm -f "$1/lib/modules/$version/vmlinux"
+)
+
+# Load the generic 802.11 netlink family early so wpa_supplicant can start
+# even on systems whose Wi-Fi driver is not yet bound.
+mkdir -p "$1/etc/modules-load.d"
+printf 'cfg80211\n' > "$1/etc/modules-load.d/cfg80211.conf"
+
+mkdir -p "$1/usr/share/licenses/linux"
+cp -f COPYING "$1/usr/share/licenses/linux/"
+cp -f LICENSES/preferred/GPL-2.0 "$1/usr/share/licenses/linux/GPL-2.0" 2>/dev/null || :
+
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"

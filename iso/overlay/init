@@ -1,0 +1,12 @@
+#!/bin/sh
+# Minimal initramfs /init for the BidonaOS installer live image.
+/bin/mount -t devtmpfs devtmpfs /dev 2>/dev/null || :
+[ -e /dev/console ] || /bin/mknod /dev/console c 5 1 2>/dev/null || :
+/bin/mount -t proc proc /proc 2>/dev/null || :
+/bin/mount -t sysfs sysfs /sys 2>/dev/null || :
+/bin/mount -t tmpfs -o mode=755 tmpfs /run 2>/dev/null || :
+mkdir -p /dev/pts /dev/shm /tmp /var/log /var/lib/systemd
+/bin/mount -t devpts devpts /dev/pts 2>/dev/null || :
+/bin/mount -t tmpfs -o mode=1777 tmpfs /tmp 2>/dev/null || :
+/bin/chmod 1777 /tmp 2>/dev/null || :
+exec /usr/lib/systemd/systemd --system

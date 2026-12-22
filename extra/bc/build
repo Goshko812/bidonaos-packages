@@ -1,0 +1,17 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --disable-nls \
+    --without-readline
+
+# Build only the programs and library; skip Texinfo documentation, which is
+# not needed and would require makeinfo.
+sed -i 's/^SUBDIRS = .*/SUBDIRS = lib bc dc/' Makefile
+make
+make DESTDIR="$1" install
+
+rm -rf \
+    "$1/usr/share/doc" \
+    "$1/usr/share/info" \
+    "$1/usr/share/man"

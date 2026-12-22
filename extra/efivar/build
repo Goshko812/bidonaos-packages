@@ -7,5 +7,7 @@
 sed 's/thread-test//' src/Makefile > _
 mv -f _ src/Makefile
 
-make COMPILER="$CC"
-make libdir=/usr/lib/ install
+# Mandoc is not part of the base seed; the library, tools, and headers are
+# complete without the optional pre-rendered manual pages.
+make COMPILER="$CC" ENABLE_DOCS=0
+make libdir=/usr/lib/ ENABLE_DOCS=0 install

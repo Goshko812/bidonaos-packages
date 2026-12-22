@@ -1,0 +1,33 @@
+# BidonaOS 0.3.0 "base" installer preset.
+# Non-desktop glibc/systemd system with NetworkManager and a bootable kernel.
+# Packages already present in the base seed at the same version are skipped.
+
+# Bootable system
+linux
+linux-firmware
+grub
+efibootmgr
+efivar
+
+# Storage and filesystem utilities
+util-linux
+e2fsprogs
+dosfstools
+
+# Networking
+networkmanager
+wpa_supplicant
+openssh
+
+# Console userland
+bash
+tar
+gzip
+patch
+diffutils
+findutils
+sed
+grep
+coreutils
+less
+tzdata

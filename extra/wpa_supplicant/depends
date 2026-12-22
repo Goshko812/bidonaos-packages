@@ -1,2 +1,4 @@
 linux-headers make
 openssl
+dbus
+pkgconf make

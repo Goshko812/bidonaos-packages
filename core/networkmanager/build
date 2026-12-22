@@ -1,0 +1,69 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --buildtype=release \
+    -Ddist_version="$2" \
+    -Dsystemdsystemunitdir=/usr/lib/systemd/system \
+    -Dsystemdsystemgeneratordir=/usr/lib/systemd/system-generators \
+    -Ddbus_conf_dir=/usr/share/dbus-1/system.d \
+    -Dudev_dir=/usr/lib/udev \
+    -Dsession_tracking=systemd \
+    -Dsuspend_resume=systemd \
+    -Dpolkit=false \
+    -Dselinux=false \
+    -Dlibaudit=no \
+    -Dsystemd_journal=true \
+    -Dconfig_logging_backend_default=journal \
+    -Dconfig_plugins_default=keyfile \
+    -Dconfig_dns_rc_manager_default=file \
+    -Dlibpsl=false \
+    -Dconcheck=false \
+    -Dcrypto=null \
+    -Dppp=false \
+    -Dmodem_manager=false \
+    -Dofono=false \
+    -Dteamdctl=false \
+    -Dovs=false \
+    -Dnm_cloud_setup=false \
+    -Dnbft=false \
+    -Dclat=false \
+    -Diwd=true \
+    -Dreadline=libreadline \
+    -Dnmcli=true \
+    -Dnmtui=false \
+    -Dqt=false \
+    -Dintrospection=false \
+    -Dvapi=false \
+    -Ddocs=false \
+    -Dman=false \
+    -Dtests=no \
+    -Dfirewalld_zone=false \
+    -Dmore_asserts=no \
+    -Dmore_logging=false \
+    build
+
+ninja -C build
+ninja -C build install
+
+# The upstream default configuration is keyfile-only. Enable Wi-Fi scanning
+# without MAC randomization in the installer/live environment and keep the
+# same deterministic settings in installed systems.
+mkdir -p "$1/etc/NetworkManager"
+cp -f NetworkManager.conf "$1/etc/NetworkManager/NetworkManager.conf"
+
+# The base seed ships systemd-resolved. Tell NetworkManager to write a regular
+# resolv.conf; the installer can replace it with a resolved symlink later.
+mkdir -p "$1/etc/NetworkManager/conf.d"
+cat > "$1/etc/NetworkManager/conf.d/10-bidonaos-dns.conf" <<'EOF2'
+[main]
+rc-manager=file
+dns=default
+EOF2
+
+rm -rf "$1/usr/share/doc" "$1/usr/share/man"

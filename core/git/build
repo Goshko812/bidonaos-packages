@@ -1,6 +1,16 @@
 #!/bin/sh -e
 
-export CFLAGS="$CFLAGS -static"
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+static=
+curl_libs=$(curl-config --libs)
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    export CFLAGS="$CFLAGS -static"
+    curl_libs=$(curl-config --static-libs)
+fi
 
 cat > config.mak <<EOF
 NO_GETTEXT=YesPlease
@@ -22,7 +32,7 @@ EOF
     ac_cv_snprintf_returns_bogus=no \
     ac_cv_fread_reads_directories=yes
 
-make NO_RUST=YesPlease LIBS="$(curl-config --static-libs) libgit.a -lz"
+make NO_RUST=YesPlease LIBS="$curl_libs libgit.a -lz"
 make NO_RUST=YesPlease install
 
 cp -Rf man "$1/usr/share/man"

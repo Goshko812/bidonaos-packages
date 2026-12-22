@@ -4,8 +4,17 @@ for patch in patch/*.patch; do
     patch -p1 < "$patch"
 done
 
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+static=
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    static="-static"
+fi
 make CC="$CC $CFLAGS -fPIC $LDFLAGS" -f Makefile-libbz2_so
-make CC="$CC $CFLAGS -static -fPIC $LDFLAGS" bzip2
+make CC="$CC $CFLAGS $static -fPIC $LDFLAGS" bzip2
 
 mkdir -p \
     "$1/usr/bin" \

@@ -3,12 +3,21 @@
 # Intentional, globbing disabled.
 # shellcheck disable=2086
 
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
 set -- pigz.o yarn.o try.o
 
 for f do
     "$CC" -c -o "$f" "${f%%.o}.c" $CPPFLAGS -DNOZOPFLI $CFLAGS
 done
-"$CC" -static -o pigz "$@" $CPPFLAGS $CFLAGS -lz $LDFLAGS
+static=
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    static="-static"
+fi
+"$CC" $static -o pigz "$@" $CPPFLAGS $CFLAGS -lz $LDFLAGS
 
 mkdir -p \
     "$DESTDIR/usr/bin" \

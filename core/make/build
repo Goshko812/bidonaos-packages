@@ -1,6 +1,15 @@
 #!/bin/sh -e
 
-export CFLAGS="$CFLAGS -std=gnu17 -static"
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
+static=
+if [ "$BIDONOV_PROFILE" = minimal ]; then
+    static="-static"
+fi
+export CFLAGS="$CFLAGS -std=gnu17 $static"
 
 ./configure \
     --prefix=/usr

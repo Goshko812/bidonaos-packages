@@ -8,8 +8,8 @@ A profile is a build configuration, not a separate repository tree.
 
 - **`minimal`**: musl + BusyBox + `baseinit`/runit applets, no D-Bus/systemd
   (the 0.1.0-era setup; kept and maintained as an option).
-- **`full`**: glibc + systemd + D-Bus + normal Linux services (work in progress
-  for 0.2.0).
+- **`full`**: glibc + systemd + D-Bus + normal Linux services (available in
+  0.2.0; desktop services such as NetworkManager and PipeWire are later work).
 
 Profile bootstrap configurations live in:
 

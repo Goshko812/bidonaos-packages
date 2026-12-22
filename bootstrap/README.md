@@ -43,7 +43,7 @@ The default output is `bidonov-chroot-YY.MM.DD.tar.xz` in the current
 directory. Pass an explicit versioned path to choose the release name:
 
 ```sh
-./bootstrap/bootstrap.sh bidonov-chroot-0.1.0.tar.xz
+./bootstrap/bootstrap.sh bidonov-chroot-0.2.0-minimal.tar.xz
 ```
 
 The script also writes a matching `.sha256` checksum. It reuses the host's

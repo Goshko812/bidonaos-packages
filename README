@@ -13,10 +13,13 @@ The package manager is bidonov. Repository search paths are configured with
 BIDONOV_PATH.
 
 Bootstrap archives are minimal chroot build environments and are not full
-installable OS images. The 0.1.0 release uses Binutils 2.47 and is not hardened
-for untrusted object files. Release archives are signed with the BidonaOS
-release key published at `signing/bidonaos-release-key.asc`; verify the key
-fingerprint and detached signature as described in `docs/installation.md`.
+installable OS images. The 0.2.0 release provides separate `minimal`
+(musl/BusyBox) and `full` (glibc/systemd/D-Bus) bootstrap archives built from
+the same recipe tree; do not mix packages between profiles. Both profiles use
+Binutils 2.47, which is not hardened for untrusted object files. Release
+archives are signed with the BidonaOS release key published at
+`signing/bidonaos-release-key.asc`; verify the key fingerprint and detached
+signature as described in `docs/installation.md`.
 
 The Linux kernel and bootloader are built and configured manually as described
 in `docs/installation.md`; no automated installer workflow is provided. The

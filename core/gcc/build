@@ -33,6 +33,11 @@ sed -i '/  template basic_ios<wchar_t>::operator void\*() const;/a #endif' \
 mkdir -p gcc-build
 cd gcc-build
 
+# Autoconf ignores cache variables passed as bare arguments, and the host
+# sys/sdt.h probe leaks into sysroot builds where the header is absent.
+sed -i 's|if test -f $target_header_dir/sys/sdt.h; then|if false; then|' \
+    ../gcc/configure
+
 gcc_cv_sys_sdt_h=no ../gcc/configure \
     libat_cv_have_ifunc=no \
     --prefix=/usr \

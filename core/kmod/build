@@ -4,6 +4,7 @@ export DESTDIR="$1"
 
 # BusyBox ln does not implement GNU's -r (relative) option. The tools are
 # installed alongside kmod, so a plain relative target is equivalent.
+# shellcheck disable=SC2016
 sed -i 's|ln -sfr "$DESTDIR@0@/kmod" "$DESTDIR@1@"|ln -sf kmod "$DESTDIR@1@"|' \
     meson.build
 

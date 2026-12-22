@@ -13,6 +13,7 @@ cp -a packaging/src/packaging "$site/"
 export PYTHONPATH="$site"
 
 if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    # shellcheck source=/dev/null
     . /etc/bidonaos/profile
 fi
 : "${BIDONOV_PROFILE:=minimal}"

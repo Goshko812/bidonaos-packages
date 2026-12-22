@@ -1,15 +1,24 @@
-# Installing BidonaOS 0.1.0
+# Installing BidonaOS 0.2.0
 
-This guide describes installing the BidonaOS 0.1.0 bootstrap from the live
+This guide describes installing the BidonaOS 0.2.0 bootstrap from the live
 CD/USB of another Linux distribution, following the same general workflow as
-the KISS installation guide. The bootstrap is a minimal chroot build
-environment, not a full installable operating system image. The Linux kernel
-is built and installed manually, and the bootloader, hardware setup, services,
-and users remain the system maintainer's responsibility.
+the KISS installation guide. The 0.2.0 release ships two bootstrap archives
+built from the same recipe tree:
 
-> **Security notice:** BidonaOS 0.1.0 uses Binutils 2.47 and must not be
-> treated as a hardened environment for untrusted object files. See
-> [security.md](security.md) for the reviewed advisories and limitations.
+- `bidonov-chroot-0.2.0-minimal.tar.xz` selects the `minimal` profile (musl,
+  BusyBox, and `baseinit`).
+- `bidonov-chroot-0.2.0-full.tar.xz` selects the `full` profile (glibc,
+  systemd, D-Bus, and PAM foundation; desktop services are later work).
+
+Choose one archive; do not mix packages between profiles. Each bootstrap is a
+minimal chroot build environment, not a full installable operating system
+image. The Linux kernel is built and installed manually, and the bootloader,
+hardware setup, services, and users remain the system maintainer's
+responsibility.
+
+> **Security notice:** BidonaOS 0.2.0 uses Binutils 2.47 in both profiles and
+> must not be treated as a hardened environment for untrusted object files.
+> See [security.md](security.md) for the reviewed advisories and limitations.
 
 You need root access, network connectivity, partition and filesystem tools,
 `tar`, `xz`, and a prepared `/etc/fstab` for the target system.
@@ -26,17 +35,21 @@ and filesystem support you will need later in the manual kernel build.
 
 ## Download and verify the bootstrap
 
-Bootstrap archives are named `bidonov-chroot-VERSION.tar.xz`; the 0.1.0
-release is `bidonov-chroot-0.1.0.tar.xz`. Obtain the archive, and its
+Bootstrap archives are named `bidonov-chroot-VERSION-PROFILE.tar.xz`. The
+0.2.0 release archives are `bidonov-chroot-0.2.0-minimal.tar.xz` and
+`bidonov-chroot-0.2.0-full.tar.xz`. Obtain the archive you need, and its
 accompanying `.sha256` and detached `.asc` files, from the release location.
 Release archives are signed with the BidonaOS release key.
 
-The 0.1.0 archive has SHA-256
-`6adacc71427a320592037fe483b3d784bdd0ff4fd46c7146d279a9aa00a6b81d`.
-Verify the checksum before extracting:
+The 0.2.0 archives have SHA-256:
+
+- minimal: `267ccc1c78369bd9ff5ddbc8a74c464bf8d81716f9fd169b4c1bfef324578475`
+- full: `935e7f5cf4cfec525807f8b58248aa4afcef2900704dc439cd12aa6614957907`
+
+Verify the checksum before extracting (substitute the archive you chose):
 
 ```sh
-sha256sum -c bidonov-chroot-VERSION.tar.xz.sha256
+sha256sum -c bidonov-chroot-0.2.0-minimal.tar.xz.sha256
 ```
 
 The checksum detects corruption and verifies that the archive matches the
@@ -50,7 +63,7 @@ E0FC EB23 1232 4D2C DF86 B89D A562 1356 2113 9F2F
 
 ```sh
 gpg --import bidonaos-release-key.asc
-gpg --verify bidonov-chroot-0.1.0.tar.xz.asc bidonov-chroot-0.1.0.tar.xz
+gpg --verify bidonov-chroot-0.2.0-minimal.tar.xz.asc bidonov-chroot-0.2.0-minimal.tar.xz
 ```
 
 The signature authenticates the archive; the checksum detects corruption.
@@ -246,11 +259,18 @@ names can be abbreviated; `bidonov b` is equivalent to `bidonov build`.
 
 ### Init scripts
 
-BidonaOS uses the portable `baseinit` initialization framework by default:
+The `minimal` profile uses the portable `baseinit` initialization framework by
+default:
 
 ```sh
 bidonov build baseinit
 ```
+
+The `full` profile already ships systemd as `/usr/bin/init` with the default
+target `multi-user.target`; do not install `baseinit` into a full-profile
+root. If the root has no `/etc/machine-id`, `systemd-firstboot` may run an
+interactive setup prompt on first boot; complete it or pass
+`systemd.firstboot=off` on the kernel command line.
 
 ### Bootloader
 

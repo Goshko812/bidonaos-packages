@@ -78,6 +78,14 @@ rebuild itself. The bootstrap script points stage 2's git at stage 1's
 Packages that are different software (for example `core/musl` vs `core/glibc`,
 or `core/baseinit` vs `core/systemd`) remain separate recipes in `core/`.
 
+In the full profile, BusyBox still provides fallback applets for commands not
+supplied by the selected packages, but it does not own conflicts. Later
+packages park conflicting commands as alternatives; `bootstrap/rebuild.sh`
+activates those non-BusyBox alternatives before the in-chroot rebuild so
+normal `gawk`, `util-linux`, `kmod`, `ncurses`, and `systemd` tools are used
+and remain active after BusyBox is reinstalled. The full bootstrap also builds
+systemd with POSIX `sh` helpers rather than requiring `bash`.
+
 ## Bootstrap artifacts
 
 The minimal and full profiles need separate prebuilt bootstrap archives because

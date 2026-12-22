@@ -2,6 +2,17 @@
 
 Review date: 2026-12-21
 
+BidonaOS 0.2.0 note (2026-12-22): the 0.2.0 release provides separate
+`minimal` (musl/BusyBox) and `full` (glibc/systemd/D-Bus/PAM) bootstrap
+archives built from the same recipe tree. Both include Binutils 2.47 and
+remain subject to the Binutils limitations documented below for untrusted
+object files. The added full-profile packages (glibc 2.44, systemd 263,
+libxcrypt 4.5.2, D-Bus 1.16.6, Linux-PAM 1.7.4, kmod 34.4, libseccomp 2.6.2,
+GCC 16.2.0, Python 3.15.3, and Perl 5.44.0) have been version-checked and
+build-verified, but are not covered by the detailed CVE review below, which
+applies to the 0.1.0 archive. Both profiles remain minimal chroot build
+environments, not hardened installable OS images.
+
 BidonaOS 0.1.0 review note (2026-12-21): this review covers the 0.1.0 bootstrap
 archive built from the release recipes. It contains the 20 base packages,
 including Binutils 2.47-2, OpenSSL 4.1.1-4 with bundled libretls 3.8.1, XZ

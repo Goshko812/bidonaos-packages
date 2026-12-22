@@ -301,6 +301,10 @@ EOF
 		rm -rf "$created_tmp"
 	fi
 
+	# The in-chroot rebuild creates its dummy package under /tmp. Remove it
+	# if a temporary directory located under /tmp kept it in the staged root.
+	rm -rf "$TMPDIR/$STAGE2/tmp/pkg"
+
 	for path in \
 		usr/bin/bidonov \
 		var/db/bidonov/installed/bidonov \

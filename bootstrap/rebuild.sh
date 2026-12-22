@@ -66,3 +66,5 @@ for pkg in "$@"; do
 
 	BIDONOV_FORCE=1 BIDONOV_PROMPT=0 bidonov remove "$pkg"
 done
+
+rm -rf "$DUMMY_PACKAGE_DIR"

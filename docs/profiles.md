@@ -62,6 +62,19 @@ needed to build systemd. The remaining full desktop services are the next
 integration step. `extra/rust` still needs a profile-aware source/target split
 for full builds.
 
+## Full-profile bootstrap host
+
+The bootstrap exposes the stage-1 target libraries through `LD_LIBRARY_PATH`
+while host tools are still running. For the full profile this includes the
+target glibc, so the host dynamic loader and libc must be the same version as
+`core/glibc` or newer (currently glibc 2.44). Building the full profile from a
+0.1.0 musl BidonaOS root is not supported without a cross-bootstrap.
+
+Build the full profile inside an existing full-profile root or on a glibc host
+with a matching/newer glibc runtime. Once a full-profile root exists it can
+rebuild itself. The bootstrap script points stage 2's git at stage 1's
+`git-core` so new git builtins are not shadowed by an older host git.
+
 Packages that are different software (for example `core/musl` vs `core/glibc`,
 or `core/baseinit` vs `core/systemd`) remain separate recipes in `core/`.
 

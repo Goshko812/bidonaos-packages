@@ -1,5 +1,10 @@
 #!/bin/sh -e
 
+if [ -z "${BIDONOV_PROFILE:-}" ] && [ -r /etc/bidonaos/profile ]; then
+    . /etc/bidonaos/profile
+fi
+: "${BIDONOV_PROFILE:=minimal}"
+
 mkdir -m 755 \
     "$1/boot" \
     "$1/dev" \
@@ -66,6 +71,12 @@ chmod 600 \
 mkdir -p "$1/etc/bidonaos"
 printf 'BIDONOV_PROFILE=%s\n' "${BIDONOV_PROFILE:-minimal}" \
     > "$1/etc/bidonaos/profile"
+
+if [ "$BIDONOV_PROFILE" = full ]; then
+    mkdir -p "$1/etc/systemd/system"
+    ln -sf /usr/lib/systemd/system/multi-user.target \
+        "$1/etc/systemd/system/default.target"
+fi
 
 rm -f "$1/etc/LICENSE"
 mkdir -p "$1/usr/share/licenses/baselayout"

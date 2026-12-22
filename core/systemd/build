@@ -12,6 +12,59 @@ fi
 
 export DESTDIR="$1"
 
+# The bootstrap profile ships POSIX sh and gawk, not bash.  Convert the
+# build-time generator scripts from bash to POSIX sh (they only use pipefail)
+# and point meson's explicit 'bash' invocations at sh.
+for f in src/basic/generate-*.sh src/journal/generate-*.sh \
+    src/shared/generate-*.sh src/udev/generate-*.sh
+do
+    [ -f "$f" ] || continue
+    sed -i '/^set -o pipefail$/d' "$f"
+done
+for f in src/basic/meson.build src/journal/meson.build \
+    src/shared/meson.build src/udev/meson.build src/version/meson.build
+do
+    [ -f "$f" ] || continue
+    sed -i "s/'bash'/'sh'/g" "$f"
+done
+
+# Builds from release tarballs have no .git directory, so keep the POSIX
+# equivalent of the upstream vcs-tag helper without bash-only syntax.
+cat > tools/vcs-tag.sh <<'EOF'
+#!/bin/sh
+set -e
+
+export GIT_OPTIONAL_LOCKS=0
+
+INPUT="$1"
+MODE="$2"
+ENABLED="$3"
+SOURCE_ROOT="$4"
+
+if [ "$ENABLED" = 0 ] || [ ! -e "$SOURCE_ROOT/.git" ] ||
+    ! command -v git >/dev/null 2>&1 ||
+    git -C "$SOURCE_ROOT" describe --tags --exact-match >/dev/null 2>&1
+then
+    sed -e 's/@VCS_TAG@//' "$INPUT"
+    exit 0
+fi
+
+if TAG="$(git -C "$SOURCE_ROOT" describe --abbrev=7 --match="" --always)"; then
+    TAG="-g$TAG"
+    if [ "$MODE" = developer ] &&
+        [ -n "$(git -C "$SOURCE_ROOT" status --porcelain --untracked-files=no)" ]
+    then
+        TAG="$TAG^"
+    fi
+else
+    echo "Warning: git describe failed; using the configured version without a VCS tag." >&2
+    TAG=""
+fi
+
+sed -e "s/@VCS_TAG@/$TAG/" "$INPUT"
+EOF
+chmod +x tools/vcs-tag.sh
+
 # BusyBox ln does not support GNU's -r option. Use absolute symlink targets
 # without the staging DESTDIR prefix for systemd's install-time links.
 sed -i 's|-frsT -- "${DESTDIR:-}@0@"|-fsT -- "@0@"|' meson.build

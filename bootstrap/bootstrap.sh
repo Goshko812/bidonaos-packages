@@ -39,6 +39,10 @@ for cmd in bidonov bidonov-new bwrap unshare tar xz sha256sum; do
 	}
 done
 
+# Capture the host unshare before stage cleanup paths can shadow it with a
+# freshly built BusyBox/package applet.
+UNSHARE="$(command -v unshare)"
+
 OUTFILE="${1:-$PWD/bidonov-chroot-$(date +'%y.%m.%d').tar.xz}"
 OUTDIR="$(dirname "$OUTFILE")"
 OUTBASE="$(basename "$OUTFILE")"
@@ -174,7 +178,7 @@ set +e
 
 		cd "$DUMMY_PACKAGE_DIR"
 		LOGNAME=root BIDONOV_PROMPT=0 \
-			unshare -r bidonov build
+			"$UNSHARE" -r bidonov build
 	)
 
 	# Rebuild using libraries and toolchain built above.
@@ -216,7 +220,7 @@ EOF
 		CFLAGS="$CFLAGS --sysroot=$TMPDIR/$STAGE1" \
 		CXXFLAGS="$CXXFLAGS --sysroot=$TMPDIR/$STAGE1" \
 		LOGNAME=root BIDONOV_PROMPT=0 \
-			unshare -r bidonov build
+			"$UNSHARE" -r bidonov build
 	)
 
 	rm -rf "${TMPDIR:?}/$STAGE1"
@@ -309,10 +313,10 @@ EOF
 	done
 
 	if [ "$COMPRESS" = 1 ]; then
-		unshare -r tar --numeric-owner \
+		"$UNSHARE" -r tar --numeric-owner \
 			-C "$TMPDIR/$STAGE2" -cJf "$OUTFILE" .
 	else
-		unshare -r tar --numeric-owner \
+		"$UNSHARE" -r tar --numeric-owner \
 			-C "$TMPDIR/$STAGE2" -cf "$OUTFILE" .
 	fi
 

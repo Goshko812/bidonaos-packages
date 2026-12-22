@@ -35,6 +35,7 @@ cd gcc-build
 
 ../gcc/configure \
     libat_cv_have_ifunc=no \
+    gcc_cv_sys_sdt_h=no \
     --prefix=/usr \
     --libexecdir=/usr/lib \
     --mandir=/usr/share/man \

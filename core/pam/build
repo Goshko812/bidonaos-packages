@@ -29,3 +29,34 @@ ninja -C build install
 rm -rf \
     "$1/usr/share/doc" \
     "$1/usr/share/man"
+
+# Local console login and privilege-switch PAM stacks for the full profile.
+mkdir -p "$1/etc/pam.d"
+
+cat > "$1/etc/pam.d/login" <<'EOF'
+#%PAM-1.0
+auth       required     pam_unix.so
+account    required     pam_unix.so
+password   required     pam_unix.so
+session    required     pam_unix.so
+EOF
+
+cat > "$1/etc/pam.d/su" <<'EOF'
+#%PAM-1.0
+auth       sufficient   pam_rootok.so
+auth       required     pam_unix.so
+account    required     pam_unix.so
+password   required     pam_unix.so
+session    required     pam_unix.so
+EOF
+
+cp -f "$1/etc/pam.d/su" "$1/etc/pam.d/su-l"
+cp -f "$1/etc/pam.d/su" "$1/etc/pam.d/runuser"
+
+cat > "$1/etc/pam.d/other" <<'EOF'
+#%PAM-1.0
+auth       required     pam_deny.so
+account    required     pam_deny.so
+password   required     pam_deny.so
+session    required     pam_deny.so
+EOF

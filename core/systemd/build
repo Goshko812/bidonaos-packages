@@ -12,6 +12,10 @@ fi
 
 export DESTDIR="$1"
 
+# BusyBox ln does not support GNU's -r option. Use absolute symlink targets
+# without the staging DESTDIR prefix for systemd's install-time links.
+sed -i 's|-frsT -- "${DESTDIR:-}@0@"|-fsT -- "@0@"|' meson.build
+
 meson setup \
     -Dprefix=/usr \
     -Dlibdir=/usr/lib \

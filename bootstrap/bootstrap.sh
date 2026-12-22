@@ -148,6 +148,16 @@ set +e
 		setenv "$TMPDIR/$STAGE1"
 		# Let the host git use its own installed helpers during stage 1.
 		unset GIT_EXEC_PATH
+		if [ "$BIDONOV_PROFILE" = full ]; then
+			# Use metadata from the growing stage-1 sysroot so packages
+			# compile against matching headers and libraries instead of
+			# host distribution pkg-config files.
+			export PKG_CONFIG_PATH=
+			# shellcheck disable=2030
+			export PKG_CONFIG_SYSROOT_DIR="$TMPDIR/$STAGE1"
+			# shellcheck disable=2030
+			export PKG_CONFIG_LIBDIR="$TMPDIR/$STAGE1/usr/lib/pkgconfig:$TMPDIR/$STAGE1/usr/share/pkgconfig"
+		fi
 		# shellcheck disable=2030
 		export LD_LIBRARY_PATH="$TMPDIR/$STAGE1/lib"
 		# shellcheck disable=2030

@@ -146,6 +146,8 @@ set +e
 	# Initial build using host toolchain.
 	(
 		setenv "$TMPDIR/$STAGE1"
+		# Let the host git use its own installed helpers during stage 1.
+		unset GIT_EXEC_PATH
 		# shellcheck disable=2030
 		export LD_LIBRARY_PATH="$TMPDIR/$STAGE1/lib"
 		# shellcheck disable=2030
@@ -159,6 +161,10 @@ set +e
 	# Rebuild using libraries and toolchain built above.
 	(
 		setenv "$TMPDIR/$STAGE2"
+		# Stage 1's git prepends its compiled-in exec path to PATH. Point it
+		# at stage 1 so builtins do not resolve to the host's older git.
+		# shellcheck disable=2031
+		export GIT_EXEC_PATH="$TMPDIR/$STAGE1/usr/lib/git-core"
 		# shellcheck disable=2031
 		export LD_LIBRARY_PATH="$TMPDIR/$STAGE2/lib:$TMPDIR/$STAGE1/lib"
 		# shellcheck disable=2031

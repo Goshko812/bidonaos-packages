@@ -35,8 +35,11 @@ cd gcc-build
 
 # Autoconf ignores cache variables passed as bare arguments, and the host
 # sys/sdt.h probe leaks into sysroot builds where the header is absent.
-sed -i 's|if test -f $target_header_dir/sys/sdt.h; then|if false; then|' \
-    ../gcc/configure
+# Patch the compiler's sub-configure as well as the top-level configure.
+for f in ../gcc/configure ../gcc/gcc/configure; do
+    [ -f "$f" ] || continue
+    sed -i 's|if test -f $target_header_dir/sys/sdt.h; then|if false; then|' "$f"
+done
 
 gcc_cv_sys_sdt_h=no ../gcc/configure \
     libat_cv_have_ifunc=no \

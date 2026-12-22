@@ -157,6 +157,15 @@ set +e
 			export PKG_CONFIG_SYSROOT_DIR="$TMPDIR/$STAGE1"
 			# shellcheck disable=2030
 			export PKG_CONFIG_LIBDIR="$TMPDIR/$STAGE1/usr/lib/pkgconfig:$TMPDIR/$STAGE1/usr/share/pkgconfig"
+			# pkg-config would emit -I$STAGE1/usr/include here, which
+			# precedes -isystem overrides such as systemd's. Suppress it
+			# and provide the same directory as a system include path.
+			# shellcheck disable=2030
+			export PKG_CONFIG_SYSTEM_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include"
+			# shellcheck disable=2030
+			export C_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+			# shellcheck disable=2030
+			export CPLUS_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
 		fi
 		# shellcheck disable=2030
 		export LD_LIBRARY_PATH="$TMPDIR/$STAGE1/lib"
@@ -175,6 +184,11 @@ set +e
 		# at stage 1 so builtins do not resolve to the host's older git.
 		# shellcheck disable=2031
 		export GIT_EXEC_PATH="$TMPDIR/$STAGE1/usr/lib/git-core"
+		# The compiler already searches the stage-1 sysroot; suppress
+		# explicit -I entries for its system include directory so package
+		# -isystem overrides keep working.
+		# shellcheck disable=2031
+		export PKG_CONFIG_SYSTEM_INCLUDE_PATH="$TMPDIR/$STAGE1/usr/include"
 		# shellcheck disable=2031
 		export LD_LIBRARY_PATH="$TMPDIR/$STAGE2/lib:$TMPDIR/$STAGE1/lib"
 		# shellcheck disable=2031

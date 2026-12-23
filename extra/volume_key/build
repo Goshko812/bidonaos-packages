@@ -8,11 +8,14 @@ if [ ! -x ./configure ]; then
         autoreconf -fi
     fi
 fi
+export LIBS="$LIBS -lgpgme"
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --without-python \
+    --without-python3
 make
 make DESTDIR="$1" install

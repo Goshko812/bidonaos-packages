@@ -2,8 +2,6 @@
 if [ ! -x ./configure ]; then
     if [ -x ./autogen.sh ]; then
         NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
     else
         autoreconf -fi
     fi
@@ -11,8 +9,15 @@ fi
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
+    --libexecdir=/usr/lib \
+    --sbindir=/usr/bin \
     --sysconfdir=/etc \
     --localstatedir=/var \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system \
+    --disable-gtk-doc \
+    --disable-introspection \
+    --enable-btrfs \
+    --enable-lvm2 \
     --disable-static
 make
 make DESTDIR="$1" install

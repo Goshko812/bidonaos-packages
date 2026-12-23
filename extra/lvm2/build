@@ -13,6 +13,7 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
+    --enable-pkgconfig \
     --disable-static
 make
 make DESTDIR="$1" install

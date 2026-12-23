@@ -1,4 +1,6 @@
 #!/bin/sh -e
+# ext2fs.pc lists com_err as a private dependency; add it for shared-plugin links.
+export LIBS="$LIBS -lcom_err"
 if [ ! -x ./configure ]; then
     if [ -x ./autogen.sh ]; then
         NOCONFIGURE=1 ./autogen.sh
@@ -13,6 +15,10 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
+    --without-python3 \
+    --without-gtk-doc \
+    --disable-introspection \
+    --without-nvdimm \
     --disable-static
 make
 make DESTDIR="$1" install

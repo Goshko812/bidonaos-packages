@@ -11,3 +11,4 @@ make make
 meson make
 pkgconf make
 samurai make
+python-parameterized

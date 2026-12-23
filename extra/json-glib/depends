@@ -2,7 +2,6 @@ glib
 glibc
 gcc make
 git make
-gobject-introspection make
 make make
 meson make
 pkgconf make

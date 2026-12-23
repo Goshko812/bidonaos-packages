@@ -13,6 +13,9 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
+    --sbindir=/usr/bin \
+    --disable-ssh-token \
+    --disable-asciidoc \
     --disable-static
 make
 make DESTDIR="$1" install

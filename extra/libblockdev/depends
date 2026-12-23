@@ -26,3 +26,4 @@ libtool make
 make make
 pkgconf make
 python make
+libyaml

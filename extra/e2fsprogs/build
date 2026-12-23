@@ -4,7 +4,7 @@ export LDFLAGS="$LDFLAGS -static"
 
 # Build as C17 for compatibility with older embedded userspace code.
 export CFLAGS
-CFLAGS="$CFLAGS -std=gnu17"
+CFLAGS="$CFLAGS -std=gnu17 -fPIC"
 
 ./configure \
     --prefix=/usr \

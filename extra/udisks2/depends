@@ -17,3 +17,4 @@ libtool make
 lvm2 make
 make make
 pkgconf make
+gtk-doc make

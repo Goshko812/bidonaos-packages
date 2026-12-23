@@ -1,3 +1,10 @@
 #!/bin/sh -e
-make
-make DESTDIR="$1" install
+cd libraries/liblmdb
+make OPT="$CFLAGS" CPPFLAGS="$CPPFLAGS" LDFLAGS="$LDFLAGS -pthread" prefix=/usr
+make DESTDIR="$1" prefix=/usr install
+if [ -d "$1/usr/man" ]; then
+    mkdir -p "$1/usr/share"
+    mv "$1/usr/man" "$1/usr/share/man"
+fi
+install -Dm644 lmdb.pc "$1/usr/lib/pkgconfig/lmdb.pc"
+install -Dm644 LICENSE "$1/usr/share/licenses/lmdb/LICENSE"

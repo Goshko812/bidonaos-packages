@@ -2,8 +2,6 @@
 if [ ! -x ./configure ]; then
     if [ -x ./autogen.sh ]; then
         NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
     else
         autoreconf -fi
     fi
@@ -12,7 +10,9 @@ fi
     --prefix=/usr \
     --libdir=/usr/lib \
     --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
-make
-make DESTDIR="$1" install
+    --disable-static \
+    --enable-dynamic
+make -C include
+make -C libraries
+make DESTDIR="$1" -C include install
+make DESTDIR="$1" -C libraries install

@@ -1,5 +1,5 @@
 default-cursors
 ________________________________________________________________________________
 
-Native data recipe for the system default cursor theme pointer. Sets the
-default GTK/fontconfig/X11 cursor theme to inherit from Adwaita.
+Native data recipe for the system default cursor pointer theme. Sets the
+default icon theme to inherit from Adwaita using only installed data files.

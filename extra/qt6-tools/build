@@ -1,9 +1,7 @@
 #!/bin/sh -e
-# Point the qlitehtml submodule at the pinned local source checkout.
-git submodule init
-git submodule set-url src/assistant/qlitehtml "$PWD/qlitehtml"
-git -c protocol.file.allow=always submodule update
-git -C src/assistant/qlitehtml checkout 1f56cfe0a8e9a8a99072e0d325632bd8dc0e20d3
+# Use the pinned local qlitehtml source instead of fetching the submodule.
+rm -rf src/assistant/qlitehtml
+cp -a qlitehtml src/assistant/qlitehtml
 
 cmake -S . -B build \
     -DCMAKE_INSTALL_PREFIX=/usr \

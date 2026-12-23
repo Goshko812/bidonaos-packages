@@ -1,4 +1,10 @@
 #!/bin/sh -e
+# Point the qlitehtml submodule at the pinned local source checkout.
+git submodule init
+git submodule set-url src/assistant/qlitehtml "$PWD/qlitehtml"
+git -c protocol.file.allow=always submodule update
+git -C src/assistant/qlitehtml checkout 1f56cfe0a8e9a8a99072e0d325632bd8dc0e20d3
+
 cmake -S . -B build \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
@@ -6,6 +12,8 @@ cmake -S . -B build \
     -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DQT_INSTALL_XDG_DESKTOP_ENTRIES=ON \
+    -DQLITEHTML_USE_SYSTEM_LITEHTML=ON \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build

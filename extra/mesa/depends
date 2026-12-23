@@ -12,3 +12,9 @@ python make
 wayland
 wayland-protocols make
 zlib
+libx11
+libxext
+libxfixes
+libxshmfence
+libxcb
+libglvnd

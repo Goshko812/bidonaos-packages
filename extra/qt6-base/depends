@@ -47,3 +47,4 @@ gtk+3 make
 make make
 pkgconf make
 samurai make
+perl make

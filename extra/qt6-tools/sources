@@ -1,2 +1,2 @@
 git+https://code.qt.io/qt/qttools@v6.12.1
-git+https://code.qt.io/playground/qlitehtml qlitehtml
+git+https://code.qt.io/playground/qlitehtml@1f56cfe0a8e9a8a99072e0d325632bd8dc0e20d3 qlitehtml

@@ -8,7 +8,19 @@ sed 's/\(LLVM_ENABLE_TERMINFO\) 1/\1 2/' \
     cmake/config-ix.cmake > _
 mv -f _ cmake/config-ix.cmake
 
-cmake -B build \
+# Configure only llvm-config and libLLVM.so; the other command-line tools are
+# not needed by Mesa or the desktop closure and add a large build cost.
+python3 - <<'PY' > ../llvm-tools.cmake
+from pathlib import Path
+keep = {"llvm-config", "llvm-shlib"}
+for d in sorted(Path("tools").iterdir()):
+    if not (d / "CMakeLists.txt").is_file() or d.name in keep:
+        continue
+    name = d.name.upper().replace("-", "_")
+    print(f'set(LLVM_TOOL_{name}_BUILD OFF CACHE BOOL "" FORCE)')
+PY
+
+cmake -C ../llvm-tools.cmake -B build \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DLLVM_BUILD_LLVM_DYLIB=ON \
@@ -20,9 +32,11 @@ cmake -B build \
     -DLLVM_INCLUDE_EXAMPLES=OFF \
     -DLLVM_INCLUDE_DOCS=OFF \
     -DLLVM_INCLUDE_TESTS=OFF \
+    -DLLVM_INCLUDE_UTILS=OFF \
+    -DLLVM_BUILD_UTILS=OFF \
     -DLLVM_ENABLE_TERMINFO=OFF \
     -DLLVM_ENABLE_LIBXML2=OFF \
     -Wno-dev
 
-cmake --build   build
-cmake --install build
+cmake --build build
+DESTDIR="$1" cmake --install build

@@ -8,7 +8,7 @@ cmake -S . -B build \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DQT6=ON \
     -DBUILD_TESTS=OFF \
-    -DQCA_INSTALL_IN_QT_PREFIX=ON \
+    -DQCA_INSTALL_IN_QT_PREFIX=OFF \
     -DQCA_MAN_INSTALL_DIR=/usr/share/man \
     -DBUILD_TESTING=OFF
 cmake --build build

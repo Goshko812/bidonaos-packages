@@ -1,14 +1,16 @@
 #!/bin/sh -e
 ./build.sh --disable-tests --enable-libpkix --opt --system-nspr --system-sqlite
-# Install the built NSS libraries, headers, tools, and pkg-config metadata.
-libdir="$1/usr/lib"
-includedir="$1/usr/include/nss"
-mkdir -p "$libdir" "$includedir" "$1/usr/bin"
-install -Dt "$libdir" ../dist/Release/lib/*.so
-install -Dt "$includedir" -m644 ../dist/public/nss/*.h
-for util in ../dist/Release/bin/*util ../dist/Release/bin/nss ../dist/Release/bin/shlibsign ../dist/Release/bin/signver ../dist/Release/bin/ssltap; do
+stage="$1"
+libdir=/usr/lib
+includedir=/usr/include/nss
+mkdir -p "$stage$libdir" "$stage$includedir" "$stage/usr/bin"
+install -Dt "$stage$libdir" ../dist/Release/lib/*.so
+install -Dt "$stage$includedir" -m644 ../dist/public/nss/*.h
+for util in ../dist/Release/bin/*util ../dist/Release/bin/nss \
+    ../dist/Release/bin/shlibsign ../dist/Release/bin/signver \
+    ../dist/Release/bin/ssltap; do
     [ -e "$util" ] || continue
-    install -Dt "$1/usr/bin" "$util"
+    install -Dt "$stage/usr/bin" "$util"
 done
 nsprver=$(pkg-config --modversion nspr)
 nssver=3.135
@@ -19,8 +21,8 @@ sed pkg/pkg-config/nss.pc.in \
     -e "s,%includedir%,$includedir,g" \
     -e "s,%NSPR_VERSION%,$nsprver,g" \
     -e "s,%NSS_VERSION%,$nssver,g" |
-    install -Dm644 /dev/stdin "$libdir/pkgconfig/nss.pc"
-ln -sf nss.pc "$libdir/pkgconfig/mozilla-nss.pc"
+    install -Dm644 /dev/stdin "$stage$libdir/pkgconfig/nss.pc"
+ln -sf nss.pc "$stage$libdir/pkgconfig/mozilla-nss.pc"
 vmajor=$(awk '/#define NSS_VMAJOR/ {print $3}' lib/nss/nss.h)
 vminor=$(awk '/#define NSS_VMINOR/ {print $3}' lib/nss/nss.h)
 vpatch=$(awk '/#define NSS_VPATCH/ {print $3}' lib/nss/nss.h)
@@ -32,5 +34,5 @@ sed pkg/pkg-config/nss-config.in \
     -e "s,@MOD_MAJOR_VERSION@,$vmajor,g" \
     -e "s,@MOD_MINOR_VERSION@,$vminor,g" \
     -e "s,@MOD_PATCH_VERSION@,$vpatch,g" |
-    install -D /dev/stdin "$1/usr/bin/nss-config"
-ln -sf pkcs11/p11-kit-trust.so "$libdir/libnssckbi.so"
+    install -D /dev/stdin "$stage/usr/bin/nss-config"
+ln -sf pkcs11/p11-kit-trust.so "$stage$libdir/libnssckbi.so"

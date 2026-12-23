@@ -4,7 +4,6 @@ nss
 openssl
 qt6-5compat
 qt6-base
-botan make
 cmake make
 libgcrypt make
 libsasl make

@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+export DESTDIR="$1"
+
 : > tests/meson.build
 
 meson \
@@ -10,6 +12,7 @@ meson \
     -Dpng=enabled \
     -Dtiff=disabled \
     -Dglycin=disabled \
+    -Dintrospection=disabled \
     -Ddocumentation=false \
     -Dman=false \
     -Dgio_sniffing=false \

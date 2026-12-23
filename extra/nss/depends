@@ -10,3 +10,4 @@ make make
 perl make
 pkgconf make
 python make
+gyp make

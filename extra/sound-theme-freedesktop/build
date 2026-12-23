@@ -1,18 +1,6 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
-./configure \
-    --prefix=/usr \
-    --libdir=/usr/lib \
-    --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
-make
-make DESTDIR="$1" install
+install -d "$1/usr/share/sounds/freedesktop/stereo"
+install -m644 index.theme.in "$1/usr/share/sounds/freedesktop/index.theme"
+install -m644 stereo/*.oga "$1/usr/share/sounds/freedesktop/stereo/"
+install -Dm644 CREDITS \
+    "$1/usr/share/licenses/sound-theme-freedesktop/CREDITS"

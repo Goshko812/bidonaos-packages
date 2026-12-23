@@ -6,6 +6,11 @@ meson setup build \
     --localstatedir=/var \
     --buildtype=release \
     --auto-features=auto \
-    --wrap-mode=nodownload
+    --wrap-mode=nodownload \
+    -Dmanpage=false \
+    -Dvapi=false \
+    -Dgtk_doc=false \
+    -Dintrospection=false \
+    -Dtest_setup=disabled
 ninja -C build
 DESTDIR="$1" ninja -C build install

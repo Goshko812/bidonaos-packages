@@ -1,0 +1,8 @@
+glib
+glibc
+icu
+libxml2
+cmake make
+gcc make
+make make
+pkgconf make

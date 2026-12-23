@@ -5,10 +5,9 @@ glibc
 systemd
 autoconf make
 automake make
-cups make
 gcc make
 git make
-json-c make
 libtool make
 make make
 pkgconf make
+libical make

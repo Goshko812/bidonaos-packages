@@ -1,0 +1,5 @@
+libical
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libical, the iCalendar protocol library used
+by BlueZ (and other calendar/communication components).

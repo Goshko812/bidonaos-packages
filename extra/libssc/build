@@ -1,4 +1,12 @@
 #!/bin/sh -e
+# Disable GIR generation (base GLib GIR files are not present in this tree).
+python3 - <<'PY2'
+from pathlib import Path
+p = Path("src/meson.build")
+s = p.read_text()
+s = s.replace("if dependency('gobject-introspection-1.0', required: false).found()", "if false", 1)
+p.write_text(s)
+PY2
 meson setup build \
     --prefix=/usr \
     --libdir=lib \

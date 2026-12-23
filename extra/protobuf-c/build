@@ -8,6 +8,8 @@ if [ ! -x ./configure ]; then
         autoreconf -fi
     fi
 fi
+patch -p1 < protobuf-34-build-fix.patch
+sed -i 's/ax_cxx_compile_alternatives="17 1z"/ax_cxx_compile_alternatives="20 2a 17 1z"/' configure
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \

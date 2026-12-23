@@ -1,21 +1,20 @@
 #!/bin/sh -e
-if [ -f meson.build ]; then
-    meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release --auto-features=auto --wrap-mode=nodownload
-    ninja -C build
-    DESTDIR="$1" ninja -C build install
-elif [ -f CMakeLists.txt ]; then
-    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
-    cmake --build build
-    DESTDIR="$1" cmake --install build
-elif [ -x ./configure ] || [ -f configure.ac ] || [ -f configure.in ]; then
-    [ -x ./configure ] || autoreconf -fi
-    ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static
-    make
-    make DESTDIR="$1" install
-elif [ -f Makefile ] || [ -f makefile ]; then
-    make
-    make DESTDIR="$1" install
-else
-    echo "No supported native build system found" >&2
-    exit 1
+ROOT="$1" python3 - <<'PY'
+import os, shutil
+from pathlib import Path
+dest = Path(os.environ["ROOT"]) / "usr/share/fonts/noto"
+dest.mkdir(parents=True, exist_ok=True)
+count = 0
+for p in Path("fonts").glob("*/hinted/ttf/*"):
+    if p.suffix.lower() not in (".ttf", ".ttc"):
+        continue
+    name = p.name
+    if any(tag in name for tag in ("-Condensed", "-Semi", "-Extra")):
+        continue
+    shutil.copy2(p, dest / name)
+    count += 1
+print(f"installed {count} noto font files")
+PY
+if [ -f LICENSE ]; then
+    install -Dm644 LICENSE "$1/usr/share/licenses/noto-fonts/LICENSE"
 fi

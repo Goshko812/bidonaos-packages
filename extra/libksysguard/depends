@@ -1,0 +1,28 @@
+archpkg-runner
+gcc
+glibc
+kauth
+kconfig
+kcoreaddons
+kdeclarative
+ki18n
+kirigami
+kitemmodels
+knewstuff
+kpackage
+kquickcharts
+kservice
+libdrm
+libnl
+libpcap
+lm_sensors
+qt6-5compat
+qt6-base
+qt6-declarative
+solid
+systemd
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-tools make

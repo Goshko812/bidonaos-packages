@@ -1,0 +1,10 @@
+archpkg-runner
+bash
+gcc
+glibc
+libaec
+zlib
+cmake make
+git make
+make make
+pkgconf make

@@ -1,0 +1,5 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/gsm-fix-toast-install.patch
+arch/gsm-shared.patch

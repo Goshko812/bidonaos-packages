@@ -1,0 +1,9 @@
+archpkg-runner
+bash
+gcc
+glibc
+ncurses
+readline
+make make
+perl make
+pkgconf make

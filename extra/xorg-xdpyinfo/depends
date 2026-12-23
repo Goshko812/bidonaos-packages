@@ -1,0 +1,15 @@
+archpkg-runner
+glibc
+libx11
+libxcb
+libxcomposite
+libxext
+libxi
+libxinerama
+libxrender
+libxtst
+libxxf86vm
+gcc make
+make make
+pkgconf make
+xorgproto make

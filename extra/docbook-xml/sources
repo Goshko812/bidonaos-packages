@@ -1,0 +1,5 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/docbook-xml.install
+arch/license-from-upstream

@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="libblockdev libblockdev-crypto libblockdev-fs libblockdev-loop libblockdev-mdraid libblockdev-nvme libblockdev-part libblockdev-smart libblockdev-swap"
+exec archpkg-runner "$1"

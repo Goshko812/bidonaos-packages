@@ -1,0 +1,14 @@
+archpkg-runner
+bash
+glibc
+jbigkit
+libjpeg-turbo
+libpng
+libtiff
+libxml2
+perl
+zlib
+gcc make
+make make
+pkgconf make
+python make

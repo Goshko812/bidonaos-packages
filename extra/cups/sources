@@ -1,0 +1,10 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/cups-2.4.0-statedir.patch
+arch/cups-freebind.patch
+arch/cups.install
+arch/cups.logrotate
+arch/cups.pam
+arch/cups.sysusers
+arch/guid.patch

@@ -1,0 +1,18 @@
+archpkg-runner
+gcc
+glibc
+libx11
+libxcb
+vulkan-icd-loader
+wayland
+cmake make
+git make
+glslang make
+libxrandr make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+spirv-tools make
+wayland-protocols make

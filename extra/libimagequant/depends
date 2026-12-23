@@ -1,0 +1,6 @@
+archpkg-runner
+gcc
+make make
+pkgconf make
+rust make
+cargo-c make

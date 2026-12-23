@@ -1,0 +1,44 @@
+archpkg-runner
+dbus
+gcc
+glib
+glibc
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kdeclarative
+kguiaddons
+ki18n
+kio
+kirigami
+kirigami-addons
+kitemmodels
+kjobwidgets
+knotifications
+kpeople
+kservice
+kstatusnotifieritem
+kwindowsystem
+libei
+libevdev
+libfakekey
+libx11
+libxkbcommon
+libxtst
+modemmanager-qt
+openssl
+pulseaudio-qt
+qqc2-desktop-style
+qt6-base
+qt6-connectivity
+qt6-declarative
+qt6-multimedia
+solid
+wayland
+cmake make
+extra-cmake-modules make
+kpackage make
+make make
+pkgconf make
+wayland-protocols make

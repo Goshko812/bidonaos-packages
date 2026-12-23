@@ -1,0 +1,9 @@
+arch/46-noto-mono.conf
+arch/46-noto-sans.conf
+arch/46-noto-serif.conf
+arch/66-noto-mono.conf
+arch/66-noto-sans.conf
+arch/66-noto-serif.conf
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml

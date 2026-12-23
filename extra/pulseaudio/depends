@@ -1,0 +1,37 @@
+archpkg-runner
+bash
+dbus
+glib
+glibc
+libasyncns
+libsndfile
+libxcb
+systemd
+alsa-lib make
+attr make
+avahi make
+bluez make
+cmake make
+fftw make
+gcc make
+git make
+gtk+3 make
+jack2 make
+libcap make
+libice make
+libsm make
+libsoxr make
+libtool make
+libx11 make
+libxtst make
+make make
+meson make
+openssl make
+orc make
+pkgconf make
+python make
+samurai make
+sbc make
+speexdsp make
+tdb make
+webrtc-audio-processing-1 make

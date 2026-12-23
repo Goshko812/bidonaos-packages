@@ -1,0 +1,12 @@
+archpkg-runner
+glib
+glibc
+gnutls
+gsettings-desktop-schemas
+libproxy
+gcc make
+git make
+make make
+meson make
+pkgconf make
+samurai make

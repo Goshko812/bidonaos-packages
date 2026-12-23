@@ -1,0 +1,9 @@
+archpkg-runner
+gcc
+glibc
+onetbb
+cmake make
+git make
+make make
+pkgconf make
+rust make

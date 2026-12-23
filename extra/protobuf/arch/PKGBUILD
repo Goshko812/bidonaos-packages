@@ -1,0 +1,123 @@
+# Maintainer: Lukas Fleischer <lfleischer@archlinux.org>
+# Maintainer: Christian Heusel <gromit@archlinux.org>
+# Contributor: David Runge <dvzrv@archlinux.org>
+# Contributor: Aleksey Filippov <sarum9in@gmail.com>
+# Contributor: Bartłomiej Piotrowski <bpiotrowski@archlinux.org>
+# Contributor: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Contributor: Thomas S Hatch <thatch45@gmail.com>
+# Contributor: Geoffroy Carrier <geoffroy@archlinux.org>
+# Contributor: Daniel J Griffiths <ghost1227@archlinux.us>
+
+pkgbase='protobuf'
+pkgname=('protobuf' 'python-protobuf' 'ruby-google-protobuf')
+pkgver=37.1
+pkgrel=1
+pkgdesc="Protocol Buffers - Google's data interchange format"
+arch=('x86_64')
+url='https://developers.google.com/protocol-buffers/'
+license=('BSD-3-Clause')
+depends=(
+  'abseil-cpp'
+  'glibc'
+  'libgcc'
+  'libstdc++'
+  'zlib'
+)
+makedepends=(
+  'bazelisk'
+  'cmake'
+  'git'
+  'gtest'
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+  'ruby'
+  'ruby-erb'
+  'ruby-ffi-compiler'
+  'ruby-rake'
+  'ruby-rake-compiler'
+)
+checkdepends=(
+  python-pytest
+  python-numpy
+)
+source=(
+  git+https://github.com/protocolbuffers/protobuf.git#tag=v$pkgver
+  protobuf-fix-build-type-none.patch
+)
+sha512sums=('3c4c35bbe59e0c694311fbaad35b6898c89a7c539e17c49f1bf84a67f7f72296d34bd0835b4777f5c1b6b844ab6e99c2d5e567ee139f338a2274b8f837e9c708'
+            '18bc71031bbcbc3810a9985fa670465040f06a6c104ab8079b56bdfc499bb6cec40805a0cefd455031142490a576dc60aa8000523877ac0353b93558e9beabbd')
+
+options=(!lto)
+
+_gemname=google-protobuf
+
+prepare() {
+  cd "$pkgname"
+
+  patch -p1 < ../protobuf-fix-build-type-none.patch # Fix cmake config compatibility mode
+}
+
+build() {
+  local cmake_options=(
+    -B build
+    -D CMAKE_BUILD_TYPE=None
+    -D CMAKE_INSTALL_PREFIX=/usr
+    -D CMAKE_C_FLAGS="$CFLAGS -ffat-lto-objects"
+    -D CMAKE_CXX_FLAGS="$CXXFLAGS -ffat-lto-objects"
+    -D protobuf_BUILD_SHARED_LIBS=ON
+    -D protobuf_USE_EXTERNAL_GTEST=ON
+    -D protobuf_LOCAL_DEPENDENCIES_ONLY=ON
+    -S "$pkgbase"
+    -W no-dev
+  )
+
+  cmake "${cmake_options[@]}"
+  cmake --build build --verbose
+
+}
+
+check() {
+  ctest --test-dir build
+}
+
+package_protobuf() {
+  replaces=('protobuf-cpp')
+  provides=('libprotoc.so' 'libprotobuf.so' 'libprotobuf-lite.so')
+
+  DESTDIR="$pkgdir" cmake --install build
+
+  cd $pkgbase
+  install -vDm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -vDm 644 editors/protobuf-mode.el \
+    -t "$pkgdir/usr/share/emacs/site-lisp/"
+  install -vDm 644 editors/proto.vim \
+    -t "${pkgdir}/usr/share/vim/vimfiles/syntax"
+}
+
+package_python-protobuf() {
+  pkgdesc='Python 3 bindings for Google Protocol Buffers'
+  depends=(
+    "protobuf=$pkgver"
+    'python'
+  )
+
+  python -m installer --destdir="$pkgdir" "$pkgbase"/bazel-bin/python/dist/*.whl
+  install -vDm 644 $pkgbase/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+package_ruby-google-protobuf() {
+  pkgdesc='Ruby bindings for Google Protocol Buffers'
+  depends=(
+    'libgcc'
+    'ruby'
+    'ruby-bigdecimal'
+    'ruby-rake'
+  )
+
+  cp -a $pkgbase/ruby/tmp_install/* "$pkgdir"
+
+  install -vDm 644 $pkgbase/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm 0644 $pkgbase/ruby/*.md -t "$pkgdir/usr/share/doc/${pkgname}"
+}

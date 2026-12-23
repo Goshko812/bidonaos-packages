@@ -1,0 +1,4 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/source-highlight-gcc11.patch

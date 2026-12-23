@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="vulkan-icd-loader"
+exec archpkg-runner "$1"

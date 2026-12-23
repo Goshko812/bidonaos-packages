@@ -1,0 +1,31 @@
+archpkg-runner
+gcc
+glibc
+kcmutils
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+ki18n
+kio
+kirigami
+kirigami-addons
+kjobwidgets
+knotifications
+kservice
+kstatusnotifieritem
+ksvg
+kwindowsystem
+libplasma
+qqc2-desktop-style
+qt6-base
+qt6-declarative
+qt6-multimedia
+qt6-svg
+wayland
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+plasma-wayland-protocols make
+wayland-protocols make

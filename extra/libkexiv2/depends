@@ -1,0 +1,9 @@
+archpkg-runner
+exiv2
+gcc
+glibc
+qt6-base
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

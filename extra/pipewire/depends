@@ -1,0 +1,37 @@
+archpkg-runner
+alsa-lib
+avahi
+bluez
+dbus
+dconf
+fftw
+gcc
+glib
+glibc
+libebur128
+libfdk-aac
+libfreeaptx
+liblc3
+libldac
+libmysofa
+libsndfile
+libusb
+lilv
+ncurses
+opus
+pulseaudio
+readline
+sbc
+spandsp
+systemd
+webrtc-audio-processing-1
+git make
+graphviz make
+jack2 make
+libcanberra make
+libx11 make
+libxfixes make
+make make
+meson make
+pkgconf make
+samurai make

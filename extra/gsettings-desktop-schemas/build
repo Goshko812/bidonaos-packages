@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="gsettings-desktop-schemas gsettings-system-schemas"
+exec archpkg-runner "$1"

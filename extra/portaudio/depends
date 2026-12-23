@@ -1,0 +1,12 @@
+archpkg-runner
+alsa-lib
+gcc
+glibc
+jack2
+autoconf make
+automake make
+cmake make
+gettext make
+libtool make
+make make
+pkgconf make

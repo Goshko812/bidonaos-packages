@@ -1,0 +1,12 @@
+archpkg-runner
+bash
+file
+autoconf make
+automake make
+docbook-xsl make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make

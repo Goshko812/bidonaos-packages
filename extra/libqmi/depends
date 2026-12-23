@@ -1,0 +1,15 @@
+archpkg-runner
+bash
+gcc
+glib
+glibc
+libgudev
+libmbim
+libqrtr-glib
+git make
+gobject-introspection make
+help2man make
+make make
+meson make
+pkgconf make
+samurai make

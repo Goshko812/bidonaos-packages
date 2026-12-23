@@ -1,0 +1,6 @@
+archpkg-runner
+glibc
+libevent
+gcc make
+make make
+pkgconf make

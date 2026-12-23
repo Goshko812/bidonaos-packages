@@ -1,0 +1,24 @@
+archpkg-runner
+argon2
+botan
+gcc
+glibc
+hicolor-icon-theme
+libusb
+libx11
+libxtst
+pcsclite
+qrencode
+qt6-5compat
+qt6-base
+qt6-svg
+qt6-translations
+readline
+zlib
+appstream make
+cmake make
+git make
+make make
+openssh make
+pkgconf make
+qt6-tools make

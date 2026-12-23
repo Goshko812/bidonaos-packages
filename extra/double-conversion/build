@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="double-conversion"
+exec archpkg-runner "$1"

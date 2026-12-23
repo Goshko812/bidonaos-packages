@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="qt6-websockets"
+exec archpkg-runner "$1"

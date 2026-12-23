@@ -1,0 +1,4 @@
+arch/0001-Fix-compilation-with-GCC-15.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml

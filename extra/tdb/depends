@@ -1,0 +1,8 @@
+archpkg-runner
+glibc
+docbook-xsl make
+gcc make
+libxslt make
+make make
+pkgconf make
+python make

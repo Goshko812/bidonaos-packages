@@ -1,0 +1,22 @@
+archpkg-runner
+bash
+gcc
+glib
+glibc
+hicolor-icon-theme
+libgudev
+libmbim
+libqmi
+libqrtr-glib
+mobile-broadband-provider-info
+polkit
+ppp
+systemd
+git make
+gobject-introspection make
+gtk-doc make
+make make
+meson make
+pkgconf make
+samurai make
+vala make

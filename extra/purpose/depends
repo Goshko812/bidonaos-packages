@@ -1,0 +1,24 @@
+archpkg-runner
+gcc
+glibc
+hicolor-icon-theme
+kaccounts-integration
+kcmutils
+kconfig
+kcoreaddons
+ki18n
+kio
+kirigami
+kitemmodels
+knotifications
+kservice
+libaccounts-qt
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+intltool make
+make make
+pkgconf make
+prison make
+qt6-tools make

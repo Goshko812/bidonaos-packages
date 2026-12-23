@@ -1,0 +1,10 @@
+archpkg-runner
+default-cursors
+glibc
+libx11
+libxfixes
+libxrender
+xorgproto
+gcc make
+make make
+pkgconf make

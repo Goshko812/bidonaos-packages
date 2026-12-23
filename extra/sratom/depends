@@ -1,0 +1,10 @@
+archpkg-runner
+glibc
+lv2
+serd
+sord
+gcc make
+make make
+meson make
+pkgconf make
+samurai make

@@ -1,0 +1,13 @@
+archpkg-runner
+bash
+curl
+gcc
+glibc
+gnulib-l10n
+json-c
+libunistring
+libxml2
+ncurses
+git make
+make make
+pkgconf make

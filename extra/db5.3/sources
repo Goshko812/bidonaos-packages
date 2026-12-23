@@ -1,0 +1,11 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/db-5.3.21-memp_stat-upstream-fix.patch
+arch/db-5.3.21-mutex_leak.patch
+arch/db-5.3.28-atomic_compare_exchange.patch
+arch/db-5.3.28-fcntl-mutexes-bdb4.8.patch
+arch/db-5.3.28-lemon_hash.patch
+arch/db-5.3.28-mmap-high-cpu-usage.patch
+arch/db-5.3.28-tls-configure.patch
+arch/db-5.3.28_cve-2019-2708.patch

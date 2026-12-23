@@ -1,0 +1,12 @@
+archpkg-runner
+gcc
+glibc
+libimobiledevice-glue
+libplist
+autoconf make
+automake make
+gettext make
+git make
+libtool make
+make make
+pkgconf make

@@ -1,0 +1,4 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/libgpg-error-1.62-posix-threads-from-libc.patch

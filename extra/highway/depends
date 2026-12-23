@@ -1,0 +1,7 @@
+archpkg-runner
+gcc
+glibc
+gtest
+cmake make
+make make
+pkgconf make

@@ -1,0 +1,39 @@
+archpkg-runner
+baloo
+baloo-widgets
+gcc
+glibc
+kbookmarks
+kcmutils
+kcodecs
+kcolorscheme
+kcompletion
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+kdbusaddons
+kfilemetadata
+kguiaddons
+ki18n
+kiconthemes
+kio
+kio-extras
+kjobwidgets
+knewstuff
+knotifications
+kparts
+kservice
+ktextwidgets
+kuserfeedback
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+qt6-base
+qt6-multimedia
+solid
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

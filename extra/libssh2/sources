@@ -1,0 +1,9 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/libssh2-1.11.1-CVE-2025-15661.patch
+arch/libssh2-1.11.1-CVE-2026-55200.patch
+arch/libssh2-1.11.1-CVE-2026-58050.patch
+arch/libssh2-1.11.1-CVE-2026-66032.patch
+arch/libssh2-1.11.1-CVE-2026-66034.patch
+arch/libssh2-1.11.1-CVE-2026-66035.patch

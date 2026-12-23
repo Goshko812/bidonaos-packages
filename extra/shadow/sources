@@ -1,0 +1,9 @@
+arch/.justfile
+arch/.mado.toml
+arch/LICENSE
+arch/PKGBUILD
+arch/README.md
+arch/REUSE.toml
+arch/shadow.service
+arch/shadow.timer
+arch/useradd.defaults

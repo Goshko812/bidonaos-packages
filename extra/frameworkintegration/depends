@@ -1,0 +1,17 @@
+archpkg-runner
+gcc
+glibc
+kcolorscheme
+kconfig
+ki18n
+kiconthemes
+knewstuff
+knotifications
+kwidgetsaddons
+qt6-base
+appstream make
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-tools make

@@ -1,0 +1,14 @@
+archpkg-runner
+bash
+dbus
+glibc
+libnl
+autoconf make
+automake make
+bluez make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make

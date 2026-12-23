@@ -1,0 +1,16 @@
+archpkg-runner
+gcc
+glibc
+kauth
+kcmutils
+kconfig
+kcoreaddons
+ki18n
+kirigami
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+python make

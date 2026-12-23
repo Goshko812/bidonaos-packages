@@ -1,0 +1,12 @@
+archpkg-runner
+bzip2
+glibc
+gnutls
+openssl
+xz
+zlib
+zstd
+cmake make
+gcc make
+make make
+pkgconf make

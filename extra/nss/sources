@@ -1,0 +1,5 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/bundle.sh
+arch/certdata2pem.py

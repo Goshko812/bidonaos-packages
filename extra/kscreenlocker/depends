@@ -1,0 +1,29 @@
+archpkg-runner
+gcc
+glibc
+kcmutils
+kconfig
+kcoreaddons
+kcrash
+kdeclarative
+kglobalaccel
+ki18n
+kidletime
+kio
+kirigami
+knotifications
+kpackage
+ksvg
+kwindowsystem
+kxmlgui
+layer-shell-qt
+libkscreen
+libplasma
+pam
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

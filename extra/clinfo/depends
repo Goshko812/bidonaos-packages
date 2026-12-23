@@ -1,0 +1,5 @@
+archpkg-runner
+ocl-icd
+gcc make
+make make
+pkgconf make

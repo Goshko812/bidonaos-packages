@@ -1,0 +1,15 @@
+archpkg-runner
+giflib
+libjpeg-turbo
+libpng
+libtiff
+libwebp
+openjpeg2
+zlib
+autoconf make
+automake make
+gcc make
+gettext make
+libtool make
+make make
+pkgconf make

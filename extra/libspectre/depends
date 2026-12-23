@@ -1,0 +1,6 @@
+archpkg-runner
+ghostscript
+glibc
+gcc make
+make make
+pkgconf make

@@ -1,0 +1,15 @@
+bash
+busybox
+bzip2
+coreutils
+curl
+diffutils
+findutils
+git
+grep
+gzip
+patch
+sed
+tar
+xz
+zstd

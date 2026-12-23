@@ -1,0 +1,16 @@
+archpkg-runner
+fontconfig
+gcc
+gdk-pixbuf
+glib
+glibc
+gsettings-desktop-schemas
+gtk+3
+xdg-desktop-portal
+git make
+make make
+meson make
+pkgconf make
+python make
+python-packaging make
+samurai make

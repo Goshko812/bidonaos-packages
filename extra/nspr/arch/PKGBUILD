@@ -1,0 +1,73 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Contributor: Jan de Groot <jgc@archlinux.org>
+# Contributor: Alexander Baldeck <alexander@archlinux.org>
+
+pkgname=nspr
+pkgver=4.41
+pkgrel=1
+pkgdesc="Netscape Portable Runtime"
+url="https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSPR"
+arch=(x86_64)
+license=(MPL-2.0)
+depends=(
+  glibc
+  sh
+)
+makedepends=(
+  git
+  zip
+)
+source=(
+  "git+https://github.com/mozilla/nspr#tag=NSPR_${pkgver//./_}_RTM"
+  0001-linux-prefer-GCC-provided-atomics-to-asssembly-imple.patch
+  0002-configure.in-Remove-assembly-files-from-build.patch
+)
+b2sums=('6e4cd2718e7de8dbe3db5a32ef03f27a5953c4ed03ae96e594f159544d7ef57c76c71630eb5b299abaf2a6857adb20453a71d7fe0349fe22937c0d8b6bf6e61b'
+        '103d4d706968050bc71513335c69051be5da7e3e4170034c03f4fba85db65f6c5233c7d5ec30077596d265b60c32b957e10bf9be1696129c910c3b585c3e5f85'
+        '673a75a7a557714bb9ac99e7f1077fce5b9b8c1bd714994509b8f677cd61ec98b354dfef26808479f927f7f912fec3b6669a46f66be6d2374a9a7f2084bbef46')
+
+prepare() {
+  cd nspr
+
+  # https://bugzilla.mozilla.org/show_bug.cgi?id=1496426
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/nspr/-/merge_requests/1
+  git apply -3 ../0001-linux-prefer-GCC-provided-atomics-to-asssembly-imple.patch
+  git apply -3 ../0002-configure.in-Remove-assembly-files-from-build.patch
+
+  autoreconf -fvi
+}
+
+build() {
+  local configure_options=(
+    --prefix=/usr
+    --libdir=/usr/lib
+    --includedir=/usr/include/nspr
+    --enable-optimize
+    --disable-debug
+    --enable-64bit
+  )
+
+  cd nspr
+  ./configure "${configure_options[@]}"
+  make ${SOURCE_DATE_EPOCH:+
+    SH_NOW="${SOURCE_DATE_EPOCH}000000"
+    SH_DATE="$(date --utc --date="@$SOURCE_DATE_EPOCH" '+%Y-%m-%d %T')"
+  }
+  make -C pr/tests
+}
+
+check() {
+  cd nspr
+  make -C pr/tests runtests
+}
+
+package() {
+  cd nspr
+  make DESTDIR="$pkgdir" install
+  ln -s nspr.pc "$pkgdir/usr/lib/pkgconfig/mozilla-nspr.pc"
+
+  rm -r "$pkgdir"/usr/include/nspr/md
+  rm "$pkgdir"/usr/bin/{compile-et.pl,prerr.properties}
+}
+
+# vim:set sw=2 sts=-1 et:

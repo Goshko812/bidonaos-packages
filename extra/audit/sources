@@ -1,0 +1,7 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/audispd-plugins-zos.tmpfiles
+arch/audispd-plugins.tmpfiles
+arch/audit-4.1.2-executable_paths.patch
+arch/audit.tmpfiles

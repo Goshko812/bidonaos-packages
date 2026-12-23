@@ -1,0 +1,14 @@
+archpkg-runner
+gcc
+glibc
+hunspell
+qt6-base
+qt6-declarative
+qt6-multimedia
+qt6-svg
+cmake make
+git make
+make make
+meson make
+pkgconf make
+samurai make

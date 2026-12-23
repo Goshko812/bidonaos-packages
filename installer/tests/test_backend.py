@@ -100,6 +100,51 @@ class PresetTests(unittest.TestCase):
         plasma = core.parse_preset("plasma", REPO / "presets")
         self.assertEqual(plasma[: len(base)], base)
         self.assertIn("plasma-desktop", plasma)
+        for package in plasma:
+            self.assertIsNotNone(core.find_recipe(package, REPO), f"missing plasma recipe {package}")
+
+    def test_recipe_dependencies_exist_and_are_acyclic(self) -> None:
+        recipes: dict[str, list[str]] = {}
+        for top in ("core", "extra", "wayland"):
+            for recipe in (REPO / top).iterdir():
+                if not recipe.is_dir() or not (recipe / "version").exists():
+                    continue
+                deps: list[str] = []
+                depends = recipe / "depends"
+                if depends.exists():
+                    for line in depends.read_text(encoding="utf-8").splitlines():
+                        fields = line.split("#", 1)[0].split()
+                        if fields:
+                            deps.append(fields[0])
+                recipes[recipe.name] = deps
+        for package, deps in recipes.items():
+            for dep in deps:
+                self.assertIn(dep, recipes, f"{package} depends on missing recipe {dep}")
+        color: dict[str, int] = {}
+        stack: list[str] = []
+        cycle: list[str] | None = None
+
+        def visit(name: str) -> bool:
+            nonlocal cycle
+            color[name] = 1
+            stack.append(name)
+            for dep in recipes.get(name, []):
+                if dep not in recipes:
+                    continue
+                if color.get(dep, 0) == 0:
+                    if visit(dep):
+                        return True
+                elif color.get(dep) == 1:
+                    cycle = stack[stack.index(dep):] + [dep]
+                    return True
+            stack.pop()
+            color[name] = 2
+            return False
+
+        for package in recipes:
+            if color.get(package, 0) == 0 and visit(package):
+                break
+        self.assertIsNone(cycle, f"recipe dependency cycle: {cycle}")
 
 
 class AccountTests(unittest.TestCase):

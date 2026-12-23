@@ -1,0 +1,19 @@
+archpkg-runner
+glibc
+libimobiledevice-glue
+libplist
+libtatsu
+libusbmuxd
+openssl
+readline
+autoconf make
+automake make
+cython make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make
+python make
+python-setuptools make

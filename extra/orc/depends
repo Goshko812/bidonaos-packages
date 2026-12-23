@@ -1,0 +1,10 @@
+archpkg-runner
+glibc
+clang make
+gcc make
+git make
+llvm make
+make make
+meson make
+pkgconf make
+samurai make

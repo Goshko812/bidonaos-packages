@@ -1,0 +1,11 @@
+archpkg-runner
+glibc
+autoconf make
+automake make
+gcc make
+gettext make
+git make
+help2man make
+libtool make
+make make
+pkgconf make

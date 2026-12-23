@@ -1,0 +1,47 @@
+# BidonaOS bootstrap recipe for the Python PEP 517 build backend set.
+# Uses Arch's python-bootstrap project to build self-contained wheels from
+# pinned upstream sources without circular build dependencies.
+pkgname=python-bootstrap
+pkgver=3.14.0
+pkgrel=1
+pkgdesc='Bootstrapped PEP 517 Python build backend wheels'
+arch=(any)
+url='https://gitlab.archlinux.org/archlinux/python-bootstrap'
+license=(MIT)
+depends=(python git)
+source=(
+  "python-bootstrap::git+https://gitlab.archlinux.org/archlinux/python-bootstrap.git#tag=3.14.0"
+  "python-build::git+https://github.com/pypa/build.git"
+  "python-flit::git+https://github.com/pypa/flit.git"
+  "python-installer::git+https://github.com/pypa/installer.git"
+  "python-wheel::git+https://github.com/pypa/wheel.git"
+  "python-packaging::git+https://github.com/pypa/packaging"
+  "python-pyproject-hooks::git+https://github.com/pypa/pyproject-hooks"
+  "python-setuptools::git+https://github.com/pypa/setuptools.git"
+)
+
+prepare() {
+  cd python-bootstrap
+  git submodule init
+  git config submodule."external/build".url "$srcdir/python-build"
+  git config submodule."external/flit".url "$srcdir/python-flit"
+  git config submodule."external/installer".url "$srcdir/python-installer"
+  git config submodule."external/wheel".url "$srcdir/python-wheel"
+  git config submodule."external/packaging".url "$srcdir/python-packaging"
+  git config submodule."external/pyproject-hooks".url "$srcdir/python-pyproject-hooks"
+  git config submodule."external/setuptools".url "$srcdir/python-setuptools"
+  git -c protocol.file.allow=always submodule update
+  git submodule update --init --recursive
+}
+
+build() {
+  cd python-bootstrap
+  python -m bootstrap.build
+}
+
+package() {
+  cd python-bootstrap
+  install -d "$pkgdir/usr/share/python-bootstrap/wheels"
+  cp -a dist/*.whl "$pkgdir/usr/share/python-bootstrap/wheels/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

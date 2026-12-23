@@ -1,0 +1,25 @@
+archpkg-runner
+dragon-media-backend
+gcc
+glibc
+kcodecs
+kcolorscheme
+kconfig
+kcoreaddons
+kdbusaddons
+kfilemetadata
+ki18n
+kiconthemes
+kio
+kirigami
+kirigami-addons
+kitemviews
+kxmlgui
+qt6-base
+qt6-declarative
+qt6-multimedia
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

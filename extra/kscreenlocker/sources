@@ -1,0 +1,7 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/README.md
+arch/REUSE.toml
+arch/kde-fingerprint.pam
+arch/kde-smartcard.pam
+arch/kde.pam

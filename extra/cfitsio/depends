@@ -1,0 +1,9 @@
+archpkg-runner
+curl
+glibc
+zlib
+cmake make
+gcc make
+git make
+make make
+pkgconf make

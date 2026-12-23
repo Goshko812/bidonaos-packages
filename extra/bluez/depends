@@ -1,0 +1,18 @@
+archpkg-runner
+alsa-lib
+dbus
+glib
+glibc
+systemd
+autoconf make
+automake make
+cups make
+gcc make
+gettext make
+git make
+json-c make
+libtool make
+make make
+perl make
+pkgconf make
+python-pygments make

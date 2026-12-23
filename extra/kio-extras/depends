@@ -1,0 +1,44 @@
+archpkg-runner
+bash
+gcc
+glibc
+karchive
+kcmutils
+kconfig
+kcoreaddons
+kdbusaddons
+kdnssd
+kdsoap
+kdsoap-ws-discovery-client
+ki18n
+kio
+knotifications
+kservice
+kwidgetsaddons
+libimobiledevice
+libkexiv2
+libmtp
+libplist
+libproxy
+libssh
+libtirpc
+libxcursor
+plasma-activities
+qt6-base
+qt6-declarative
+qt6-svg
+ripgrep-all
+samba
+solid
+syntax-highlighting
+cmake make
+extra-cmake-modules make
+gperf make
+kdoctools make
+make make
+openexr make
+perl make
+pkgconf make
+plasma-activities-stats make
+qcoro make
+taglib make

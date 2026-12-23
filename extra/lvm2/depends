@@ -1,0 +1,8 @@
+archpkg-runner
+bash
+gcc
+glibc
+systemd
+git make
+make make
+pkgconf make

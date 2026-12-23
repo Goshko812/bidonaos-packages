@@ -1,0 +1,14 @@
+archpkg-runner
+bzip2
+gcc
+glibc
+icu
+xz
+zlib
+zstd
+cmake make
+help2man make
+make make
+pkgconf make
+python make
+python-numpy make

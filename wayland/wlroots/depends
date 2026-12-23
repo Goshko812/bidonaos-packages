@@ -4,7 +4,7 @@ libdisplay-info
 libdrm
 libinput
 libseat
-libudev-zero
+systemd
 libxkbcommon
 linux-headers make
 mesa

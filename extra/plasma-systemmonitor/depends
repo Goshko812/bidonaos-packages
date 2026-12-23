@@ -1,0 +1,28 @@
+archpkg-runner
+gcc
+glibc
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kdeclarative
+kglobalaccel
+ki18n
+kiconthemes
+kio
+kirigami
+kirigami-addons
+kitemmodels
+knewstuff
+kquickcharts
+kservice
+ksystemstats
+kwindowsystem
+libksysguard
+python
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

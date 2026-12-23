@@ -1,0 +1,5 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/nftables.conf
+arch/nftables.service

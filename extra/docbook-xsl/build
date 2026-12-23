@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="docbook-xsl"
+exec archpkg-runner "$1"

@@ -1,0 +1,9 @@
+archpkg-runner
+glibc
+libxcb
+xcb-util-image
+xcb-util-renderutil
+gcc make
+make make
+pkgconf make
+xorgproto make

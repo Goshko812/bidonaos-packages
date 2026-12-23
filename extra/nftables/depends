@@ -1,0 +1,20 @@
+archpkg-runner
+glibc
+gmp
+jansson
+libmnl
+libnftnl
+readline
+autoconf make
+automake make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make
+python make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make

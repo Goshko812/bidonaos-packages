@@ -1,0 +1,14 @@
+archpkg-runner
+gcc
+glib
+glibc
+libaccounts-qt
+libnotify
+libproxy
+qt6-base
+qt6-declarative
+qt6-webengine
+signond
+git make
+make make
+pkgconf make

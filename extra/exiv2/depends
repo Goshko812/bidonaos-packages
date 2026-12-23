@@ -1,0 +1,17 @@
+archpkg-runner
+brotli
+curl
+expat
+gcc
+gettext
+glibc
+libinih
+zlib
+cmake make
+git make
+gtest make
+make make
+meson make
+pkgconf make
+python make
+samurai make

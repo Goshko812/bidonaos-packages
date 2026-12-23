@@ -1,0 +1,19 @@
+archpkg-runner
+gcc
+glibc
+kconfig
+kcoreaddons
+kcrash
+ki18n
+kio
+kirigami
+kirigami-addons
+kwidgetsaddons
+qqc2-desktop-style
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

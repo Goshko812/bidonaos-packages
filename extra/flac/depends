@@ -1,0 +1,11 @@
+archpkg-runner
+gcc
+glibc
+libogg
+cmake make
+git make
+make make
+meson make
+nasm make
+pkgconf make
+samurai make

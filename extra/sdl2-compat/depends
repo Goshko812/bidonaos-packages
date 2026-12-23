@@ -1,0 +1,9 @@
+archpkg-runner
+glibc
+sdl3
+cmake make
+gcc make
+make make
+meson make
+pkgconf make
+samurai make

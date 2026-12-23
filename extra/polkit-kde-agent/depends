@@ -1,0 +1,18 @@
+archpkg-runner
+gcc
+glibc
+kcoreaddons
+kcrash
+kdbusaddons
+ki18n
+kirigami
+knotifications
+kwindowsystem
+polkit-qt
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

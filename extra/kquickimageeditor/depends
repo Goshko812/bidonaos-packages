@@ -1,0 +1,13 @@
+archpkg-runner
+gcc
+glibc
+highway
+kconfig
+kirigami
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-shadertools make

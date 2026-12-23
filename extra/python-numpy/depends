@@ -1,0 +1,13 @@
+archpkg-runner
+lapack
+python
+cmake make
+gcc make
+git make
+make make
+meson make
+pkgconf make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make

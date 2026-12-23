@@ -1,0 +1,8 @@
+archpkg-runner
+perl
+perl-http-date
+perl-http-message
+perl-lwp-mediatypes
+gcc make
+make make
+pkgconf make

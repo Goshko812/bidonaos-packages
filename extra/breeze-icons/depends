@@ -1,0 +1,9 @@
+archpkg-runner
+glibc
+qt6-base
+cmake make
+extra-cmake-modules make
+gcc make
+make make
+pkgconf make
+python-lxml make

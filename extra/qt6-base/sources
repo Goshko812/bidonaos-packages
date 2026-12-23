@@ -1,0 +1,6 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/README.md
+arch/REUSE.toml
+arch/qt6-base-cflags.patch
+arch/qt6-base-nostrip.patch

@@ -1,0 +1,13 @@
+archpkg-runner
+libidn2
+libunistring
+autoconf make
+automake make
+gcc make
+gettext make
+gtk-doc make
+libtool make
+libxslt make
+make make
+pkgconf make
+python make

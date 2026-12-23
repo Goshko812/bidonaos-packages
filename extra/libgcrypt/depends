@@ -1,0 +1,10 @@
+archpkg-runner
+glibc
+libgpg-error
+autoconf make
+automake make
+gcc make
+gettext make
+libtool make
+make make
+pkgconf make

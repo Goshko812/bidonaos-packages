@@ -1,0 +1,18 @@
+archpkg-runner
+gcc
+glib
+glibc
+libgudev
+libimobiledevice
+libplist
+polkit
+docbook-xsl make
+git make
+gobject-introspection make
+gtk-doc make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+systemd make

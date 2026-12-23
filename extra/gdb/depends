@@ -1,0 +1,17 @@
+archpkg-runner
+bash
+expat
+gcc
+glibc
+gmp
+libelf
+mpfr
+ncurses
+python
+readline
+source-highlight
+xxhash
+xz
+zstd
+make make
+pkgconf make

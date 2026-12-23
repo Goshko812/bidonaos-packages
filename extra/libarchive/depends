@@ -1,0 +1,18 @@
+archpkg-runner
+acl
+bzip2
+glibc
+libxml2
+lz4
+openssl
+xz
+zlib
+zstd
+autoconf make
+automake make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make

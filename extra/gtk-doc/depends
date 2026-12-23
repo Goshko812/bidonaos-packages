@@ -1,0 +1,14 @@
+archpkg-runner
+bash
+docbook-xml
+docbook-xsl
+glib
+python
+python-lxml
+python-pygments
+gcc make
+git make
+make make
+meson make
+pkgconf make
+samurai make

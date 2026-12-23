@@ -1,0 +1,5 @@
+arch/0001-tests-Drop-check-format-test.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/accounts-daemon-restart.hook

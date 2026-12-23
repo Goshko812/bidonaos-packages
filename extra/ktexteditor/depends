@@ -1,0 +1,30 @@
+archpkg-runner
+editorconfig-core-c
+gcc
+glibc
+karchive
+kauth
+kcodecs
+kcolorscheme
+kcompletion
+kconfig
+kconfigwidgets
+kcoreaddons
+kguiaddons
+ki18n
+kio
+kitemviews
+kparts
+kwidgetsaddons
+kxmlgui
+qt6-base
+qt6-declarative
+qt6-speech
+sonnet
+syntax-highlighting
+cmake make
+extra-cmake-modules make
+git make
+make make
+pkgconf make
+qt6-tools make

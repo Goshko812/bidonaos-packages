@@ -1,0 +1,7 @@
+archpkg-runner
+docbook-xml
+libxml2
+libxslt
+gcc make
+make make
+pkgconf make

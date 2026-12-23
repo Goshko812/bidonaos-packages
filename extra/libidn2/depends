@@ -1,0 +1,5 @@
+archpkg-runner
+libunistring
+gcc make
+make make
+pkgconf make

@@ -1,0 +1,23 @@
+archpkg-runner
+gcc
+glibc
+kauth
+kcmutils
+kconfig
+kcoreaddons
+kdbusaddons
+kdeclarative
+ki18n
+kinfocenter
+kio
+kirigami
+knotifications
+kservice
+qt6-base
+qt6-declarative
+smartmontools
+solid
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

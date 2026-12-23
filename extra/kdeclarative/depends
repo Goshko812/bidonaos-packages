@@ -1,0 +1,16 @@
+archpkg-runner
+gcc
+glibc
+kconfig
+kglobalaccel
+kguiaddons
+ki18n
+kwidgetsaddons
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-shadertools make
+qt6-tools make

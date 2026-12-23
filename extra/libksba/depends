@@ -1,0 +1,7 @@
+archpkg-runner
+bash
+glibc
+libgpg-error
+gcc make
+make make
+pkgconf make

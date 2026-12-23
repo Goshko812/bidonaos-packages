@@ -1,0 +1,13 @@
+archpkg-runner
+gcc
+glibc
+qt6-base
+clang make
+cmake make
+extra-cmake-modules make
+llvm make
+make make
+pkgconf make
+qt6-declarative make
+qt6-svg make
+qt6-tools make

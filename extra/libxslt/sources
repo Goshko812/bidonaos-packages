@@ -1,0 +1,11 @@
+arch/0001-runtest-Print-output-causing-failure.patch
+arch/0002-Verify-dictionary-ownership-before-aliasing-attribut.patch
+arch/0003-Fix-type-confusion-in-xsltParseTemplateContent.patch
+arch/0004-Fix-use-after-free-in-direct-pattern-match-cache.patch
+arch/0005-Fix-key-pattern-parsing-and-validate-node-document-i.patch
+arch/0006-Check-element-node-type-in-xsltLoadStylesheetPI.patch
+arch/0007-Check-allocation-failure-in-xsltAddTextString.patch
+arch/0008-Traverse-xslt-data-structures-better-when-normalizin.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml

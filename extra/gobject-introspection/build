@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="gobject-introspection gobject-introspection-runtime libgirepository"
+exec archpkg-runner "$1"

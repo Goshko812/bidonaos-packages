@@ -1,0 +1,17 @@
+archpkg-runner
+gcc
+glibc
+kcoreaddons
+kcrash
+ki18n
+kio
+libksysguard
+lm_sensors
+qt6-base
+solid
+cmake make
+extra-cmake-modules make
+libnl make
+make make
+networkmanager-qt make
+pkgconf make

@@ -1,0 +1,6 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/license-from-upstream
+arch/mesa-demos-system-data.patch
+arch/mesa-demos.install

@@ -1,0 +1,8 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/netpbm-CAN-2005-2471.patch
+arch/netpbm-build-manpages.patch
+arch/netpbm-security-code.patch
+arch/netpbm-security-scripts.patch
+arch/reproducible-man-gzip.patch

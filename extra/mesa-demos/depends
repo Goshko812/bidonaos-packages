@@ -1,0 +1,19 @@
+archpkg-runner
+glibc
+libdecor
+libdrm
+libglvnd
+libx11
+libxcb
+libxkbcommon
+vulkan-icd-loader
+wayland
+gcc make
+glslang make
+glu make
+make make
+mesa make
+meson make
+pkgconf make
+samurai make
+wayland-protocols make

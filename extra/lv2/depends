@@ -1,0 +1,11 @@
+archpkg-runner
+gcc make
+make make
+meson make
+pkgconf make
+python-lxml make
+python-markdown make
+python-pygments make
+samurai make
+serd make
+sord make

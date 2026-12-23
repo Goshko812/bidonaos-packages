@@ -1,0 +1,18 @@
+archpkg-runner
+bash
+gcc
+glib
+glibc
+gnu-free-fonts
+graphviz
+gtk-doc
+pkgconf
+autoconf make
+autoconf-archive make
+automake make
+gettext make
+git make
+help2man make
+libtool make
+libxslt make
+make make

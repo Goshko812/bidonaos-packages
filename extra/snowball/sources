@@ -1,0 +1,4 @@
+arch/0001-Make-libstemmer-a-shared-library.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml

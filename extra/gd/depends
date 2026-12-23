@@ -1,0 +1,12 @@
+archpkg-runner
+fontconfig
+libavif
+libheif
+libwebp
+libxpm
+gcc make
+git make
+help2man make
+make make
+perl make
+pkgconf make

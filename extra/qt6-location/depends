@@ -1,0 +1,12 @@
+archpkg-runner
+gcc
+glibc
+qt6-base
+qt6-declarative
+qt6-positioning
+cmake make
+git make
+make make
+meson make
+pkgconf make
+samurai make

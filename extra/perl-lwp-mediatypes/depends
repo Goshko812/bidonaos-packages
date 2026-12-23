@@ -1,0 +1,5 @@
+archpkg-runner
+perl
+gcc make
+make make
+pkgconf make

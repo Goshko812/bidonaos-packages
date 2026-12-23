@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="kstatusnotifieritem"
+exec archpkg-runner "$1"

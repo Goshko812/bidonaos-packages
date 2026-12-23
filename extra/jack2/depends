@@ -1,0 +1,14 @@
+archpkg-runner
+alsa-lib
+db5.3
+dbus
+gcc
+glibc
+libsamplerate
+opus
+systemd
+expat make
+git make
+make make
+pkgconf make
+waf make

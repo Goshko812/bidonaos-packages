@@ -1,0 +1,9 @@
+archpkg-runner
+expat
+perl-file-sharedir
+perl-libwww
+gcc make
+git make
+make make
+perl make
+pkgconf make

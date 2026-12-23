@@ -1,0 +1,21 @@
+archpkg-runner
+ffmpeg
+gcc
+glibc
+libglvnd
+libva
+libx11
+libxext
+libxrandr
+pipewire
+pulseaudio
+qt6-base
+qt6-declarative
+cmake make
+git make
+make make
+meson make
+pkgconf make
+qt6-quick3d make
+qt6-shadertools make
+samurai make

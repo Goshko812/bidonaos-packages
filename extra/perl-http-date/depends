@@ -1,0 +1,6 @@
+archpkg-runner
+perl-timedate
+gcc make
+make make
+perl make
+pkgconf make

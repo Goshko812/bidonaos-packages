@@ -1,0 +1,11 @@
+archpkg-runner
+glibc
+openssl
+zlib
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make

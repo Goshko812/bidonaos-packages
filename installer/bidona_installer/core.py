@@ -1078,6 +1078,7 @@ def _prepare_build_env(cfg: Config) -> dict[str, str]:
         "CMAKE_BUILD_PARALLEL_LEVEL": str(max(1, min(4, cfg.parallel_jobs))),
         "CARGO_BUILD_JOBS": str(max(1, min(4, cfg.parallel_jobs))),
         "XDG_CACHE_HOME": f"/{TARGET_BUILD_CACHE}",
+        "TAR_OPTIONS": "--no-same-owner",
     }
 
 
@@ -1107,6 +1108,10 @@ def mount_chroot(logger: ServiceLog | None = None) -> None:
                 run(["mount", "--rbind", "/dev", str(dest)], logger=logger)
             else:
                 run(["mount", "-t", fstype, fstype, str(dest)], check=False, logger=logger)
+    # UEFI systems need efivarfs visible inside the chroot for efibootmgr.
+    efi_efivars = TARGET / "sys" / "firmware" / "efi" / "efivars"
+    if efi_efivars.parent.exists():
+        run(["mount", "-t", "efivarfs", "efivarfs", str(efi_efivars)], check=False, logger=logger)
     devpts = TARGET / "dev" / "pts"
     devpts.mkdir(parents=True, exist_ok=True)
     if not any(mp == str(devpts) for mp, _ in _mounted_under_target()):
@@ -1124,7 +1129,7 @@ def mount_chroot(logger: ServiceLog | None = None) -> None:
 
 
 def unmount_chroot(logger: ServiceLog | None = None) -> None:
-    for rel in ("dev/pts", "dev", "sys", "proc"):
+    for rel in ("sys/firmware/efi/efivars", "dev/pts", "dev", "sys", "proc"):
         dest = str(TARGET / rel)
         for mp, _ in _mounted_under_target():
             if mp == dest:

@@ -1,0 +1,11 @@
+archpkg-runner
+bzip2
+gcc
+glibc
+ripgrep
+sqlite
+xz
+zstd
+make make
+pkgconf make
+rust make

@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="xcb-util-renderutil"
+exec archpkg-runner "$1"

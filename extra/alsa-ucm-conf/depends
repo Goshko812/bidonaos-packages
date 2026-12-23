@@ -1,0 +1,4 @@
+archpkg-runner
+gcc make
+make make
+pkgconf make

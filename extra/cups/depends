@@ -1,0 +1,19 @@
+archpkg-runner
+avahi
+bash
+glibc
+gnutls
+zlib
+acl make
+autoconf make
+automake make
+gcc make
+git make
+libpaper make
+libtool make
+libusb make
+make make
+pam make
+perl make
+pkgconf make
+systemd make

@@ -1,0 +1,19 @@
+archpkg-runner
+gcc
+glibc
+kbookmarks
+kcolorscheme
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+ki18n
+kiconthemes
+kwidgetsaddons
+kxmlgui
+qt6-base
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

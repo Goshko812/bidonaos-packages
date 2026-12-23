@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="qt6-imageformats"
+exec archpkg-runner "$1"

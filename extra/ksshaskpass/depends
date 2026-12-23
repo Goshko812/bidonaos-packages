@@ -1,0 +1,14 @@
+archpkg-runner
+gcc
+glibc
+kconfig
+kcoreaddons
+ki18n
+kwidgetsaddons
+qt6-base
+qtkeychain
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

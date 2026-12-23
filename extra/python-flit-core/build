@@ -1,0 +1,11 @@
+#!/bin/sh -e
+dest=$1
+site=$(python3 -c 'import site; print(site.getsitepackages()[0])')
+mkdir -p "$dest$site"
+found=
+for wheel in /usr/share/python-bootstrap/wheels/flit_core-*.whl; do
+    [ -f "$wheel" ] || continue
+    python3 -m zipfile -e "$wheel" "$dest$site"
+    found=1
+done
+[ -n "$found" ] || { echo "No bootstrap wheel matched flit_core-*.whl" >&2; exit 1; }

@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="i2c-tools"
+exec archpkg-runner "$1"

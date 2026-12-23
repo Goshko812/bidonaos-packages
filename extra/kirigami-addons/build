@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="kirigami-addons"
+exec archpkg-runner "$1"

@@ -1,0 +1,11 @@
+archpkg-runner
+curl
+gcc
+glibc
+openssl
+rust
+sqlite
+make make
+pkgconf make
+libgit2
+libssh2

@@ -1,0 +1,324 @@
+#!/bin/bash
+# Build an Arch Linux PKGBUILD recipe inside a BidonaOS package build.
+# Usage: archpkg-runner DESTDIR
+set -euo pipefail
+
+DESTDIR=${1:?usage: archpkg-runner DESTDIR}
+export srcdir=$PWD
+export startdir=$PWD
+export pkgdir=$DESTDIR
+export CARCH=x86_64
+export CHOST=x86_64-pc-linux-gnu
+export MAKEFLAGS=${MAKEFLAGS:--j4}
+export NINJAFLAGS=${NINJAFLAGS:--j4}
+export SAMUFLAGS=${SAMUFLAGS:--j4}
+export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-4}
+export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-4}
+export CFLAGS=${CFLAGS:--O2}
+export CXXFLAGS=${CXXFLAGS:--O2}
+export LDFLAGS=${LDFLAGS:-}
+export GIT_TERMINAL_PROMPT=0
+umask 022
+
+# Minimal makepkg helper stubs used by some PKGBUILDs.
+msg() { printf '==> %s\n' "$*" >&2; }
+msg2() { printf '  -> %s\n' "$*" >&2; }
+warning() { printf '==> WARNING: %s\n' "$*" >&2; }
+error() { printf '==> ERROR: %s\n' "$*" >&2; }
+plain() { printf '%s\n' "$*" >&2; }
+
+# Strip documentation, test, and introspection generation from common build
+# options so optional toolchains are not pulled into the desktop closure.
+# Options may be passed as -Dkey=value or as two separate arguments -D key=value.
+cmake() {
+    local args=()
+    local arg keyval key val
+    while [ "$#" -gt 0 ]; do
+        arg=$1
+        shift
+        if [ "$arg" = "-D" ] && [ "$#" -gt 0 ]; then
+            arg="-D$1"
+            shift
+        fi
+        case "$arg" in
+            -D*=*)
+                keyval=${arg#-D}
+                key=${keyval%%=*}
+                val=${keyval#*=}
+                case "${key%%:*}" in
+                    BUILD_TESTING|BUILD_TEST|ENABLE_TESTING|*_TEST|*_TESTS|*TESTING*|\
+                    BUILD_DOCS|BUILD_DOC|BUILD_MAN|BUILD_EXAMPLES|BUILD_VALA|BUILD_DOCUMENTATION|\
+                    ENABLE_DOCS|ENABLE_DOCUMENTATION|ENABLE_TESTS|ENABLE_EXAMPLES|WITH_DOC|WITH_DOCS|\
+                    DOCBOOK*|*_DOCBOOK|MANPAGES*|*_MANPAGES|BUILD_MANPAGES|ENABLE_MANPAGES|\
+                    INTROSPECTION|ENABLE_INTROSPECTION|*_DOCS|*_DOCUMENTATION|*INTROSPECTION*|*_EXAMPLES|*_VAPI|*_VALA)
+                        case "$val" in ON|on|TRUE|true|YES|yes|1) arg="-D${key}=OFF" ;; esac
+                        ;;
+                esac
+                ;;
+        esac
+        args+=("$arg")
+    done
+    command cmake "${args[@]}"
+}
+
+meson() {
+    local first=${1:-}
+    local -a in=("$@")
+    local -a out=()
+    local -a raw=()
+    local implicit=0
+    local i=1 arg keyval key lkey val
+    case "$first" in
+        setup) out=("setup") ;;
+        compile|install|test|dist|introspect|rewrite|devenv|env2mfile|init|wrap|subprojects|format|help|--version|--help)
+            command meson "$@"; return ;;
+        *) out=("setup"); i=0 ;;
+    esac
+    while [ "$i" -lt "${#in[@]}" ]; do
+        arg=${in[$i]}
+        i=$((i + 1))
+        if [ "$arg" = "-D" ] && [ "$i" -lt "${#in[@]}" ]; then
+            arg="-D${in[$i]}"
+            i=$((i + 1))
+        fi
+        case "$arg" in
+            -D*=*)
+                keyval=${arg#-D}
+                key=${keyval%%=*}
+                val=${keyval#*=}
+                lkey=${key,,}
+                case "$lkey" in
+                    *test*|*example*|*doc*|man|man*|*[-_]man*|\
+                    *introspect*|vapi*|vala*)
+                        case "$val" in true|enabled|yes|1|on) arg="-D${key}=false" ;; esac
+                        ;;
+                esac
+                ;;
+        esac
+        out+=("$arg")
+    done
+    command meson "${out[@]}"
+}
+
+# shellcheck source=/dev/null
+source ./PKGBUILD
+
+[ -n "${pkgver:-}" ] || { echo "PKGBUILD did not set pkgver" >&2; exit 1; }
+pkgrel=${pkgrel:-1}
+epoch=${epoch:-0}
+
+# Select checksum array. Older PKGBUILDs use sha512/md5/sha1 and newer ones b2.
+sums=()
+sum_cmd=
+if declare -p sha256sums >/dev/null 2>&1; then
+    sums=("${sha256sums[@]}")
+    sum_cmd=sha256sum
+elif declare -p b2sums >/dev/null 2>&1; then
+    sums=("${b2sums[@]}")
+    sum_cmd=b2sum
+elif declare -p sha512sums >/dev/null 2>&1; then
+    sums=("${sha512sums[@]}")
+    sum_cmd=sha512sum
+elif declare -p sha1sums >/dev/null 2>&1; then
+    sums=("${sha1sums[@]}")
+    sum_cmd=sha1sum
+elif declare -p md5sums >/dev/null 2>&1; then
+    sums=("${md5sums[@]}")
+    sum_cmd=md5sum
+fi
+
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/arch-sources"
+mkdir -p "$cache_dir"
+
+verify_file() {
+    local file=$1 expected=$2
+    [ -n "$expected" ] || return 0
+    case $expected in SKIP|'') return 0 ;; esac
+    [ -n "$sum_cmd" ] || return 0
+    local actual
+    actual=$("$sum_cmd" -- "$file")
+    actual=${actual%% *}
+    if [ "$actual" != "$expected" ]; then
+        echo "Checksum mismatch for $file" >&2
+        echo "  expected: $expected" >&2
+        echo "  actual:   $actual" >&2
+        exit 1
+    fi
+}
+
+noextract_match() {
+    local name=$1 pat
+    if declare -p noextract >/dev/null 2>&1; then
+        for pat in "${noextract[@]}"; do
+            # shellcheck disable=SC2053
+            [[ $name == $pat ]] && return 0
+        done
+    fi
+    return 1
+}
+
+download() {
+    local url=$1 dest=$2
+    local key cache
+    key=$(printf '%s' "$url" | sha256sum | cut -d' ' -f1)
+    cache="$cache_dir/$key-${dest##*/}"
+    if [ ! -s "$cache" ]; then
+        curl -fL --retry 3 --connect-timeout 20 -o "$cache.part" "$url"
+        mv -f "$cache.part" "$cache"
+    fi
+    cp -f "$cache" "$dest"
+}
+
+need_history=0
+if grep -q 'cherry-pick' PKGBUILD 2>/dev/null; then
+    need_history=1
+fi
+
+if declare -p source >/dev/null 2>&1; then
+    for i in "${!source[@]}"; do
+        raw=${source[$i]}
+        prefix=
+        if [[ $raw == *"::"* ]]; then
+            prefix=${raw%%::*}
+            url=${raw#*::}
+        else
+            url=$raw
+        fi
+        name=$prefix
+
+        if [[ $url == *.sig || $url == *.asc ]]; then
+            continue
+        fi
+
+        # Local source files are delivered by the pinned recipe snapshot.
+        if [[ $url != *://* && $url != git+* && $url != git://* && $url != hg+* && $url != svn+* && $url != bzr+* ]]; then
+            if [ -z "$name" ]; then name=$url; fi
+            if [ ! -e "$name" ]; then
+                echo "Missing local Arch source: $raw" >&2
+                exit 1
+            fi
+            continue
+        fi
+
+        if [[ $url == git+* || $url == git://* ]]; then
+            repo=${url#git+}
+            repo=${repo#git://}
+            if [[ $repo == git://* ]]; then repo=${repo#git://}; fi
+            # git:// URLs are fetched over HTTPS when no scheme remains.
+            if [[ $url == git://* ]]; then repo="https://$repo"; fi
+            repo=${repo//\?signed/}
+            frag=
+            if [[ $repo == *#* ]]; then
+                frag=${repo#*#}
+                repo=${repo%%#*}
+            fi
+            repo=${repo%%\?*}
+            ref=
+            case $frag in
+                tag=*) ref=${frag#tag=} ;;
+                commit=*) ref=${frag#commit=} ;;
+                branch=*) ref=${frag#branch=} ;;
+                '') ref= ;;
+                *) ref=$frag ;;
+            esac
+            if [ -z "$name" ]; then
+                name=${repo##*/}
+                name=${name%.git}
+                name=${name%/}
+            fi
+            if [ ! -d "$name/.git" ]; then
+                mkdir -p "$name"
+                git -C "$name" init -q
+                git -C "$name" remote add origin "$repo"
+                if [ "$need_history" = 1 ]; then
+                    # Recipes that cherry-pick commits need the full commit
+                    # graph (including branches that may be ahead of a tag).
+                    git -C "$name" fetch -q origin
+                    if [ -n "$ref" ]; then
+                        git -C "$name" fetch -q origin "$ref"
+                    fi
+                elif [ -n "$ref" ]; then
+                    if ! git -C "$name" fetch -q --depth=1 origin "$ref" 2>/dev/null; then
+                        git -C "$name" fetch -q origin "$ref" 2>/dev/null || git -C "$name" fetch -q origin
+                    fi
+                else
+                    git -C "$name" fetch -q origin
+                fi
+                git -C "$name" checkout -q FETCH_HEAD
+            fi
+            continue
+        fi
+
+        if [[ $url == hg+* || $url == svn+* || $url == bzr+* ]]; then
+            echo "Unsupported VCS source in Arch recipe: $url" >&2
+            exit 1
+        fi
+
+        if [ -z "$name" ]; then
+            name=${url##*/}
+            name=${name%%\?*}
+            name=${name%%#*}
+        fi
+        download "$url" "$name"
+        expected=${sums[$i]:-}
+        verify_file "$name" "$expected"
+        if ! noextract_match "$name"; then
+            case $name in
+                *.tar|*.tar.gz|*.tar.xz|*.tar.bz2|*.tar.zst|*.tar.lz|*.tgz|*.tbz|*.tbz2|*.txz|*.tzst)
+                    tar --no-same-owner -xf "$name" ;;
+                *.zip)
+                    if command -v unzip >/dev/null 2>&1; then
+                        unzip -q -o "$name"
+                    else
+                        busybox unzip -q -o "$name"
+                    fi
+                    ;;
+            esac
+        fi
+    done
+fi
+
+cd "$srcdir"
+if declare -F prepare >/dev/null 2>&1; then
+    prepare
+fi
+
+cd "$srcdir"
+if declare -F build >/dev/null 2>&1; then
+    build
+fi
+
+cd "$srcdir"
+export pkgdir=$DESTDIR
+if declare -p pkgname 2>/dev/null | grep -q 'declare -a'; then
+    for p in ${ARCH_PKG_NAMES:-}; do
+        if declare -F "package_$p" >/dev/null 2>&1; then
+            cd "$srcdir"
+            pkgdir=$DESTDIR
+            "package_$p"
+        elif declare -F package >/dev/null 2>&1; then
+            cd "$srcdir"
+            pkgdir=$DESTDIR
+            package
+        else
+            echo "No package function for $p" >&2
+            exit 1
+        fi
+    done
+else
+    if declare -F package >/dev/null 2>&1; then
+        package
+    else
+        p=${ARCH_PKG_NAMES:-}
+        p=${p%% *}
+        if [ -n "$p" ] && declare -F "package_$p" >/dev/null 2>&1; then
+            "package_$p"
+        else
+            echo "No package function found in PKGBUILD" >&2
+            exit 1
+        fi
+    fi
+fi
+
+# Some PKGBUILDs create top-level directories in DESTDIR that are not actual
+# package content (license symlinks are fine). Nothing else to do here.

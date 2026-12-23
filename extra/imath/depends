@@ -1,0 +1,10 @@
+archpkg-runner
+gcc
+glibc
+boost make
+cmake make
+git make
+make make
+pkgconf make
+python make
+python-numpy make

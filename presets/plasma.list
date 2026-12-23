@@ -60,6 +60,13 @@ systemsettings
 union
 xdg-desktop-portal-kde
 
+# Audio and desktop integration
+alsa-topology-conf
+alsa-ucm-conf
+desktop-file-utils
+pipewire
+wireplumber
+
 # Standard KDE applications (no PIM, games, education, or SDK suites)
 ark
 dolphin

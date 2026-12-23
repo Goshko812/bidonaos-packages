@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="tpm2-tss"
+exec archpkg-runner "$1"

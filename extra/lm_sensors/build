@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="lm_sensors"
+exec archpkg-runner "$1"

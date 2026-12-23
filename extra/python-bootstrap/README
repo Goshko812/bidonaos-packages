@@ -1,0 +1,9 @@
+python-bootstrap
+________________________________________________________________________________
+
+Bootstraps the PEP 517 Python build backends (build, flit_core, installer,
+packaging, pyproject_hooks, setuptools and wheel) from their pinned upstream
+source repositories using Arch's python-bootstrap project. The resulting
+wheels are staged in /usr/share/python-bootstrap/wheels so the individual
+python-* backend recipes can install them into the target site-packages
+without circular build dependencies.

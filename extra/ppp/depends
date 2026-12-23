@@ -1,0 +1,14 @@
+archpkg-runner
+glibc
+libpcap
+libxcrypt
+openssl
+autoconf make
+automake make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make
+python make

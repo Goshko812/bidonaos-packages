@@ -1,0 +1,5 @@
+arch/0001-alsa-ucm-Fix-segfault-from-recursion-due-to-too-many.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/pulseaudio.install

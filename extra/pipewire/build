@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="alsa-card-profiles libpipewire pipewire pipewire-audio pipewire-pulse pipewire-session-manager pulse-native-provider"
+exec archpkg-runner "$1"

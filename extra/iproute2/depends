@@ -1,0 +1,11 @@
+archpkg-runner
+glibc
+iptables
+libbpf
+libcap
+libelf
+gcc make
+git make
+make make
+pkgconf make
+python make

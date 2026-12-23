@@ -1,5 +1,5 @@
 libevdev
-libudev-zero
+systemd
 linux-headers make
 meson         make
 mtdev

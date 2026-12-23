@@ -1,0 +1,6 @@
+archpkg-runner
+talloc
+gcc make
+make make
+pkgconf make
+python make

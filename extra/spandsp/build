@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="spandsp"
+exec archpkg-runner "$1"

@@ -1,0 +1,21 @@
+archpkg-runner
+bash
+dbus
+expat
+gdbm
+glib
+glibc
+libcap
+libdaemon
+systemd
+autoconf make
+automake make
+gcc make
+gettext make
+git make
+gobject-introspection make
+gtk+3 make
+libtool make
+make make
+pkgconf make
+python make

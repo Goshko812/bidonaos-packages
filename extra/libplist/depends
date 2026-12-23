@@ -1,0 +1,13 @@
+archpkg-runner
+gcc
+glibc
+autoconf make
+automake make
+cython make
+gettext make
+git make
+libtool make
+make make
+pkgconf make
+python make
+python-setuptools make

@@ -1,0 +1,10 @@
+archpkg-runner
+gcc
+glib
+glibc
+git make
+gobject-introspection make
+make make
+meson make
+pkgconf make
+samurai make

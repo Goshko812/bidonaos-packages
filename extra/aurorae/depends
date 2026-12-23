@@ -1,0 +1,21 @@
+archpkg-runner
+bash
+gcc
+glibc
+kcmutils
+kcolorscheme
+kconfig
+kcoreaddons
+kdecoration
+ki18n
+kirigami
+knewstuff
+kpackage
+ksvg
+qt6-base
+qt6-declarative
+qt6-tools
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

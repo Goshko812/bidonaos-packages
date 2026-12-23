@@ -1,0 +1,15 @@
+archpkg-runner
+glibc
+libxml2
+libxslt
+python
+cython make
+gcc make
+git make
+make make
+pkgconf make
+python-build make
+python-installer make
+python-pygments make
+python-setuptools make
+python-wheel make

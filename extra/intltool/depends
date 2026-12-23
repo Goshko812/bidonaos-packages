@@ -1,0 +1,5 @@
+archpkg-runner
+perl-xml-parser
+gcc make
+make make
+pkgconf make

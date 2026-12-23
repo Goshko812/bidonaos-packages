@@ -1,0 +1,7 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/liblua.so.patch
+arch/license-from-upstream
+arch/lua.pc
+arch/paths.patch

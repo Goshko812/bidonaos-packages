@@ -1,0 +1,14 @@
+archpkg-runner
+bzip2
+gcc
+glibc
+openssl
+qt6-base
+xz
+zlib
+zstd
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-tools make

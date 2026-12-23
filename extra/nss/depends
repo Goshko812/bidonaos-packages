@@ -1,0 +1,12 @@
+archpkg-runner
+bash
+gcc
+glibc
+nspr
+openssl
+p11-kit
+sqlite
+make make
+perl make
+pkgconf make
+python make

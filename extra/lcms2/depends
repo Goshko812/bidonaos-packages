@@ -1,0 +1,7 @@
+archpkg-runner
+glibc
+libjpeg-turbo
+libtiff
+gcc make
+make make
+pkgconf make

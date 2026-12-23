@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="perl-encode-locale"
+exec archpkg-runner "$1"

@@ -1,0 +1,103 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Contributor: Bartłomiej Piotrowski <bpiotrowski@archlinux.org>
+# Contributor: Patrick Griffis <tingping@tingping.se>
+
+pkgname=xdg-desktop-portal
+pkgver=1.22.2
+pkgrel=1
+pkgdesc="Desktop integration portals for sandboxed apps"
+url="https://flatpak.github.io/xdg-desktop-portal/"
+arch=(x86_64)
+license=(LGPL-2.1-or-later)
+depends=(
+  fuse3
+  gdk-pixbuf2
+  glib2
+  glibc
+  gst-plugins-base-libs
+  gstreamer
+  json-glib
+  libgcc
+  libgudev
+  libpipewire
+  pipewire
+  systemd
+  systemd-libs
+)
+makedepends=(
+  docbook-xsl
+  flatpak
+  gamemode
+  geoclue
+  git
+  glib2-devel
+  gst-plugins-good
+  libportal
+  meson
+  python-dbus
+  python-dbusmock
+  python-docutils
+  python-gobject
+  python-pytest
+  python-sphinx
+  python-sphinx-copybutton
+  python-sphinx-furo
+  python-sphinxext-opengraph
+  rtkit
+  umockdev
+  xmlto
+)
+checkdepends=(
+  python-pytest-xdist
+)
+optdepends=(
+  'gamemode: GameMode portal'
+  'geoclue: Location portal'
+  'rtkit: Realtime portal'
+  'xdg-desktop-portal-impl: Portal backends'
+)
+source=(
+  "git+https://github.com/flatpak/xdg-desktop-portal?signed#tag=$pkgver"
+  "git+https://gitlab.gnome.org/GNOME/gvdb.git#commit=c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab"
+  "git+https://gitlab.gnome.org/GNOME/libglnx.git#commit=ff64d52116ae74f0d25e24f089db28921ea171ff"
+  0001-Allow-service-s-start-even-if-graphical-session-is-n.patch
+)
+b2sums=('f84e083c2d5ce9642739bf38b90d5b913a31e0de3808291efa806e0f34fee4711f415657d52f0bcc210cbcac6caa35feb664cc9786952137a7b13c034676c051'
+        'd8637ce7c2887fbf34b1d0788d04c9afefbbaa03252360639ee097fc075356876e0800ba9c5eb26c85f9265dcf05d0281aaedce70a953a38530203b7bcc09a9c'
+        '9d4bcd5c69a82fe19fef70d467d07e03daa97d640e1f1fd5bcaef28cb7f3d476b4bb0fdc4b4b7d584c4408082e110dc977cc40a046b1d1ce8e93c34eddd5795c'
+        '6ac2d179b4b89b03552cbd383ea313815801c5f621955ce63286b300da9e829779c2dcb394b72fd4d1b5f8176fa0b605a4daa50a3ceedde26a85dfddc8afbcb4')
+validpgpkeys=(
+  9038F70CA72FAC9D10C6327B89AFE307C861D158 # Georges Basile Stavracas Neto (Primary Key) <georges.stavracas@gmail.com>
+  8307C0A224BABDA1BABD0EB9A6EEEC9E0136164A # Jonas Ådahl <jadahl@gmail.com>
+  6B0266175A1A8BC8892D3DF79E4D520F7EC588CF # Sebastian Wick <sebastian.wick@redhat.com>
+)
+
+prepare() {
+  cd $pkgname
+
+  # Allow service's start even if graphical-session is not reached
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/xdg-desktop-portal/-/work_items/4
+  # https://github.com/flatpak/xdg-desktop-portal/issues/1983
+  # https://github.com/flatpak/xdg-desktop-portal/pull/2027
+  git apply -3 ../0001-Allow-service-s-start-even-if-graphical-session-is-n.patch
+}
+
+build() {
+  # Inject subprojects
+  export MESON_PACKAGE_CACHE_DIR="$srcdir"
+
+  arch-meson $pkgname build
+  meson compile -C build
+}
+
+check() {
+  # https://github.com/flatpak/xdg-desktop-portal/issues/1589
+  XDP_VALIDATE_ICON_INSECURE=1 XDP_VALIDATE_SOUND_INSECURE=1 \
+    meson test -C build --print-errorlogs
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}
+
+# vim:set sw=2 sts=-1 et:

@@ -1,0 +1,14 @@
+archpkg-runner
+freetype-harfbuzz
+glibc
+libfontenc
+xorgproto
+zlib
+autoconf make
+automake make
+gcc make
+gettext make
+git make
+libtool make
+make make
+pkgconf make

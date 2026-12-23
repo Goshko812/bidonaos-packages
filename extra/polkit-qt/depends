@@ -1,0 +1,9 @@
+archpkg-runner
+gcc
+glib
+glibc
+polkit
+qt6-base
+cmake make
+make make
+pkgconf make

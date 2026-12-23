@@ -1,0 +1,6 @@
+archpkg-runner
+bash
+boost
+gcc make
+make make
+pkgconf make

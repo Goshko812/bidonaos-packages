@@ -1,0 +1,17 @@
+archpkg-runner
+curl
+gcc
+glibc
+gmp
+icu
+libxml2
+mpfr
+readline
+autoconf make
+automake make
+gettext make
+git make
+intltool make
+libtool make
+make make
+pkgconf make

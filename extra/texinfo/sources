@@ -1,0 +1,5 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/texinfo-install.hook
+arch/texinfo-remove.hook

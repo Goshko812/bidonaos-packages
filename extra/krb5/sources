@@ -1,0 +1,8 @@
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/krb5-kadmind.service
+arch/krb5-kdc.service
+arch/krb5-kpropd.service
+arch/krb5-kpropd.socket
+arch/krb5-kpropd@.service

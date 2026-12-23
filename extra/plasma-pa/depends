@@ -1,0 +1,29 @@
+archpkg-runner
+gcc
+glib
+glibc
+kcmutils
+kconfig
+kcoreaddons
+kdbusaddons
+kdeclarative
+kglobalaccel
+ki18n
+kirigami
+kirigami-addons
+kitemmodels
+kstatusnotifieritem
+ksvg
+libcanberra
+libplasma
+pipewire
+plasma-workspace
+pulseaudio
+pulseaudio-qt
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

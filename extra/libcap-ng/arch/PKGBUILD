@@ -1,0 +1,95 @@
+# Maintainer: Levente Polyak <anthraxx[at]archlinux[dot]org>
+# Maintainer: David Runge <dvzrv@archlinux.org>
+# Contributor: Ionut Biru <ibiru@archlinux.org>
+# Contributor: Gerardo Exequiel Pozzi <vmlinuz386@yahoo.com.ar>
+
+pkgbase=libcap-ng
+pkgname=(
+  libcap-ng
+  python-capng
+)
+pkgver=1.0
+pkgrel=1
+pkgdesc='A library for Linux that makes using posix capabilities easy'
+arch=(x86_64)
+url='https://people.redhat.com/sgrubb/libcap-ng/'
+license=(
+  GPL-2.0-or-later
+  LGPL-2.1-or-later
+)
+depends=(glibc)
+makedepends=(
+  bash-completion
+  python
+  swig
+)
+source=(
+  https://github.com/stevegrubb/libcap-ng/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz
+)
+sha512sums=('01c2a5dd1058af9d44663b0058d9f118f48b16a64edaad2327682a4140ef3927cf6e84ad53108ae5ce39052583de8880346264c8a3e09f8c15f872d4bbedc474')
+b2sums=('2faf025310f7a81244971bd51b59c6bdafe5d39674a3098710c2a6fb2f2ff737e01827e76f2f6d68c80fe758ed0309a05345bd073af6d6f0687c2d313b4601dd')
+
+_pick() {
+  local p="$1" f d; shift
+  for f; do
+    [ -e "$f" ] || continue
+    d="$srcdir/$p/${f#$pkgdir/}"
+    mkdir -p "$(dirname "$d")"
+    mv "$f" "$d"
+    rmdir -p --ignore-fail-on-non-empty "$(dirname "$f")"
+  done
+}
+
+prepare() {
+  cd $pkgbase-$pkgver
+  # make stupid autotools happy -_-
+  touch NEWS
+  autoreconf -fiv
+}
+
+build() {
+  local configure_options=(
+    --enable-static=no
+    --prefix=/usr
+    --sysconfdir=/etc
+    --with-python3
+    --without-python
+  )
+
+  cd $pkgbase-$pkgver
+  ./configure "${configure_options[@]}"
+  make
+}
+
+check() {
+  make check -C $pkgbase-$pkgver
+}
+
+package_libcap-ng() {
+  provides=(
+    libcap-ng.so
+    libdrop_ambient.so
+  )
+
+  make DESTDIR="$pkgdir" install -C $pkgbase-$pkgver
+
+  (
+    cd "$pkgdir"
+    _pick python-capng usr/lib/python*
+  )
+}
+
+package_python-capng() {
+  pkgdesc+=' (Python bindings)'
+  depends+=(
+    libcap-ng libcap-ng.so
+    python
+  )
+  provides=(
+    python-libcap-ng
+  )
+
+  mv -v python-capng/* "$pkgdir"
+}
+
+# vim: ts=2 sw=2 et:

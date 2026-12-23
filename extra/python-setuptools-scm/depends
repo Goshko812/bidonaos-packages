@@ -1,0 +1,12 @@
+archpkg-runner
+python
+python-packaging
+python-setuptools
+python-vcs-versioning
+gcc make
+git make
+make make
+pkgconf make
+python-build make
+python-installer make
+python-wheel make

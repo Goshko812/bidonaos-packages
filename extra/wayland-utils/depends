@@ -1,0 +1,11 @@
+archpkg-runner
+glibc
+libdrm
+wayland
+gcc make
+git make
+make make
+meson make
+pkgconf make
+samurai make
+wayland-protocols make

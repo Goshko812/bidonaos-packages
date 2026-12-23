@@ -1,0 +1,7 @@
+archpkg-runner
+gcc
+glibc
+gumbo-parser
+cmake make
+make make
+pkgconf make

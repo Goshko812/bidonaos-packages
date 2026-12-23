@@ -1,0 +1,3 @@
+#!/bin/sh -e
+export ARCH_PKG_NAMES="libp11-kit p11-kit"
+exec archpkg-runner "$1"

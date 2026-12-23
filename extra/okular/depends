@@ -1,0 +1,42 @@
+archpkg-runner
+discount
+djvulibre
+freetype-harfbuzz
+gcc
+glibc
+karchive
+kbookmarks
+kcolorscheme
+kcompletion
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+ki18n
+kiconthemes
+kio
+kparts
+ktextwidgets
+kwallet
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+libkexiv2
+libspectre
+libtiff
+poppler
+purpose
+qt6-base
+qt6-declarative
+qt6-multimedia
+qt6-speech
+qt6-svg
+threadweaver
+zlib
+cmake make
+ebook-tools make
+extra-cmake-modules make
+kdegraphics-mobipocket make
+kdoctools make
+make make
+pkgconf make

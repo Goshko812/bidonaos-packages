@@ -1,0 +1,37 @@
+archpkg-runner
+cairo
+cfitsio
+expat
+fftw
+fontconfig
+gcc
+glib
+glibc
+highway
+lcms2
+libarchive
+libcgif
+libexif
+libimagequant
+libjpeg-turbo
+libmatio
+libpng
+libraw
+librsvg
+libtiff
+libwebp
+openexr
+openjpeg2
+pango
+zlib
+gobject-introspection make
+graphviz make
+libheif make
+libjxl make
+make make
+meson make
+pkgconf make
+poppler make
+python make
+samurai make
+vala make

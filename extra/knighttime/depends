@@ -1,0 +1,15 @@
+archpkg-runner
+gcc
+glibc
+kconfig
+kcoreaddons
+kdbusaddons
+kholidays
+qt6-base
+qt6-positioning
+cmake make
+extra-cmake-modules make
+ki18n make
+make make
+pkgconf make
+qt6-tools make

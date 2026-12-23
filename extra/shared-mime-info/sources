@@ -1,0 +1,6 @@
+arch/LICENSE
+arch/MR_162.patch
+arch/PKGBUILD
+arch/REUSE.toml
+arch/shared-mime-info-remove-cache.hook
+arch/update-mime-database.hook

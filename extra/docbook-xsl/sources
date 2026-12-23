@@ -1,0 +1,5 @@
+arch/765567_non-recursive_string_subst.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/docbook-xsl.install

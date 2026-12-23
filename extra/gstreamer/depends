@@ -1,0 +1,114 @@
+archpkg-runner
+gcc
+glib
+glibc
+graphene
+iso-codes
+libcap
+libdrm
+libelf
+libglvnd
+libgudev
+libjpeg-turbo
+libpng
+libunwind
+libx11
+libxcb
+libxext
+libxi
+libxv
+mesa
+orc
+wayland
+zlib
+alsa-lib make
+aom make
+bluez make
+bzip2 make
+cairo make
+cmake make
+curl make
+ffmpeg make
+flac make
+gdk-pixbuf make
+git make
+gobject-introspection make
+gsm make
+gtk+3 make
+hicolor-icon-theme make
+imath make
+jack2 make
+json-glib make
+lame make
+lcms2 make
+libass make
+libavc1394 make
+libde265 make
+libdvdnav make
+libdvdread make
+libfdk-aac make
+libfreeaptx make
+libiec61883 make
+liblc3 make
+libldac make
+libmodplug make
+libogg make
+libopenmpt make
+libraw1394 make
+librsvg make
+libsndfile make
+libsoup3 make
+libtheora make
+libusb make
+libva make
+libvorbis make
+libvpl make
+libvpx make
+libwebp make
+libxdamage make
+libxfixes make
+libxkbcommon make
+libxml2 make
+libxrandr make
+libxtst make
+lilv make
+lv2 make
+make make
+meson make
+mpg123 make
+nasm make
+nettle make
+opencore-amr make
+openexr make
+openh264 make
+openjpeg2 make
+openssl make
+opus make
+pango make
+pkgconf make
+pulseaudio make
+python make
+python-lxml make
+python-setuptools make
+qt6-base make
+qt6-declarative make
+qt6-shadertools make
+qt6-tools make
+rust make
+samurai make
+sbc make
+shaderc make
+spandsp make
+speex make
+srt make
+svt-av1 make
+systemd make
+taglib make
+v4l-utils make
+vmaf make
+vulkan-icd-loader make
+wayland-protocols make
+webrtc-audio-processing-1 make
+x264 make
+x265 make
+zxing-cpp make

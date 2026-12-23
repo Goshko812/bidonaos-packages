@@ -1,0 +1,13 @@
+archpkg-runner
+gcc
+glibc
+icu
+qt6-base
+qt6-shadertools
+cmake make
+git make
+make make
+meson make
+pkgconf make
+qt6-declarative make
+samurai make

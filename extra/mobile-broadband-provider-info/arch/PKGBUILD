@@ -1,0 +1,39 @@
+# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Contributor: Jan de Groot <jgc@archlinux.org>
+
+pkgname=mobile-broadband-provider-info
+pkgver=20261111
+pkgrel=1
+pkgdesc="APN configuration presets for mobile broadband connections"
+url="https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info"
+arch=(any)
+license=(CC-PDDC)
+makedepends=(
+  git
+  libxslt
+  meson
+)
+source=("git+$url.git?signed#tag=$pkgver")
+b2sums=('5c856b17d814eae78136288878b1500b4a57937ba907adbfa503f251bb4636a3860356d55936f01ae65cdfd2a9c7f1ed8ebbd3b143700df361fa2d881f57fdb0')
+validpgpkeys=(
+  0DB3932762F78E592F6522AFBB5A2C77584122D3 # Guido Günther <agx@sigxcpu.org>
+)
+
+prepare() {
+  cd $pkgname
+}
+
+build() {
+  arch-meson $pkgname build
+  meson compile -C build
+}
+
+check() {
+  meson test -C build --print-errorlogs
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}
+
+# vim:set sw=2 sts=-1 et:

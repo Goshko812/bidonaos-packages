@@ -1,0 +1,8 @@
+archpkg-runner
+glibc
+libx11
+libxkbfile
+libxrandr
+gcc make
+make make
+pkgconf make

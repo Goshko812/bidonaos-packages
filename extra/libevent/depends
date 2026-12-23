@@ -1,0 +1,10 @@
+archpkg-runner
+glibc
+openssl
+cmake make
+gcc make
+make make
+meson make
+pkgconf make
+python make
+samurai make

@@ -1,0 +1,5 @@
+arch/40-libcanberra-gtk-module.sh
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/libcanberra-multi-backend.patch

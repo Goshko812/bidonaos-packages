@@ -1,0 +1,7 @@
+arch/0001-meson-support-explicit-GID.patch
+arch/0002-meson-support-installing-agent-helper-as-socket-acti.patch
+arch/0003-meson-support-os_type-arch-and-detect-Arch-Linux.patch
+arch/LICENSE
+arch/PKGBUILD
+arch/REUSE.toml
+arch/polkit.install

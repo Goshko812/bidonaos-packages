@@ -1,0 +1,17 @@
+archpkg-runner
+aom
+dav1d
+gcc
+glibc
+libjpeg-turbo
+libpng
+libwebp
+libxml2
+libyuv
+rav1e
+svt-av1
+cmake make
+git make
+make make
+nasm make
+pkgconf make

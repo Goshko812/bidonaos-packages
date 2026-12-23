@@ -1,0 +1,14 @@
+archpkg-runner
+curl
+gcc
+leptonica
+libarchive
+tesseract-data
+autoconf make
+automake make
+gettext make
+icu make
+libtool make
+make make
+pango make
+pkgconf make

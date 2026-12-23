@@ -1,0 +1,15 @@
+archpkg-runner
+bash
+gcc
+glib
+glibc
+dbus make
+git make
+gtk-doc make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+systemd make
+vala make

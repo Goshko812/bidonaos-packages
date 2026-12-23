@@ -1,0 +1,9 @@
+archpkg-runner
+glibc
+gcc make
+make make
+meson make
+nasm make
+pkgconf make
+samurai make
+xxhash make

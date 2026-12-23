@@ -1,4 +1,7 @@
 #!/bin/sh -e
+# The source tree ships a compatibility symlink/copy next to meson.options;
+# newer Meson rejects having both entries present.
+rm -f meson_options.txt
 meson setup build \
     --prefix=/usr \
     --libdir=lib \

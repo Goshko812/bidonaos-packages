@@ -13,6 +13,12 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --libexecdir=/usr/lib/gnupg \
+    --sbindir=/usr/bin \
+    --enable-maintainer-mode \
+    --enable-g13 \
+    --enable-large-secmem \
+    --disable-doc
 make
 make DESTDIR="$1" install

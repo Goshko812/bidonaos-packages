@@ -13,6 +13,10 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --disable-fd-passing \
+    --disable-gpgsm-test
+# Build and install the library without requiring makeinfo for the manual.
+sed -i 's|^SUBDIRS = .*|SUBDIRS = src|' Makefile
 make
 make DESTDIR="$1" install

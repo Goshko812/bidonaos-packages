@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="xorg-server-common"
-exec archpkg-runner "$1"

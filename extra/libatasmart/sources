@@ -1,5 +1,0 @@
-arch/0001-Dont-test-undefined-bits.patch
-arch/0002-Drop-our-own-many-bad-sectors-heuristic.patch
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml

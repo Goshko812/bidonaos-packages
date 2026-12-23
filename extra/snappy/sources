@@ -1,7 +1,0 @@
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/snappy-cmake_add_pkgconfig.patch
-arch/snappy-reenable_rtti.patch
-arch/snappy-use_system_gtest.patch
-arch/snappy.pc.in

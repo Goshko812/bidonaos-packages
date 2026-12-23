@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="python-tomlkit"
-exec archpkg-runner "$1"

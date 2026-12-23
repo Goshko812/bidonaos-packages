@@ -1,9 +1,0 @@
-archpkg-runner
-________________________________________________________________________________
-
-Shared helper used by the generated KDE/Qt package recipes. It fetches and
-verifies upstream sources from an unmodified Arch-style PKGBUILD, runs
-prepare/build/package functions inside a BidonaOS chroot, and installs all
-selected split-package outputs into one bidonov package. `arch-meson` is the
-Meson wrapper expected by those PKGBUILDs, with docs/tests/introspection
-disabled for the source-install desktop closure.

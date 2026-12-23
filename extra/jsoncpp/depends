@@ -1,8 +1,0 @@
-archpkg-runner
-gcc
-glibc
-cmake make
-make make
-meson make
-pkgconf make
-samurai make

@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="qt6-quick3d"
-exec archpkg-runner "$1"

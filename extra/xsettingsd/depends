@@ -1,9 +1,0 @@
-archpkg-runner
-gcc
-glibc
-libx11
-libxfixes
-cmake make
-git make
-make make
-pkgconf make

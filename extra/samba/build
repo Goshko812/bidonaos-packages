@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="ldb libwbclient smbclient"
-exec archpkg-runner "$1"

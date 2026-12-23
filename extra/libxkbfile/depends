@@ -1,9 +1,0 @@
-archpkg-runner
-glibc
-libx11
-xorgproto
-gcc make
-make make
-meson make
-pkgconf make
-samurai make

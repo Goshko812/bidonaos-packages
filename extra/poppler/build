@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="poppler poppler-qt6"
-exec archpkg-runner "$1"

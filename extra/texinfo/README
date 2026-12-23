@@ -1,9 +1,0 @@
-texinfo
-________________________________________________________________________________
-
-Generated BidonaOS recipe for the Arch Linux package source `texinfo`. The
-PKGBUILD and repository files are pinned in `arch/`; `archpkg-runner` fetches
-the upstream sources, verifies checksums, and runs prepare/build/package in
-the target system.
-
-Upstream: https://www.gnu.org/software/texinfo/

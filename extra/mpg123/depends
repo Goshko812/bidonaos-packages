@@ -1,8 +1,0 @@
-archpkg-runner
-alsa-lib
-glibc
-gcc make
-jack2 make
-make make
-perl make
-pkgconf make

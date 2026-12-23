@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="device-mapper"
-exec archpkg-runner "$1"

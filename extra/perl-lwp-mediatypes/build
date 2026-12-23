@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="perl-lwp-mediatypes"
-exec archpkg-runner "$1"

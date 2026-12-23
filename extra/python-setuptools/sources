@@ -1,5 +1,0 @@
-arch/LICENSE
-arch/PKGBUILD
-arch/README.md
-arch/REUSE.toml
-arch/build-no-isolation.patch

@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="breeze breeze-cursors"
-exec archpkg-runner "$1"

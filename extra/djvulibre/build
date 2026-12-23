@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="djvulibre"
-exec archpkg-runner "$1"

@@ -1,7 +1,0 @@
-archpkg-runner
-systemd
-cmake make
-gcc make
-libusb make
-make make
-pkgconf make

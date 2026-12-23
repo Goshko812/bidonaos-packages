@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="gst-plugins-base-libs gstreamer"
-exec archpkg-runner "$1"

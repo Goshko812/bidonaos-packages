@@ -1,8 +1,0 @@
-help2man
-________________________________________________________________________________
-
-GNU help2man, used by autotools bootstrap scripts (such as libtool) to
-generate manual pages. Built with NLS disabled so the optional Perl
-Locale::gettext module is not required.
-
-Upstream: https://www.gnu.org/software/help2man/

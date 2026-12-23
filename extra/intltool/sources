@@ -1,7 +1,0 @@
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/intltool-0.51.0-perl-5.26.patch
-arch/intltool-fixrace.patch
-arch/intltool-merge-Create-cache-file-atomically.patch
-arch/intltool_distcheck-fix.patch

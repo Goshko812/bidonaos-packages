@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="webrtc-audio-processing-1"
-exec archpkg-runner "$1"

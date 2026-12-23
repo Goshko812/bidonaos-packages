@@ -1,7 +1,0 @@
-archpkg-runner
-breeze make
-cmake make
-extra-cmake-modules make
-gcc make
-make make
-pkgconf make

@@ -1,9 +1,0 @@
-archpkg-runner
-abseil-cpp
-gcc
-glibc
-git make
-make make
-meson make
-pkgconf make
-samurai make

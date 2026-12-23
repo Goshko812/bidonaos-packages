@@ -1,9 +1,0 @@
-archpkg-runner
-gcc
-glibc
-git make
-make make
-nasm make
-pkgconf make
-rust make
-cargo-c make

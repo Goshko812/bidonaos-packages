@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="python-setuptools-scm"
-exec archpkg-runner "$1"

@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="qqc2-breeze-style"
-exec archpkg-runner "$1"

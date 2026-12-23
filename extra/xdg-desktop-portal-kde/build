@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="xdg-desktop-portal-kde"
-exec archpkg-runner "$1"

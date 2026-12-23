@@ -1,7 +1,0 @@
-archpkg-runner
-gcc
-glibc
-qt6-base
-cmake make
-make make
-pkgconf make

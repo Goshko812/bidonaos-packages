@@ -1,4 +1,0 @@
-arch/010-onetbb-fix-linkage-of-test-malloc-pure-c.patch
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml

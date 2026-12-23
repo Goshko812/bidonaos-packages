@@ -1,5 +1,0 @@
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/gdb-18.1-fix-crashes.patch
-arch/gdb-add-index-reproducible.patch

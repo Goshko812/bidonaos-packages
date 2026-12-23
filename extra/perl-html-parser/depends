@@ -1,8 +1,0 @@
-archpkg-runner
-perl-html-tagset
-perl-http-message
-perl-uri
-gcc make
-make make
-perl make
-pkgconf make

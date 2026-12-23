@@ -1,5 +1,0 @@
-arch/0001-linux-prefer-GCC-provided-atomics-to-asssembly-imple.patch
-arch/0002-configure.in-Remove-assembly-files-from-build.patch
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml

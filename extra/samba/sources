@@ -1,9 +1,0 @@
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/samba-4.17.0-15195.patch
-arch/samba-glibc-2.36.patch
-arch/samba.install
-arch/samba.logrotate
-arch/samba.pam
-arch/samba.tmpfiles

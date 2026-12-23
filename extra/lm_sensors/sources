@@ -1,7 +1,0 @@
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/healthd
-arch/healthd.conf
-arch/healthd.service
-arch/sensord.conf

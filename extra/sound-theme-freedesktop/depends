@@ -1,5 +1,0 @@
-archpkg-runner
-gcc make
-intltool make
-make make
-pkgconf make

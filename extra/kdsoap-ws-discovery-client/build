@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="kdsoap-ws-discovery-client"
-exec archpkg-runner "$1"

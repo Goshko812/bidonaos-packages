@@ -1,5 +1,0 @@
-arch/.gitattributes
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/Wformat-security.patch

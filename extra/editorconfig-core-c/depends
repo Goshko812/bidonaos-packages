@@ -1,8 +1,0 @@
-archpkg-runner
-glibc
-pcre2
-cmake make
-gcc make
-git make
-make make
-pkgconf make

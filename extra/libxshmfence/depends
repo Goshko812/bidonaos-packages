@@ -1,6 +1,0 @@
-archpkg-runner
-glibc
-gcc make
-make make
-pkgconf make
-xorgproto make

@@ -1,9 +1,0 @@
-archpkg-runner
-glibc
-libelf
-linux-headers
-zlib
-gcc make
-git make
-make make
-pkgconf make

@@ -1,7 +1,0 @@
-archpkg-runner
-autoconf
-automake make
-gcc make
-libtool make
-make make
-pkgconf make

@@ -1,7 +1,0 @@
-archpkg-runner
-glibc
-libxcb
-gcc make
-make make
-pkgconf make
-xorgproto make

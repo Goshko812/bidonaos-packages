@@ -1,3 +1,0 @@
-#!/bin/sh -e
-export ARCH_PKG_NAMES="gnulib-l10n"
-exec archpkg-runner "$1"

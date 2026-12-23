@@ -1,9 +1,0 @@
-archpkg-runner
-gcc
-glibc
-hwloc
-cmake make
-make make
-pkgconf make
-python make
-python-setuptools make

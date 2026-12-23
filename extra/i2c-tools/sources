@@ -1,6 +1,0 @@
-arch/45-i2c-tools.rules
-arch/LICENSE
-arch/PKGBUILD
-arch/REUSE.toml
-arch/i2c-tools.conf
-arch/i2c-tools.sysusers

@@ -1,0 +1,5 @@
+doxygen
+________________________________________________________________________________
+
+Native BidonaOS source recipe for doxygen 1.16.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

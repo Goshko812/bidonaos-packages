@@ -1,4 +1,4 @@
 #!/bin/sh -e
-meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=auto
+meson setup build --prefix=/usr --libdir=lib --buildtype=release --auto-features=auto -Dpython=enabled -Dicu=enabled -Dlegacy=enabled -Ddocs=disabled
 ninja -C build
 DESTDIR="$1" ninja -C build install

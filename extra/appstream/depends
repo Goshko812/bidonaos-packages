@@ -1,4 +1,3 @@
-b3sum
 cairo
 curl
 fontconfig
@@ -7,7 +6,6 @@ gcc
 glib
 glibc
 libfyaml
-libvips
 libxml2
 libxmlb
 pango
@@ -16,7 +14,6 @@ snowball
 systemd
 zstd
 git make
-gobject-introspection make
 gperf make
 make make
 meson make
@@ -24,4 +21,4 @@ pkgconf make
 python make
 qt6-tools make
 samurai make
-vala make
+itstool make

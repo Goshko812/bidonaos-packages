@@ -1,0 +1,13 @@
+#!/bin/sh -e
+cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -Dbuild_wizard=OFF \
+    -Dbuild_app=OFF \
+    -Dbuild_parse=OFF \
+    -Dbuild_search=OFF \
+    -Dbuild_doc=OFF \
+    -Dbuild_doc_chm=OFF
+cmake --build build
+DESTDIR="$1" cmake --install build

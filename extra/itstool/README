@@ -1,0 +1,5 @@
+itstool
+________________________________________________________________________________
+
+Native BidonaOS source recipe for itstool 2.0.7.
+Built from the pinned upstream source in `sources` with the target toolchain.

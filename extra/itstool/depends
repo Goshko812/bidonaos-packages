@@ -1,0 +1,7 @@
+python
+python-lxml
+autoconf make
+automake make
+gcc make
+make make
+pkgconf make

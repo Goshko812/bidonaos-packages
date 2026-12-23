@@ -1,3 +1,28 @@
 #!/bin/sh -e
+python3 - <<'PY'
+from pathlib import Path
+p = Path("GNUmakefile")
+s = p.read_text()
+s = s.replace("CFLAGS=-g -O2", "CFLAGS+=-fPIC -O2", 1)
+s = s.replace("all: snowball$(EXEEXT) libstemmer.a",
+              "all: snowball$(EXEEXT) libstemmer.so.0", 1)
+old = """libstemmer.a: libstemmer/libstemmer.o $(RUNTIME_OBJECTS) $(C_LIB_OBJECTS)
+\t$(AR) $(ARFLAGS_)$@ $^"""
+new = """libstemmer.so.0: libstemmer/libstemmer.o $(RUNTIME_OBJECTS) $(C_LIB_OBJECTS)
+\t$(CC) $(CFLAGS) -shared $(LDFLAGS) -Wl,-soname,$@,-version-script,libstemmer/symbol.map $(o_for_exe) $@ $^"""
+assert old in s
+s = s.replace(old, new, 1)
+s = s.replace("stemwords$(EXEEXT): $(STEMWORDS_OBJECTS) libstemmer.a",
+              "stemwords$(EXEEXT): $(STEMWORDS_OBJECTS) libstemmer.so.0", 1)
+p.write_text(s)
+Path("libstemmer/symbol.map").write_text(
+    "SB_STEMMER_0 {\n    global:\n        sb_stemmer_*;\n    local:\n        *;\n};\n"
+)
+PY
 make
-make DESTDIR="$1" install
+install -Dm755 snowball stemwords -t "$1/usr/bin"
+install -Dm644 include/libstemmer.h -t "$1/usr/include"
+install -Dm644 libstemmer.so.0 "$1/usr/lib/libstemmer.so.0.0.0"
+ln -s libstemmer.so.0.0.0 "$1/usr/lib/libstemmer.so.0"
+ln -s libstemmer.so.0 "$1/usr/lib/libstemmer.so"
+install -Dm644 COPYING "$1/usr/share/licenses/snowball/COPYING"

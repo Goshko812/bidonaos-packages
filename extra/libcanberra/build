@@ -1,18 +1,18 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --disable-gtk-doc \
+    --disable-gtk3 \
+    --with-builtin=dso \
+    --enable-null \
+    --disable-oss \
+    --enable-alsa \
+    --enable-pulse
 make
 make DESTDIR="$1" install
+rm -f "$1"/usr/lib/*.la "$1"/usr/lib/gtk-3.0/modules/*.la
+rm -rf "$1"/usr/share/gnome "$1"/usr/share/gdm

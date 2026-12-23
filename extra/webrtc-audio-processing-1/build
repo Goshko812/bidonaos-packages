@@ -1,4 +1,6 @@
 #!/bin/sh -e
+# Some headers rely on transitive <cstdint> inclusion with newer GCC.
+export CXXFLAGS="$CXXFLAGS -include cstdint"
 meson setup build \
     --prefix=/usr \
     --libdir=lib \

@@ -1,0 +1,2 @@
+#!/bin/sh -e
+install -Dm755 waf-2.1.5 "$1/usr/bin/waf"

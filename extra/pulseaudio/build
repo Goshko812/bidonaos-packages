@@ -1,4 +1,6 @@
 #!/bin/sh -e
+# The shallow source checkout has no tags; provide the release version explicitly.
+printf '17.0\n' > .tarball-version
 meson setup build \
     --prefix=/usr \
     --libdir=lib \
@@ -6,6 +8,15 @@ meson setup build \
     --localstatedir=/var \
     --buildtype=release \
     --auto-features=auto \
-    --wrap-mode=nodownload
+    --wrap-mode=nodownload \
+    -Dman=false \
+    -Dtests=disabled \
+    -Ddoxygen=disabled \
+    -Dconsolekit=disabled \
+    -Delogind=disabled \
+    -Dtcpwrap=disabled \
+    -Dudevrulesdir=/usr/lib/udev/rules.d \
+    -Dpulsedsp-location="/usr/\$LIB/pulseaudio" \
+    -Dstream-restore-clear-old-devices=true
 ninja -C build
 DESTDIR="$1" ninja -C build install

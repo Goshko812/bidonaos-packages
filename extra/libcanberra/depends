@@ -8,6 +8,5 @@ autoconf make
 automake make
 gcc make
 git make
-gtk+3 make
 make make
 pkgconf make

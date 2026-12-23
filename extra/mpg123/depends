@@ -4,4 +4,3 @@ gcc make
 jack2 make
 make make
 pkgconf make
-sdl2-compat make

@@ -1,18 +1,13 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
-./configure \
+cd build_unix
+CFLAGS="$CFLAGS -std=gnu99" ../dist/configure \
     --prefix=/usr \
     --libdir=/usr/lib \
-    --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
-make
+    --bindir=/usr/bin/db5.3 \
+    --includedir=/usr/include/db5.3 \
+    --enable-compat185 \
+    --enable-shared \
+    --disable-static \
+    --with-mutex=POSIX/pthreads
+make LIBSO_LIBS=-lpthread
 make DESTDIR="$1" install

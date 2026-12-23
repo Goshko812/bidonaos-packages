@@ -18,3 +18,4 @@ libxfixes
 libxshmfence
 libxcb
 libglvnd
+libxxf86vm

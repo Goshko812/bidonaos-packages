@@ -13,6 +13,24 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --disable-libevent \
+    --disable-gobject \
+    --disable-introspection \
+    --disable-gtk \
+    --disable-gtk3 \
+    --disable-python \
+    --disable-mono \
+    --disable-monodoc \
+    --disable-core-docs \
+    --disable-manpages \
+    --disable-xmltoman \
+    --disable-tests \
+    --disable-mono \
+    --disable-qt5 \
+    --enable-compat-libdns_sd \
+    --with-distro=none \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system \
+    --with-dbus-sys=/usr/share/dbus-1/system.d
 make
 make DESTDIR="$1" install

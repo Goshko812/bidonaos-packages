@@ -11,8 +11,6 @@ autoconf make
 automake make
 gcc make
 git make
-gobject-introspection make
-gtk+3 make
 libtool make
 make make
 pkgconf make

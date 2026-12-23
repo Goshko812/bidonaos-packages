@@ -27,7 +27,6 @@ mesa
 mtdev
 openssl
 pcre2
-qt6-translations
 shared-mime-info
 sqlite
 systemd

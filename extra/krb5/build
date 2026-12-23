@@ -1,18 +1,20 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
+cd src
+export CFLAGS="${CFLAGS} -fPIC -fno-strict-aliasing -std=gnu17"
+export WARN_CFLAGS=""
 ./configure \
     --prefix=/usr \
-    --libdir=/usr/lib \
+    --sbindir=/usr/bin \
     --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
+    --localstatedir=/var/lib \
+    --enable-shared \
+    --disable-rpath \
+    --without-tcl \
+    --enable-dns-for-realm \
+    --with-ldap \
+    --with-lmdb \
+    --with-system-verto
 make
-make DESTDIR="$1" install
+make DESTDIR="$1" EXAMPLEDIR=/usr/share/doc/krb5/examples install
+install -Dm644 config-files/krb5.conf "$1/etc/krb5.conf"
+install -Dm644 util/ac_check_krb5.m4 "$1/usr/share/aclocal/ac_check_krb5.m4"

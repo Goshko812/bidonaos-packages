@@ -13,6 +13,8 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --with-python3=no \
+    --with-python=no
 make
 make DESTDIR="$1" install

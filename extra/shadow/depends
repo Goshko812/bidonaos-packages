@@ -3,12 +3,6 @@ audit
 glibc
 libxcrypt
 pam
-autoconf make
-automake make
 gcc make
-git make
-libcap make
-libtool make
-libxslt make
 make make
 pkgconf make

@@ -1,4 +1,13 @@
 #!/bin/sh -e
+# Install the untranslated core policy file directly; msgfmt is not required.
+python3 - <<'PY'
+from pathlib import Path
+p = Path('data/meson.build')
+s = p.read_text()
+start = s.index('i18n.merge_file(')
+end = s.index('\n)\n', start) + 3
+p.write_text(s[:start] + s[end:])
+PY
 meson setup build \
     --prefix=/usr \
     --libdir=lib \
@@ -15,3 +24,5 @@ meson setup build \
     -Dadmin_group=wheel
 ninja -C build
 DESTDIR="$1" ninja -C build install
+install -Dm644 data/org.freedesktop.accounts.policy.in \
+    "$1/usr/share/polkit-1/actions/org.freedesktop.accounts.policy"

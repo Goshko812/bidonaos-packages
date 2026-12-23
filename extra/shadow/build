@@ -1,18 +1,33 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
+export CFLAGS="${CFLAGS} -DEXTRA_CHECK_HOME_DIR"
 ./configure \
     --prefix=/usr \
+    --bindir=/usr/bin \
+    --sbindir=/usr/bin \
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --mandir=/usr/share/man \
+    --disable-static \
+    --disable-nls \
+    --disable-account-tools-setuid \
+    --with-audit \
+    --with-fcaps \
+    --with-group-name-max-length=32 \
+    --with-libpam \
+    --with-yescrypt \
+    --without-bcrypt \
+    --without-libbsd \
+    --without-nscd \
+    --without-selinux \
+    --without-su
 make
 make DESTDIR="$1" install
+if [ -d "$1/usr/sbin" ]; then
+    mkdir -p "$1/usr/bin"
+    for tool in "$1"/usr/sbin/*; do
+        [ -e "$tool" ] || continue
+        mv "$tool" "$1/usr/bin/"
+    done
+    rmdir "$1/usr/sbin"
+fi

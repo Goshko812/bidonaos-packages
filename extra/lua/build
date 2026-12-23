@@ -1,3 +1,31 @@
 #!/bin/sh -e
-make
-make DESTDIR="$1" install
+make linux MYCFLAGS="$CFLAGS -fPIC" MYLDFLAGS="$LDFLAGS"
+objs=$(ls src/*.o | grep -v -E 'src/(lua|luac)\.o$')
+cc -shared -Wl,-soname,liblua.so.5.5 -o src/liblua.so.5.5.1 $objs -lm -ldl
+ln -sf liblua.so.5.5.1 src/liblua.so.5.5
+ln -sf liblua.so.5.5.1 src/liblua.so
+make linux \
+    TO_LIB="liblua.so liblua.so.5.5 liblua.so.5.5.1" \
+    INSTALL_DATA="cp -d" \
+    INSTALL_TOP="$1/usr" \
+    INSTALL_MAN="$1/usr/share/man/man1" \
+    install
+ln -sf lua "$1/usr/bin/lua5.5"
+ln -sf luac "$1/usr/bin/luac5.5"
+ln -sf liblua.so.5.5.1 "$1/usr/lib/liblua.so.5.5"
+install -d "$1/usr/lib/pkgconfig"
+cat > "$1/usr/lib/pkgconfig/lua5.5.pc" <<'EOF2'
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: Lua
+Description: Lua scripting language
+Version: 5.5.1
+Libs: -L${libdir} -llua -lm -ldl
+Cflags: -I${includedir}
+EOF2
+ln -sf lua5.5.pc "$1/usr/lib/pkgconfig/lua.pc"
+ln -sf lua5.5.pc "$1/usr/lib/pkgconfig/lua-5.5.pc"
+ln -sf lua5.5.pc "$1/usr/lib/pkgconfig/lua55.pc"

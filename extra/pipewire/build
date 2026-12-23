@@ -6,6 +6,17 @@ meson setup build \
     --localstatedir=/var \
     --buildtype=release \
     --auto-features=auto \
-    --wrap-mode=nodownload
+    --wrap-mode=nodownload \
+    -Dsession-managers=[] \
+    -Dtests=disabled \
+    -Ddocs=disabled \
+    -Dman=disabled \
+    -Dselinux=disabled \
+    -Dsnap=disabled \
+    -Drlimits-install=false \
+    -Dsystemd-system-service=enabled \
+    -Dudevrulesdir=/usr/lib/udev/rules.d \
+    -Dbluez5-codec-lc3plus=disabled \
+    -Dbluez5-codec-ldac-dec=disabled
 ninja -C build
 DESTDIR="$1" ninja -C build install

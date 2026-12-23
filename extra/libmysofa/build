@@ -6,6 +6,8 @@ cmake -S . -B build \
     -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTS=OFF \
+    -DBUILD_STATIC_LIBS=OFF \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build

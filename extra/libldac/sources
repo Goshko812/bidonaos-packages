@@ -1,2 +1,2 @@
 git+https://github.com/EHfive/ldacBT@v2.0.2.6
-git+https://android.googlesource.com/platform/external/libldac libldac
+git+https://android.googlesource.com/platform/external/libldac@82b6a1abee84787b8fa167efe20290073f60db2d libldac

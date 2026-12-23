@@ -1,18 +1,7 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
-./configure \
-    --prefix=/usr \
-    --libdir=/usr/lib \
-    --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
+./configure --prefix=/usr --enable-alsa
 make
 make DESTDIR="$1" install
+install -Dm644 contrib/sndiod.service "$1/usr/lib/systemd/system/sndiod.service"
+install -Dm644 contrib/default.sndiod "$1/etc/default/sndiod"
+install -Dm644 LICENSE "$1/usr/share/licenses/sndio/LICENSE"

@@ -1,11 +1,12 @@
 #!/bin/sh -e
-cmake -S . -B build \
+cmake -S . -B build -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_INSTALL_SYSCONFDIR=/etc \
     -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DQT_FEATURE_quick3d_assimp=OFF \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build

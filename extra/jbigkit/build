@@ -1,3 +1,12 @@
 #!/bin/sh -e
-make
-make DESTDIR="$1" install
+cd libjbig
+cc -fPIC -O2 -Wall -c jbig.c jbig_ar.c jbig85.c
+cc -shared -Wl,-soname,libjbig.so.2.2 -o libjbig.so.2.2 jbig.o jbig_ar.o
+cc -shared -Wl,-soname,libjbig85.so.2.2 -o libjbig85.so.2.2 jbig85.o jbig_ar.o
+install -Dm644 jbig.h "$1/usr/include/jbig.h"
+install -Dm644 jbig85.h "$1/usr/include/jbig85.h"
+install -Dm644 jbig_ar.h "$1/usr/include/jbig_ar.h"
+install -Dm755 libjbig.so.2.2 "$1/usr/lib/libjbig.so.2.2"
+install -Dm755 libjbig85.so.2.2 "$1/usr/lib/libjbig85.so.2.2"
+ln -s libjbig.so.2.2 "$1/usr/lib/libjbig.so"
+ln -s libjbig85.so.2.2 "$1/usr/lib/libjbig85.so"

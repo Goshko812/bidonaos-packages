@@ -8,3 +8,4 @@ make make
 pkgconf make
 samurai make
 wayland make
+vulkan-headers make

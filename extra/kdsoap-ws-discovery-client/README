@@ -1,0 +1,5 @@
+kdsoap-ws-discovery-client
+________________________________________________________________________________
+
+Native BidonaOS source recipe for kdsoap-ws-discovery-client 0.4.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

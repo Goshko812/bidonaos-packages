@@ -1,0 +1,5 @@
+shaderc
+________________________________________________________________________________
+
+Native BidonaOS source recipe for shaderc 2026.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

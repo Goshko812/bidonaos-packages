@@ -1,0 +1,5 @@
+libxslt
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxslt 1.1.45.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+gcc
+glibc
+cmake make
+make make
+pkgconf make

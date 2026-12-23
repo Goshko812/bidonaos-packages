@@ -1,0 +1,8 @@
+glibc
+lvm2
+ncurses
+readline
+util-linux
+gcc make
+make make
+pkgconf make

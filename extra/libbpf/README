@@ -1,0 +1,5 @@
+libbpf
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libbpf 1.8.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

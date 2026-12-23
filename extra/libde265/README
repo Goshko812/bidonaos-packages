@@ -1,0 +1,5 @@
+libde265
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libde265 1.1.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

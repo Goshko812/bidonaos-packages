@@ -1,0 +1,5 @@
+litehtml
+________________________________________________________________________________
+
+Native BidonaOS source recipe for litehtml 0.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

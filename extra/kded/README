@@ -1,0 +1,5 @@
+kded
+________________________________________________________________________________
+
+Native BidonaOS source recipe for kded 6.33.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

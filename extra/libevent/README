@@ -1,0 +1,5 @@
+libevent
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libevent 2.1.13.
+Built from the pinned upstream source in `sources` with the target toolchain.

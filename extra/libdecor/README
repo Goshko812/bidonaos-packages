@@ -1,0 +1,5 @@
+libdecor
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libdecor 0.2.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

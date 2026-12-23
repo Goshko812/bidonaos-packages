@@ -1,0 +1,5 @@
+libvips
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libvips 8.19.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

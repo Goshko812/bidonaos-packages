@@ -1,0 +1,2 @@
+git+https://github.com/p11-glue/p11-kit@0.26.6
+git+https://github.com/p11-glue/pkcs11-json pkcs11-json

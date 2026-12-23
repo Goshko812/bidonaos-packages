@@ -1,0 +1,5 @@
+pinentry
+________________________________________________________________________________
+
+Native BidonaOS source recipe for pinentry 1.3.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+tslib
+________________________________________________________________________________
+
+Native BidonaOS source recipe for tslib 1.24.
+Built from the pinned upstream source in `sources` with the target toolchain.

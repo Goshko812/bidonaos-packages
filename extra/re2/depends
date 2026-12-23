@@ -1,0 +1,7 @@
+abseil-cpp
+gcc
+glibc
+cmake make
+git make
+make make
+pkgconf make

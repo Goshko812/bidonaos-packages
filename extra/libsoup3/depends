@@ -1,0 +1,21 @@
+brotli
+glib
+glib-networking
+glibc
+krb5
+libnghttp2
+libpsl
+sqlite
+sysprof
+zlib
+zstd
+gcc make
+git make
+gobject-introspection make
+make make
+meson make
+pkgconf make
+python make
+samba make
+samurai make
+vala make

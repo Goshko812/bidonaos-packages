@@ -1,0 +1,6 @@
+#!/bin/sh -e
+# Complete the K&R function prototype in the generated compiler test for C23.
+sed -i 's/void g(){}/void g(int,t1 const*,t1,t2,t1 const*,int){}/g' configure
+./configure --build=x86_64-pc-linux-gnu --prefix=/usr --libdir=/usr/lib --enable-cxx --enable-fat
+make
+make DESTDIR="$1" install

@@ -1,0 +1,12 @@
+gcc
+gdk-pixbuf
+glib
+glibc
+docbook-xsl make
+git make
+gobject-introspection make
+make make
+meson make
+pkgconf make
+python make
+samurai make

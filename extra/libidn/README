@@ -1,0 +1,5 @@
+libidn
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libidn 1.44.
+Built from the pinned upstream source in `sources` with the target toolchain.

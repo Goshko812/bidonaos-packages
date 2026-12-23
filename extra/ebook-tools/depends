@@ -1,0 +1,9 @@
+bash
+convertlit
+glibc
+libxml2
+libzip
+cmake make
+gcc make
+make make
+pkgconf make

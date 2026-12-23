@@ -1,0 +1,9 @@
+curl
+gcc
+leptonica
+libarchive
+tesseract-data
+icu make
+make make
+pango make
+pkgconf make

@@ -1,0 +1,11 @@
+bzip2
+gcc
+glibc
+icu
+xz
+zlib
+zstd
+make make
+pkgconf make
+python make
+python-numpy make

@@ -1,0 +1,10 @@
+gcc
+glibc
+libimobiledevice-glue
+libplist
+autoconf make
+automake make
+git make
+libtool make
+make make
+pkgconf make

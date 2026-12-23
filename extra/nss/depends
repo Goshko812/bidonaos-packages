@@ -1,0 +1,12 @@
+bash
+gcc
+glibc
+nspr
+openssl
+p11-kit
+sqlite
+git make
+make make
+perl make
+pkgconf make
+python make

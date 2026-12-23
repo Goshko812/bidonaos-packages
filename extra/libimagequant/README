@@ -1,0 +1,5 @@
+libimagequant
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libimagequant 4.4.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,25 @@
+bash
+bzip2
+glibc
+gnutls
+libassuan
+libgcrypt
+libgpg-error
+libksba
+libusb
+npth
+openldap
+pinentry
+readline
+sqlite
+tpm2-tss
+zlib
+autoconf make
+automake make
+gcc make
+git make
+librsvg make
+libtool make
+make make
+pcsclite make
+pkgconf make

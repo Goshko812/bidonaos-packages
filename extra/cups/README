@@ -1,0 +1,5 @@
+cups
+________________________________________________________________________________
+
+Native BidonaOS source recipe for cups 2.4.21.
+Built from the pinned upstream source in `sources` with the target toolchain.

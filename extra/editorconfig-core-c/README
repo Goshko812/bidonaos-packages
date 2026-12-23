@@ -1,0 +1,5 @@
+editorconfig-core-c
+________________________________________________________________________________
+
+Native BidonaOS source recipe for editorconfig-core-c 0.12.11.
+Built from the pinned upstream source in `sources` with the target toolchain.

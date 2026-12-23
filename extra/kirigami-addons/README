@@ -1,0 +1,5 @@
+kirigami-addons
+________________________________________________________________________________
+
+Native BidonaOS source recipe for kirigami-addons 1.16.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

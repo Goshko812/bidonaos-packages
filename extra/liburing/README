@@ -1,0 +1,5 @@
+liburing
+________________________________________________________________________________
+
+Native BidonaOS source recipe for liburing 2.15.
+Built from the pinned upstream source in `sources` with the target toolchain.

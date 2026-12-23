@@ -1,0 +1,11 @@
+gcc
+glibc
+kcodecs
+kconfig
+kwidgetsaddons
+qt6-base
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-tools make

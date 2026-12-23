@@ -1,0 +1,5 @@
+libraw1394
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libraw1394 2.1.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+libxaw
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxaw 1.0.16.
+Built from the pinned upstream source in `sources` with the target toolchain.

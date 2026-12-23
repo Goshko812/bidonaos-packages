@@ -1,0 +1,5 @@
+libproxy
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libproxy 0.5.12.
+Built from the pinned upstream source in `sources` with the target toolchain.

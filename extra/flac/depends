@@ -1,0 +1,9 @@
+gcc
+glibc
+libogg
+cmake make
+git make
+make make
+nasm make
+pkgconf make
+samurai make

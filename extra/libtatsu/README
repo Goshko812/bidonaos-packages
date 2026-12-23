@@ -1,0 +1,5 @@
+libtatsu
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libtatsu 1.0.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

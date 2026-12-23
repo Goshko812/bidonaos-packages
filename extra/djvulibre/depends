@@ -1,0 +1,12 @@
+bash
+gcc
+glibc
+hicolor-icon-theme
+libjpeg-turbo
+libtiff
+autoconf make
+automake make
+git make
+libtool make
+make make
+pkgconf make

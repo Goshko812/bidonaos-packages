@@ -1,0 +1,5 @@
+plasma-login-manager
+________________________________________________________________________________
+
+Native BidonaOS source recipe for plasma-login-manager 6.8.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+syntax-highlighting
+________________________________________________________________________________
+
+Native BidonaOS source recipe for syntax-highlighting 6.33.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

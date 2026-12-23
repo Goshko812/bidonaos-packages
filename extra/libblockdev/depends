@@ -1,0 +1,29 @@
+cryptsetup
+e2fsprogs
+gcc
+glib
+glibc
+json-glib
+keyutils
+kmod
+libatasmart
+libbytesize
+libnvme
+lvm2
+mdadm
+nss
+parted
+systemd
+util-linux
+volume_key
+autoconf make
+autoconf-archive make
+automake make
+dosfstools make
+git make
+gobject-introspection make
+gtk-doc make
+libtool make
+make make
+pkgconf make
+python make

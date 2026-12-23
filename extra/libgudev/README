@@ -1,0 +1,5 @@
+libgudev
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libgudev 238.
+Built from the pinned upstream source in `sources` with the target toolchain.

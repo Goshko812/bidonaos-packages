@@ -1,0 +1,5 @@
+zint
+________________________________________________________________________________
+
+Native BidonaOS source recipe for zint 2.16.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

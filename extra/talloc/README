@@ -1,0 +1,5 @@
+talloc
+________________________________________________________________________________
+
+Native BidonaOS source recipe for talloc 2.6.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

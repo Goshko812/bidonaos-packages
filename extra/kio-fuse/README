@@ -1,0 +1,5 @@
+kio-fuse
+________________________________________________________________________________
+
+Native BidonaOS source recipe for kio-fuse 5.1.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

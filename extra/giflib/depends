@@ -1,0 +1,7 @@
+glibc
+docbook-xml make
+docbook-xsl make
+gcc make
+git make
+make make
+pkgconf make

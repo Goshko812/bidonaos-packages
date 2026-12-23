@@ -1,0 +1,5 @@
+libxrandr
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxrandr 1.5.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

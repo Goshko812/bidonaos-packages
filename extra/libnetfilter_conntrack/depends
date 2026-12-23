@@ -1,0 +1,6 @@
+glibc
+libmnl
+libnfnetlink
+gcc make
+make make
+pkgconf make

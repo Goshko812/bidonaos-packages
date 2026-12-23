@@ -1,0 +1,5 @@
+hidapi
+________________________________________________________________________________
+
+Native BidonaOS source recipe for hidapi 0.15.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,3 @@
+git+https://github.com/flatpak/xdg-desktop-portal@1.22.2
+git+https://gitlab.gnome.org/GNOME/gvdb.git@c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab gvdb
+git+https://gitlab.gnome.org/GNOME/libglnx.git@ff64d52116ae74f0d25e24f089db28921ea171ff libglnx

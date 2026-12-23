@@ -1,0 +1,5 @@
+libepoxy
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libepoxy 1.5.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

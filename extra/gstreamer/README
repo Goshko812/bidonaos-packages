@@ -1,0 +1,5 @@
+gstreamer
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gstreamer 1.28.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

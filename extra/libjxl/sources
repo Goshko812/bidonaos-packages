@@ -1,0 +1,6 @@
+git+https://github.com/libjxl/libjxl.git@v0.13.0
+git+https://github.com/mm2/Little-CMS.git Little-CMS
+git+https://github.com/webmproject/sjpeg.git sjpeg
+git+https://github.com/google/skcms.git skcms
+git+https://github.com/libjxl/testdata.git libjxl-testdata
+git+https://github.com/libjpeg-turbo/libjpeg-turbo.git libjpeg-turbo

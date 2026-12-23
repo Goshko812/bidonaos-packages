@@ -1,0 +1,5 @@
+gpgme
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gpgme 2.3.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

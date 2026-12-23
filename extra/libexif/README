@@ -1,0 +1,5 @@
+libexif
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libexif 0.6.26.
+Built from the pinned upstream source in `sources` with the target toolchain.

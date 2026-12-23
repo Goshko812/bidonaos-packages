@@ -1,0 +1,5 @@
+p11-kit
+________________________________________________________________________________
+
+Native BidonaOS source recipe for p11-kit 0.26.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

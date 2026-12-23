@@ -1,0 +1,5 @@
+highway
+________________________________________________________________________________
+
+Native BidonaOS source recipe for highway 1.4.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

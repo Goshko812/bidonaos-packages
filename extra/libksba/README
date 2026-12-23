@@ -1,0 +1,5 @@
+libksba
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libksba 1.8.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

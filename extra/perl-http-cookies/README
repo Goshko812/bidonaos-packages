@@ -1,0 +1,5 @@
+perl-http-cookies
+________________________________________________________________________________
+
+Native BidonaOS source recipe for perl-http-cookies 6.12.
+Built from the pinned upstream source in `sources` with the target toolchain.

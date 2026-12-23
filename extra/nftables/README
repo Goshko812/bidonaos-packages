@@ -1,0 +1,5 @@
+nftables
+________________________________________________________________________________
+
+Native BidonaOS source recipe for nftables 1.1.7.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+qt6-websockets
+________________________________________________________________________________
+
+Native BidonaOS source recipe for qt6-websockets 6.12.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

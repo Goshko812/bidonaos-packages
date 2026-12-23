@@ -1,0 +1,5 @@
+webrtc-audio-processing-1
+________________________________________________________________________________
+
+Native BidonaOS source recipe for webrtc-audio-processing-1 1.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

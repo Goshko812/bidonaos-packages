@@ -1,0 +1,5 @@
+protobuf
+________________________________________________________________________________
+
+Native BidonaOS source recipe for protobuf 37.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

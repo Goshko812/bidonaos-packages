@@ -1,0 +1,6 @@
+alsa-lib
+glibc
+libbsd
+gcc make
+make make
+pkgconf make

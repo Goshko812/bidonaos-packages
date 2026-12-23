@@ -1,0 +1,5 @@
+gsm
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gsm 1.0.24.
+Built from the pinned upstream source in `sources` with the target toolchain.

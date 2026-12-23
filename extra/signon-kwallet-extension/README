@@ -1,0 +1,5 @@
+signon-kwallet-extension
+________________________________________________________________________________
+
+Native BidonaOS source recipe for signon-kwallet-extension 26.12.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

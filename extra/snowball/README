@@ -1,0 +1,5 @@
+snowball
+________________________________________________________________________________
+
+Native BidonaOS source recipe for snowball 3.2.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

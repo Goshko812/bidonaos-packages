@@ -1,0 +1,5 @@
+libpsl
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libpsl 0.21.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

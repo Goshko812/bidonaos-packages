@@ -1,0 +1,5 @@
+netpbm
+________________________________________________________________________________
+
+Native BidonaOS source recipe for netpbm 10.86.51.
+Built from the pinned upstream source in `sources` with the target toolchain.

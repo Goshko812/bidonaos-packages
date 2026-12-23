@@ -1,0 +1,5 @@
+autoconf-archive
+________________________________________________________________________________
+
+Native BidonaOS source recipe for autoconf-archive 2024.10.16.
+Built from the pinned upstream source in `sources` with the target toolchain.

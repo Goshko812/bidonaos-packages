@@ -1,0 +1,7 @@
+gcc
+glibc
+qt6-base
+signond
+git make
+make make
+pkgconf make

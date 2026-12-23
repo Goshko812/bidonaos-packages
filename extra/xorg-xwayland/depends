@@ -1,0 +1,27 @@
+glibc
+libdecor
+libdrm
+libei
+libepoxy
+libglvnd
+libtirpc
+libxau
+libxcvt
+libxfont2
+libxshmfence
+mesa
+nettle
+pixman
+wayland
+xorg-server
+dbus make
+gcc make
+libxkbfile make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+systemd make
+wayland-protocols make
+xorgproto make

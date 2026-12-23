@@ -1,0 +1,9 @@
+glibc
+gcc make
+make make
+meson make
+nasm make
+pkgconf make
+python make
+samurai make
+xxhash make

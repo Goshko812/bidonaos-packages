@@ -1,0 +1,16 @@
+brotli
+gcc
+glibc
+gmp
+leancrypto
+libidn2
+libtasn1
+libunistring
+nettle
+p11-kit
+zlib
+zstd
+gtk-doc make
+make make
+pkgconf make
+tpm2-tss make

@@ -1,0 +1,5 @@
+libimobiledevice-glue
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libimobiledevice-glue 1.3.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

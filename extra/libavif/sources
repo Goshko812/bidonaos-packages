@@ -1,0 +1,2 @@
+git+https://github.com/AOMediaCodec/libavif@v1.4.2
+git+https://github.com/kmurray/libargparse@ee74d1b53bd680748af14e737378de57e2a0a954 libargparse

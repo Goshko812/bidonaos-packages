@@ -1,0 +1,5 @@
+union
+________________________________________________________________________________
+
+Native BidonaOS source recipe for union 6.8.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

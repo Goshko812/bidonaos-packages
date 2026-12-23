@@ -1,0 +1,5 @@
+libxext
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxext 1.3.7.
+Built from the pinned upstream source in `sources` with the target toolchain.

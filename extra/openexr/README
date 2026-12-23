@@ -1,0 +1,5 @@
+openexr
+________________________________________________________________________________
+
+Native BidonaOS source recipe for openexr 3.5.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,7 @@
+glibc
+libx11
+libxext
+xorgproto
+gcc make
+make make
+pkgconf make

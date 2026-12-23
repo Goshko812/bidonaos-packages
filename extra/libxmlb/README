@@ -1,0 +1,5 @@
+libxmlb
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxmlb 0.3.30.
+Built from the pinned upstream source in `sources` with the target toolchain.

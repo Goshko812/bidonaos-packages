@@ -1,0 +1,10 @@
+glibc
+libxau
+libxdmcp
+xcb-proto
+gcc make
+libxslt make
+make make
+pkgconf make
+python make
+xorgproto make

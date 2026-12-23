@@ -1,0 +1,5 @@
+libutempter
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libutempter 1.2.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

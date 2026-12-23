@@ -1,0 +1,12 @@
+gcc
+glib
+glibc
+libgudev
+libssc
+polkit
+git make
+make make
+meson make
+pkgconf make
+python make
+samurai make

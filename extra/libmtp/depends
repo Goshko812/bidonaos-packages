@@ -1,0 +1,6 @@
+glibc
+libgcrypt
+libusb
+gcc make
+make make
+pkgconf make

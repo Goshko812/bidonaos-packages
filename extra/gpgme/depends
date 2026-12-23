@@ -1,0 +1,11 @@
+glibc
+gnupg
+libassuan
+libgpg-error
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make

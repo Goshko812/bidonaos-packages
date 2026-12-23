@@ -1,0 +1,5 @@
+libasyncns
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libasyncns 0.8+r3+g68cd5af.
+Built from the pinned upstream source in `sources` with the target toolchain.

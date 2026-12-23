@@ -1,0 +1,7 @@
+glibc
+libxcb
+xcb-util
+gcc make
+make make
+pkgconf make
+xorgproto make

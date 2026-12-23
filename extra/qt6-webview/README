@@ -1,0 +1,5 @@
+qt6-webview
+________________________________________________________________________________
+
+Native BidonaOS source recipe for qt6-webview 6.12.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

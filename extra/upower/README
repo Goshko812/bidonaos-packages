@@ -1,0 +1,5 @@
+upower
+________________________________________________________________________________
+
+Native BidonaOS source recipe for upower 1.91.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,15 @@
+bash
+gcc
+glib
+glibc
+gnu-free-fonts
+graphviz
+gtk-doc
+pkgconf
+autoconf make
+autoconf-archive make
+automake make
+git make
+libtool make
+libxslt make
+make make

@@ -1,0 +1,5 @@
+libqmi
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libqmi 1.38.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

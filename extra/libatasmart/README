@@ -1,0 +1,5 @@
+libatasmart
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libatasmart 0.19.
+Built from the pinned upstream source in `sources` with the target toolchain.

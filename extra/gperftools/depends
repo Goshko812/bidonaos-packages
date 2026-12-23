@@ -1,0 +1,9 @@
+gcc
+glibc
+libunwind
+autoconf make
+automake make
+git make
+libtool make
+make make
+pkgconf make

@@ -1,0 +1,5 @@
+libnftnl
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libnftnl 1.3.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

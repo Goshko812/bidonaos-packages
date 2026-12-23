@@ -1,0 +1,5 @@
+perl-libwww
+________________________________________________________________________________
+
+Native BidonaOS source recipe for perl-libwww 6.83.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+lzip
+________________________________________________________________________________
+
+Native BidonaOS source recipe for lzip 1.26.
+Built from the pinned upstream source in `sources` with the target toolchain.

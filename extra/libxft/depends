@@ -1,0 +1,9 @@
+fontconfig
+freetype-harfbuzz
+glibc
+libx11
+libxrender
+xorgproto
+gcc make
+make make
+pkgconf make

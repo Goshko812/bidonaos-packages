@@ -1,0 +1,5 @@
+libqaccessibilityclient
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libqaccessibilityclient 0.6.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

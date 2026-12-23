@@ -1,0 +1,11 @@
+gcc
+glibc
+ki18n
+qt6-base
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+python-build make
+python-setuptools make
+qt6-tools make

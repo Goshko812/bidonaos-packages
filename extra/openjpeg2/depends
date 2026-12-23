@@ -1,0 +1,8 @@
+glibc
+lcms2
+libpng
+libtiff
+cmake make
+gcc make
+make make
+pkgconf make

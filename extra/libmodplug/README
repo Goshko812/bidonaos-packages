@@ -1,0 +1,5 @@
+libmodplug
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libmodplug 0.8.9.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

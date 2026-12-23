@@ -1,0 +1,10 @@
+glibc
+libsasl
+openssl
+gcc make
+libsodium make
+libtool make
+make make
+pkgconf make
+systemd make
+util-linux make

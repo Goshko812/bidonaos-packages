@@ -1,0 +1,5 @@
+cryptsetup
+________________________________________________________________________________
+
+Native BidonaOS source recipe for cryptsetup 2.8.9.
+Built from the pinned upstream source in `sources` with the target toolchain.

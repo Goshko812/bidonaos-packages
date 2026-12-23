@@ -1,0 +1,5 @@
+sndio
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sndio 1.11.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

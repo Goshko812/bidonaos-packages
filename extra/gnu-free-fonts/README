@@ -1,0 +1,5 @@
+gnu-free-fonts
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gnu-free-fonts 20120503.
+Built from the pinned upstream source in `sources` with the target toolchain.

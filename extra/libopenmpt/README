@@ -1,0 +1,5 @@
+libopenmpt
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libopenmpt 0.8.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

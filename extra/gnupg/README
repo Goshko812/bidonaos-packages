@@ -1,0 +1,5 @@
+gnupg
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gnupg 2.4.9.
+Built from the pinned upstream source in `sources` with the target toolchain.

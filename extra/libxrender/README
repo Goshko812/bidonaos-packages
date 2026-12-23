@@ -1,0 +1,5 @@
+libxrender
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxrender 0.9.13.
+Built from the pinned upstream source in `sources` with the target toolchain.

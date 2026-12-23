@@ -1,0 +1,5 @@
+appstream
+________________________________________________________________________________
+
+Native BidonaOS source recipe for appstream 1.2.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

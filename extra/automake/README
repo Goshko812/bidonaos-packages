@@ -1,0 +1,5 @@
+automake
+________________________________________________________________________________
+
+Native BidonaOS source recipe for automake 1.20.
+Built from the pinned upstream source in `sources` with the target toolchain.

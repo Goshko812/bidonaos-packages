@@ -1,0 +1,5 @@
+libnotify
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libnotify 0.8.9.
+Built from the pinned upstream source in `sources` with the target toolchain.

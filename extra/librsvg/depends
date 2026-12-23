@@ -1,0 +1,20 @@
+cairo
+dav1d
+fontconfig
+freetype-harfbuzz
+gcc
+gdk-pixbuf
+glib
+glibc
+libxml2
+pango
+cargo-c make
+git make
+gobject-introspection make
+llvm make
+make make
+meson make
+pkgconf make
+python make
+rust make
+samurai make

@@ -1,0 +1,28 @@
+gcc
+glibc
+kcmutils
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kglobalaccel
+ki18n
+kio
+kirigami
+kirigami-addons
+kjobwidgets
+knewstuff
+kservice
+ksvg
+kuserfeedback
+kwindowsystem
+libplasma
+plasma-nm
+plasma5support
+qt6-5compat
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

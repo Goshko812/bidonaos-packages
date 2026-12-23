@@ -1,0 +1,5 @@
+lapack
+________________________________________________________________________________
+
+Native BidonaOS source recipe for lapack 3.12.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

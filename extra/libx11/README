@@ -1,0 +1,5 @@
+libx11
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libx11 1.8.14.
+Built from the pinned upstream source in `sources` with the target toolchain.

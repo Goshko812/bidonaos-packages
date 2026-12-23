@@ -1,0 +1,5 @@
+xdg-desktop-portal
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xdg-desktop-portal 1.22.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+python-editables
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-editables 0.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

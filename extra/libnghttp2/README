@@ -1,0 +1,5 @@
+libnghttp2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libnghttp2 1.72.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+re2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for re2 2026.12.08.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+ripgrep
+________________________________________________________________________________
+
+Native BidonaOS source recipe for ripgrep 16.0.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,11 @@
+polkit
+systemd
+gcc make
+glib make
+make make
+meson make
+patch make
+pkgconf make
+python make
+python-setuptools make
+samurai make

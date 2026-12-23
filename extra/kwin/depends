@@ -1,0 +1,70 @@
+aurorae
+breeze
+gcc
+glibc
+iio-sensor-proxy
+kauth
+kcmutils
+kcolorscheme
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kdeclarative
+kdecoration
+kglobalaccel
+kglobalacceld
+kguiaddons
+ki18n
+kidletime
+kirigami
+kitemmodels
+knewstuff
+knighttime
+knotifications
+kpackage
+kquickcharts
+krunner
+kscreenlocker
+kservice
+ksvg
+kwayland
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+lcms2
+libcanberra
+libdisplay-info
+libdrm
+libei
+libepoxy
+libevdev
+libinput
+libplasma
+libqaccessibilityclient
+libxcb
+libxcvt
+libxkbcommon
+mesa
+milou
+pipewire
+plasma-activities
+qt6-5compat
+qt6-base
+qt6-declarative
+qt6-svg
+qt6-tools
+systemd
+vulkan-icd-loader
+wayland
+xcb-util-keysyms
+xcb-util-wm
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+plasma-wayland-protocols make
+python make
+wayland-protocols make
+xorg-xwayland make

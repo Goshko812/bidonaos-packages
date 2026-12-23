@@ -1,0 +1,8 @@
+glibc
+libbsd
+libxcrypt
+docbook-xsl make
+gcc make
+make make
+pkgconf make
+python make

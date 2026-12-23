@@ -1,0 +1,5 @@
+bolt
+________________________________________________________________________________
+
+Native BidonaOS source recipe for bolt 0.9.11.
+Built from the pinned upstream source in `sources` with the target toolchain.

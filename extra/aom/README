@@ -1,0 +1,5 @@
+aom
+________________________________________________________________________________
+
+Native BidonaOS source recipe for aom 3.15.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

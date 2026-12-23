@@ -1,0 +1,5 @@
+glib-networking
+________________________________________________________________________________
+
+Native BidonaOS source recipe for glib-networking 2.90.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

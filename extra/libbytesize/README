@@ -1,0 +1,5 @@
+libbytesize
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libbytesize 2.12.
+Built from the pinned upstream source in `sources` with the target toolchain.

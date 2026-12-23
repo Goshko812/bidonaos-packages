@@ -1,0 +1,5 @@
+libsasl
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libsasl 2.1.28.
+Built from the pinned upstream source in `sources` with the target toolchain.

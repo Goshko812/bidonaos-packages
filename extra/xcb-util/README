@@ -1,0 +1,5 @@
+xcb-util
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xcb-util 0.4.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

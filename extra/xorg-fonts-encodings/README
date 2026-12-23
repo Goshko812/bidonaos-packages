@@ -1,0 +1,5 @@
+xorg-fonts-encodings
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xorg-fonts-encodings 1.1.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

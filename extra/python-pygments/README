@@ -1,0 +1,5 @@
+python-pygments
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-pygments 2.21.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

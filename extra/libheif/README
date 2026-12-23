@@ -1,0 +1,5 @@
+libheif
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libheif 1.23.7.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,18 @@
+gcc
+glibc
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+ki18n
+knotifications
+kstatusnotifieritem
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+qt6-base
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

@@ -1,0 +1,2 @@
+git+https://code.qt.io/qt/qtwebengine@v6.140.1
+git+https://code.qt.io/qt/qtwebengine-chromium qtwebengine-chromium

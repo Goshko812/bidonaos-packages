@@ -1,0 +1,5 @@
+v4l-utils
+________________________________________________________________________________
+
+Native BidonaOS source recipe for v4l-utils 1.32.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

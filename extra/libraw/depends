@@ -1,0 +1,11 @@
+gcc
+glibc
+lcms2
+libjpeg-turbo
+zlib
+autoconf make
+automake make
+git make
+libtool make
+make make
+pkgconf make

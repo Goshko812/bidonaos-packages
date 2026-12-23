@@ -1,0 +1,9 @@
+bash
+gcc
+glibc
+openssl
+cmake make
+git make
+make make
+pkgconf make
+samurai make

@@ -1,0 +1,8 @@
+gcc
+glibc
+gpgme
+libgpg-error
+cmake make
+git make
+make make
+pkgconf make

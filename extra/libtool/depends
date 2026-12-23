@@ -1,0 +1,9 @@
+bash
+glibc
+tar
+autoconf make
+automake make
+gcc make
+git make
+make make
+pkgconf make

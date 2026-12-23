@@ -1,0 +1,5 @@
+libzip
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libzip 1.12.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

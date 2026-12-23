@@ -1,0 +1,19 @@
+gcc
+glibc
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kfilemetadata
+ki18n
+kidletime
+kio
+lmdb
+qt6-base
+solid
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+qt6-tools make

@@ -1,0 +1,5 @@
+sonnet
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sonnet 6.33.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

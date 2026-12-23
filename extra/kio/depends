@@ -1,0 +1,31 @@
+acl
+gcc
+glibc
+karchive
+kbookmarks
+kcolorscheme
+kcompletion
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kguiaddons
+ki18n
+kiconthemes
+kitemviews
+kjobwidgets
+kservice
+kwallet
+kwidgetsaddons
+kwindowsystem
+libxml2
+libxslt
+qt6-base
+solid
+util-linux
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+qt6-tools make

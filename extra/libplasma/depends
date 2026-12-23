@@ -1,0 +1,28 @@
+gcc
+glibc
+kcolorscheme
+kconfig
+kcoreaddons
+kglobalaccel
+kguiaddons
+ki18n
+kiconthemes
+kio
+kirigami
+knotifications
+kpackage
+ksvg
+kwidgetsaddons
+kwindowsystem
+plasma-activities
+qt6-5compat
+qt6-base
+qt6-declarative
+wayland
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+plasma-wayland-protocols make
+wayland-protocols make

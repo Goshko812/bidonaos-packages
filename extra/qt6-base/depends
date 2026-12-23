@@ -1,0 +1,50 @@
+brotli
+cups
+dbus
+double-conversion
+fontconfig
+freetype-harfbuzz
+gcc
+glib
+glibc
+icu
+krb5
+libb2
+libdrm
+libglvnd
+libice
+libinput
+libjpeg-turbo
+libpng
+libproxy
+libsm
+liburing
+libx11
+libxcb
+libxkbcommon
+md4c
+mesa
+mtdev
+openssl
+pcre2
+qt6-translations
+shared-mime-info
+sqlite
+systemd
+tslib
+wayland
+xcb-util-cursor
+xcb-util-image
+xcb-util-keysyms
+xcb-util-renderutil
+xcb-util-wm
+xdg-utils
+zlib
+zstd
+alsa-lib make
+cmake make
+git make
+gtk+3 make
+make make
+pkgconf make
+samurai make

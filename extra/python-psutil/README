@@ -1,0 +1,5 @@
+python-psutil
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-psutil 7.2.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

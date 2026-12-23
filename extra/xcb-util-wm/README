@@ -1,0 +1,5 @@
+xcb-util-wm
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xcb-util-wm 0.4.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+libdaemon
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libdaemon 0.14.
+Built from the pinned upstream source in `sources` with the target toolchain.

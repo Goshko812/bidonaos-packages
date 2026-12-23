@@ -1,0 +1,16 @@
+gcc
+glibc
+libimobiledevice
+libplist
+media-player-info
+qt6-base
+systemd
+udisks2
+upower
+util-linux
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-declarative make
+qt6-tools make

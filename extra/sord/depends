@@ -1,0 +1,10 @@
+glibc
+pcre2
+serd
+zix
+gcc make
+make make
+meson make
+pkgconf make
+python make
+samurai make

@@ -1,0 +1,19 @@
+acl
+dbus
+glib
+glibc
+i2c-tools
+jansson
+libdrm
+libusb
+libx11
+libxext
+libxrandr
+systemd
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make

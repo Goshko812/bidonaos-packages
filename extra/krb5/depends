@@ -1,0 +1,12 @@
+bash
+e2fsprogs
+glibc
+keyutils
+libverto
+lmdb
+openldap
+openssl
+gcc make
+make make
+perl make
+pkgconf make

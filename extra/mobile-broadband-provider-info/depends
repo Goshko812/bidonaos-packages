@@ -1,0 +1,8 @@
+gcc make
+git make
+libxslt make
+make make
+meson make
+pkgconf make
+python make
+samurai make

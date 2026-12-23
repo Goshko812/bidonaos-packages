@@ -1,0 +1,5 @@
+xcb-util-renderutil
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xcb-util-renderutil 0.3.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

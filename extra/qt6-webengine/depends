@@ -1,0 +1,58 @@
+alsa-lib
+dbus
+expat
+ffmpeg
+fontconfig
+freetype-harfbuzz
+gcc
+glib
+glibc
+gnu-free-fonts
+icu
+lcms2
+libglvnd
+libjpeg-turbo
+libpng
+libtiff
+libwebp
+libx11
+libxcb
+libxcomposite
+libxdamage
+libxext
+libxfixes
+libxkbcommon
+libxkbfile
+libxml2
+libxrandr
+libxslt
+libxtst
+mesa
+nspr
+nss
+openh264
+openjpeg2
+opus
+qt6-base
+qt6-declarative
+qt6-positioning
+qt6-webchannel
+re2
+snappy
+systemd
+zlib
+cmake make
+git make
+gperf make
+jsoncpp make
+libepoxy make
+libva make
+libxcursor make
+make make
+nodejs make
+pipewire make
+pkgconf make
+pulseaudio make
+qt6-tools make
+qt6-websockets make
+samurai make

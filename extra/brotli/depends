@@ -1,0 +1,11 @@
+glibc
+cmake make
+gcc make
+git make
+make make
+pkgconf make
+python make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make

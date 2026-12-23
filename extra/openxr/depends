@@ -1,0 +1,15 @@
+gcc
+glibc
+jsoncpp
+libglvnd
+libx11
+libxrandr
+libxxf86vm
+vulkan-icd-loader
+cmake make
+make make
+mesa make
+pkgconf make
+python make
+samurai make
+wayland make

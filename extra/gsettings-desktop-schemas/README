@@ -1,0 +1,5 @@
+gsettings-desktop-schemas
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gsettings-desktop-schemas 51.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

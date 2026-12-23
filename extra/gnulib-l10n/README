@@ -1,0 +1,5 @@
+gnulib-l10n
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gnulib-l10n 20241231.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+pulseaudio
+________________________________________________________________________________
+
+Native BidonaOS source recipe for pulseaudio 17.0+r134+g77d25a1e6.
+Built from the pinned upstream source in `sources` with the target toolchain.

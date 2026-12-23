@@ -1,0 +1,5 @@
+volume_key
+________________________________________________________________________________
+
+Native BidonaOS source recipe for volume_key 0.3.12.
+Built from the pinned upstream source in `sources` with the target toolchain.

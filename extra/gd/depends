@@ -1,0 +1,9 @@
+fontconfig
+libavif
+libheif
+libwebp
+libxpm
+gcc make
+git make
+make make
+pkgconf make

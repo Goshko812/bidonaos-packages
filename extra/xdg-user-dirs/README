@@ -1,0 +1,5 @@
+xdg-user-dirs
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xdg-user-dirs 0.20.
+Built from the pinned upstream source in `sources` with the target toolchain.

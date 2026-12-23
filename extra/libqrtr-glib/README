@@ -1,0 +1,5 @@
+libqrtr-glib
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libqrtr-glib 1.4.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

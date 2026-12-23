@@ -1,0 +1,10 @@
+bzip2
+gcc
+glibc
+sqlite
+xz
+zlib
+boost make
+make make
+pkgconf make
+python make

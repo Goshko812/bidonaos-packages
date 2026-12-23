@@ -1,0 +1,7 @@
+bash
+gcc
+glibc
+ncurses
+readline
+make make
+pkgconf make

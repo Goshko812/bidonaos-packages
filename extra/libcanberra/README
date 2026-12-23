@@ -1,0 +1,5 @@
+libcanberra
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libcanberra 0.30+r2+gc0620e4.
+Built from the pinned upstream source in `sources` with the target toolchain.

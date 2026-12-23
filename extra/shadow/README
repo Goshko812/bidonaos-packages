@@ -1,0 +1,5 @@
+shadow
+________________________________________________________________________________
+
+Native BidonaOS source recipe for shadow 4.20.5.arch1.
+Built from the pinned upstream source in `sources` with the target toolchain.

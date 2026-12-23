@@ -1,0 +1,5 @@
+abseil-cpp
+________________________________________________________________________________
+
+Native BidonaOS source recipe for abseil-cpp 20260817.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,12 @@
+bash
+dbus
+glibc
+libnl
+autoconf make
+automake make
+bluez make
+gcc make
+git make
+libtool make
+make make
+pkgconf make

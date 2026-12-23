@@ -1,0 +1,5 @@
+speexdsp
+________________________________________________________________________________
+
+Native BidonaOS source recipe for speexdsp 1.2.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

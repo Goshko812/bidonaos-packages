@@ -1,0 +1,33 @@
+bash
+gcc
+glibc
+gpgmepp
+karchive
+kbookmarks
+kcolorscheme
+kcompletion
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+kdbusaddons
+kguiaddons
+ki18n
+kiconthemes
+kio
+knewstuff
+kparts
+kservice
+ktexteditor
+kuserfeedback
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+qt6-base
+syntax-highlighting
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+qtkeychain make

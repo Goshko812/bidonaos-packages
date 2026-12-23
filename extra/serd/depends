@@ -1,0 +1,8 @@
+glibc
+gcc make
+make make
+mandoc make
+meson make
+pkgconf make
+python make
+samurai make

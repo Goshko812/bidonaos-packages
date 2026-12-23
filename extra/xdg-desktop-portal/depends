@@ -1,0 +1,17 @@
+fuse3
+gcc
+gdk-pixbuf
+glib
+glibc
+gstreamer
+json-glib
+libgudev
+pipewire
+systemd
+docbook-xsl make
+git make
+make make
+meson make
+pkgconf make
+python make
+samurai make

@@ -1,0 +1,5 @@
+iptables
+________________________________________________________________________________
+
+Native BidonaOS source recipe for iptables 1.8.13.
+Built from the pinned upstream source in `sources` with the target toolchain.

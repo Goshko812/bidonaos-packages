@@ -1,0 +1,4 @@
+bash
+gcc
+make make
+pkgconf make

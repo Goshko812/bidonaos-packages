@@ -1,0 +1,5 @@
+libkdcraw
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libkdcraw 26.12.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

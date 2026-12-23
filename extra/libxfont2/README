@@ -1,0 +1,5 @@
+libxfont2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxfont2 2.0.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

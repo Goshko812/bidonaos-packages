@@ -1,0 +1,5 @@
+cxx-rust-cssparser
+________________________________________________________________________________
+
+Native BidonaOS source recipe for cxx-rust-cssparser 1.1.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

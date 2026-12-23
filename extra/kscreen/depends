@@ -1,0 +1,24 @@
+gcc
+glibc
+kcmutils
+kconfig
+kcoreaddons
+kcrash
+ki18n
+kimageformats
+kirigami
+kitemmodels
+ksvg
+kwindowsystem
+layer-shell-qt
+libkscreen
+libplasma
+plasma5support
+qt6-base
+qt6-declarative
+wayland
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+wayland-protocols make

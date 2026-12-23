@@ -1,0 +1,9 @@
+glibc
+openssl
+zlib
+cmake make
+gcc make
+make make
+openssh make
+pkgconf make
+python make

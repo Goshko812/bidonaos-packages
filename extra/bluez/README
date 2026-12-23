@@ -1,0 +1,5 @@
+bluez
+________________________________________________________________________________
+
+Native BidonaOS source recipe for bluez 5.88.
+Built from the pinned upstream source in `sources` with the target toolchain.

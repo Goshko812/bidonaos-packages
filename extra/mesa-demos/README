@@ -1,0 +1,5 @@
+mesa-demos
+________________________________________________________________________________
+
+Native BidonaOS source recipe for mesa-demos 9.0.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

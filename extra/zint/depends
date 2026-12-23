@@ -1,0 +1,9 @@
+glibc
+libpng
+cmake make
+gcc make
+git make
+make make
+pkgconf make
+qt6-svg make
+qt6-tools make

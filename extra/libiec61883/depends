@@ -1,0 +1,4 @@
+libraw1394
+gcc make
+make make
+pkgconf make

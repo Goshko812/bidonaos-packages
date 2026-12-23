@@ -1,0 +1,5 @@
+vulkan-tools
+________________________________________________________________________________
+
+Native BidonaOS source recipe for vulkan-tools 1.4.370.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

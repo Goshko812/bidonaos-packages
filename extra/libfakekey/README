@@ -1,0 +1,5 @@
+libfakekey
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libfakekey 0.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

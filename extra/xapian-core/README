@@ -1,0 +1,5 @@
+xapian-core
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xapian-core 2.2.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

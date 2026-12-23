@@ -1,0 +1,7 @@
+expat
+perl-file-sharedir
+perl-libwww
+gcc make
+git make
+make make
+pkgconf make

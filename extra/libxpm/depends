@@ -1,0 +1,11 @@
+glibc
+libx11
+libxext
+libxt
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make

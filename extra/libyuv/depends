@@ -1,0 +1,6 @@
+gcc
+libjpeg-turbo
+cmake make
+git make
+make make
+pkgconf make

@@ -1,0 +1,5 @@
+openjpeg2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for openjpeg2 2.5.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

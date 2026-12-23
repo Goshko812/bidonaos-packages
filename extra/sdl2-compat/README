@@ -1,0 +1,5 @@
+sdl2-compat
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sdl2-compat 2.32.76.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,7 @@
+bash
+gcc
+glibc
+libcap-ng
+systemd
+make make
+pkgconf make

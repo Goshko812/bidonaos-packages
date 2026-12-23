@@ -1,0 +1,9 @@
+gdb
+python
+gcc make
+make make
+pkgconf make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make

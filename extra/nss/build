@@ -1,0 +1,9 @@
+#!/bin/sh -e
+./build.sh --disable-tests --enable-libpkix --opt --system-nspr --system-sqlite
+# Install the built NSS libraries, headers and tools.
+libdir="$1/usr/lib"
+includedir="$1/usr/include/nss"
+mkdir -p "$libdir" "$includedir" "$1/usr/bin"
+install -Dt "$libdir" dist/Release/lib/*.so
+install -Dt "$includedir" -m644 dist/public/nss/*.h
+install -Dt "$1/usr/bin" dist/Release/bin/{*util,nss,shlibsign,signver,ssltap}

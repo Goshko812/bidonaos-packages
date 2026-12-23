@@ -1,0 +1,8 @@
+gcc
+glibc
+cargo-c make
+git make
+make make
+nasm make
+pkgconf make
+rust make

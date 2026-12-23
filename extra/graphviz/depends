@@ -1,0 +1,14 @@
+gd
+ghostscript
+gsfonts
+gts
+librsvg
+libtool
+pango
+gcc make
+lua make
+make make
+perl make
+pkgconf make
+python make
+qt6-base make

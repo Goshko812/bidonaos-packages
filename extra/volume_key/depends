@@ -1,0 +1,12 @@
+cryptsetup
+glib
+glibc
+gpgme
+nspr
+nss
+util-linux
+gcc make
+make make
+pkgconf make
+python make
+python-setuptools make

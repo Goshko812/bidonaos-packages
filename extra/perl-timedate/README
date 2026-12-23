@@ -1,0 +1,5 @@
+perl-timedate
+________________________________________________________________________________
+
+Native BidonaOS source recipe for perl-timedate 2.40.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+noto-fonts
+________________________________________________________________________________
+
+Native BidonaOS source recipe for noto-fonts 2026.12.01.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+libmatio
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libmatio 1.5.30.
+Built from the pinned upstream source in `sources` with the target toolchain.

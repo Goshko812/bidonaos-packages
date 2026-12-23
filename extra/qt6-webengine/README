@@ -1,0 +1,5 @@
+qt6-webengine
+________________________________________________________________________________
+
+Native BidonaOS source recipe for qt6-webengine 6.140.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

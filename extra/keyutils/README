@@ -1,0 +1,5 @@
+keyutils
+________________________________________________________________________________
+
+Native BidonaOS source recipe for keyutils 1.6.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

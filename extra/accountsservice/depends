@@ -1,0 +1,18 @@
+gcc
+glib
+glibc
+json-c
+libxcrypt
+polkit
+shadow
+systemd
+docbook-xsl make
+git make
+gobject-introspection make
+gtk-doc make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+vala make

@@ -1,0 +1,13 @@
+dbus
+gcc
+glibc
+json-c
+keyutils
+liburing
+openssl
+make make
+meson make
+pkgconf make
+python make
+samurai make
+systemd make

@@ -1,0 +1,2 @@
+git+https://gitlab.freedesktop.org/poppler/poppler.git@poppler-26.12.0?signed
+git+https://gitlab.freedesktop.org/poppler/test.git@0ef006dca68d2206387eca1d36ae06733812e387 test

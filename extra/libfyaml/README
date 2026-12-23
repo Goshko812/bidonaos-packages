@@ -1,0 +1,5 @@
+libfyaml
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libfyaml 0.9.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

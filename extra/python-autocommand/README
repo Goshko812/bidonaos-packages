@@ -1,0 +1,5 @@
+python-autocommand
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-autocommand 2.2.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

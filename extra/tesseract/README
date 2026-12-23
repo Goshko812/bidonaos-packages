@@ -1,0 +1,5 @@
+tesseract
+________________________________________________________________________________
+
+Native BidonaOS source recipe for tesseract 5.5.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

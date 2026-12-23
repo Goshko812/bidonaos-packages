@@ -1,0 +1,13 @@
+bzip2
+glibc
+libseccomp
+xz
+zlib
+zstd
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make

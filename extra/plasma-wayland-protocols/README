@@ -1,0 +1,5 @@
+plasma-wayland-protocols
+________________________________________________________________________________
+
+Native BidonaOS source recipe for plasma-wayland-protocols 1.23.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

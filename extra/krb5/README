@@ -1,0 +1,5 @@
+krb5
+________________________________________________________________________________
+
+Native BidonaOS source recipe for krb5 1.22.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,10 @@
+gcc
+glibc
+qt6-base
+qt6-multimedia
+cmake make
+git make
+make make
+pkgconf make
+qt6-declarative make
+samurai make

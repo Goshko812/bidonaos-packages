@@ -1,0 +1,7 @@
+bash
+gcc
+glibc
+util-linux
+zlib
+make make
+pkgconf make

@@ -1,0 +1,20 @@
+bash
+gcc
+glib
+glibc
+kcolorscheme
+kconfig
+kcoreaddons
+kdbusaddons
+kdecoration
+kguiaddons
+kwindowsystem
+qt6-base
+qt6-svg
+xdg-desktop-portal-gtk
+xsettingsd
+cmake make
+extra-cmake-modules make
+gtk+3 make
+make make
+pkgconf make

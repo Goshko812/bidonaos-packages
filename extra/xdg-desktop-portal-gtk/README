@@ -1,0 +1,5 @@
+xdg-desktop-portal-gtk
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xdg-desktop-portal-gtk 1.15.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

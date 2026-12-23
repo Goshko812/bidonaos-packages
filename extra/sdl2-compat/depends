@@ -1,0 +1,7 @@
+glibc
+sdl3
+cmake make
+gcc make
+make make
+pkgconf make
+samurai make

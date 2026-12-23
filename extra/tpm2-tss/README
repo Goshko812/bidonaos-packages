@@ -1,0 +1,5 @@
+tpm2-tss
+________________________________________________________________________________
+
+Native BidonaOS source recipe for tpm2-tss 4.2.2s.
+Built from the pinned upstream source in `sources` with the target toolchain.

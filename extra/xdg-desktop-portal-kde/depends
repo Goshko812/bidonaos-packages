@@ -1,0 +1,33 @@
+gcc
+glibc
+kcmutils
+kconfig
+kcoreaddons
+kcrash
+kdeclarative
+kglobalaccel
+ki18n
+kiconthemes
+kio
+kio-fuse
+kirigami
+kirigami-addons
+kitemviews
+knotifications
+kpipewire
+kservice
+kstatusnotifieritem
+kwayland
+kwindowsystem
+libxkbcommon
+plasma-workspace
+qt6-base
+qt6-declarative
+wayland
+xdg-desktop-portal
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+plasma-wayland-protocols make
+wayland-protocols make

@@ -1,0 +1,9 @@
+gcc
+glibc
+glslang
+spirv-tools
+cmake make
+make make
+pkgconf make
+python make
+samurai make

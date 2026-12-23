@@ -1,0 +1,5 @@
+double-conversion
+________________________________________________________________________________
+
+Native BidonaOS source recipe for double-conversion 3.4.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

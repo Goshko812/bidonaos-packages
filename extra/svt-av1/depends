@@ -1,0 +1,8 @@
+glibc
+cmake make
+gcc make
+git make
+make make
+nasm make
+pkgconf make
+samurai make

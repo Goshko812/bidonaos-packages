@@ -1,0 +1,5 @@
+libsm
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libsm 1.2.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

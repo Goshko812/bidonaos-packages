@@ -1,0 +1,14 @@
+python
+python-jaraco.collections
+python-jaraco.functools
+python-jaraco.text
+python-more-itertools
+python-packaging
+python-platformdirs
+python-wheel
+gcc make
+git make
+make make
+pkgconf make
+python-build make
+python-installer make

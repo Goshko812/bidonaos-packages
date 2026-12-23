@@ -1,0 +1,14 @@
+curl
+glibc
+json-c
+openssl
+util-linux
+autoconf make
+autoconf-archive make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make
+systemd make

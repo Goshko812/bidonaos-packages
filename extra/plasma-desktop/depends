@@ -1,0 +1,70 @@
+attica
+baloo
+gcc
+glibc
+kbookmarks
+kcmutils
+kcodecs
+kcompletion
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+kdbusaddons
+kdeclarative
+kglobalaccel
+kguiaddons
+ki18n
+kiconthemes
+kio
+kirigami
+kirigami-addons
+kitemmodels
+kjobwidgets
+kmenuedit
+knewstuff
+knotifications
+knotifyconfig
+kpackage
+kpipewire
+krunner
+kscreenlocker
+kservice
+ksvg
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+libcanberra
+libksysguard
+libplasma
+libwacom
+libx11
+libxcb
+libxkbcommon
+libxkbfile
+noto-fonts-emoji
+plasma-activities
+plasma-activities-stats
+plasma-workspace
+plasma5support
+polkit-kde-agent
+powerdevil
+qt6-5compat
+qt6-base
+qt6-declarative
+sdl2-compat
+solid
+sonnet
+systemd
+systemsettings
+wayland
+xcb-util-keysyms
+xdg-user-dirs
+cmake make
+extra-cmake-modules make
+intltool make
+kaccounts-integration make
+kdoctools make
+make make
+pkgconf make
+wayland-protocols make

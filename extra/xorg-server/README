@@ -1,0 +1,5 @@
+xorg-server
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xorg-server 26.1.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

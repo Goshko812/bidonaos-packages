@@ -1,0 +1,14 @@
+flac
+glibc
+lame
+libogg
+libvorbis
+mpg123
+opus
+alsa-lib make
+cmake make
+gcc make
+make make
+pkgconf make
+python make
+sqlite make

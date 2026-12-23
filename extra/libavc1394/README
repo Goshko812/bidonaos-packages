@@ -1,0 +1,5 @@
+libavc1394
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libavc1394 0.5.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

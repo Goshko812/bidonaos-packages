@@ -1,0 +1,15 @@
+gcc
+hicolor-icon-theme
+json-c
+libbpf
+libjpeg-turbo
+systemd
+alsa-lib make
+llvm make
+make make
+meson make
+pkgconf make
+python make
+qt6-5compat make
+qt6-base make
+samurai make

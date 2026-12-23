@@ -1,0 +1,5 @@
+db5.3
+________________________________________________________________________________
+
+Native BidonaOS source recipe for db5.3 5.3.28.
+Built from the pinned upstream source in `sources` with the target toolchain.

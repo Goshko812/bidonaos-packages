@@ -1,0 +1,9 @@
+glibc
+json-c
+lvm2
+openssl
+popt
+util-linux
+gcc make
+make make
+pkgconf make

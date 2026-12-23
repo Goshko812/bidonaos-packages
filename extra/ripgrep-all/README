@@ -1,0 +1,5 @@
+ripgrep-all
+________________________________________________________________________________
+
+Native BidonaOS source recipe for ripgrep-all 0.10.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

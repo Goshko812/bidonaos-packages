@@ -1,0 +1,2 @@
+git+https://gitlab.freedesktop.org/libinput/libei.git@1.6.0
+git+https://github.com/nemequ/munit@fbbdf1467eb0d04a6ee465def2e529e4c87f2118 nemequ-munit

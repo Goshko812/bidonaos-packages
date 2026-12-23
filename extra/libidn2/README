@@ -1,0 +1,5 @@
+libidn2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libidn2 2.3.8.
+Built from the pinned upstream source in `sources` with the target toolchain.

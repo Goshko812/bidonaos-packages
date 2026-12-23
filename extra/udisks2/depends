@@ -1,0 +1,20 @@
+acl
+dbus
+gcc
+glib
+glibc
+libblockdev
+libgudev
+polkit
+systemd
+util-linux
+autoconf make
+autoconf-archive make
+automake make
+git make
+gobject-introspection make
+gtk-doc make
+libtool make
+lvm2 make
+make make
+pkgconf make

@@ -1,0 +1,11 @@
+glibc
+libdrm
+wayland
+gcc make
+git make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+wayland-protocols make

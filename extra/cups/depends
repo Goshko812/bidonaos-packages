@@ -1,0 +1,13 @@
+avahi
+bash
+glibc
+gnutls
+zlib
+acl make
+gcc make
+libpaper make
+libusb make
+make make
+pam make
+pkgconf make
+systemd make

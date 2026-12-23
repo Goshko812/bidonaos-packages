@@ -1,0 +1,5 @@
+argon2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for argon2 20190702.
+Built from the pinned upstream source in `sources` with the target toolchain.

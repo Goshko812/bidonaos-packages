@@ -1,0 +1,6 @@
+glibc
+libx11
+libxmu
+gcc make
+make make
+pkgconf make

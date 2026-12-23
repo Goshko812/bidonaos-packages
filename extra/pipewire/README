@@ -1,0 +1,5 @@
+pipewire
+________________________________________________________________________________
+
+Native BidonaOS source recipe for pipewire 1.6.12.
+Built from the pinned upstream source in `sources` with the target toolchain.

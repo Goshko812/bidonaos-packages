@@ -1,0 +1,5 @@
+signon-plugin-oauth2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for signon-plugin-oauth2 0.25.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,34 @@
+ddcutil
+gcc
+glibc
+kauth
+kcmutils
+kconfig
+kcoreaddons
+kcrash
+kdbusaddons
+kglobalaccel
+ki18n
+kidletime
+kirigami
+kitemmodels
+knotifications
+kpackage
+kservice
+kxmlgui
+libkscreen
+libplasma
+plasma-activities
+plasma-workspace
+qcoro
+qt6-base
+qt6-declarative
+solid
+systemd
+wayland
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+plasma-wayland-protocols make

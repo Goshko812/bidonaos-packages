@@ -1,0 +1,12 @@
+gcc
+glibc
+kconfig
+ki18n
+kio
+libcanberra
+qt6-base
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-tools make

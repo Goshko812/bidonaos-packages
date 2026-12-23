@@ -1,0 +1,5 @@
+xcb-proto
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xcb-proto 1.17.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

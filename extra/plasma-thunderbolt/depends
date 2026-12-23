@@ -1,0 +1,15 @@
+bolt
+gcc
+glibc
+kcmutils
+kcoreaddons
+kdbusaddons
+ki18n
+kirigami
+knotifications
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

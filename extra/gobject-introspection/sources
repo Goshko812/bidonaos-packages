@@ -1,0 +1,3 @@
+git+https://gitlab.gnome.org/GNOME/gobject-introspection.git@1.86.0
+git+https://gitlab.gnome.org/GNOME/glib.git@2.86.3 glib
+git+https://gitlab.gnome.org/GNOME/gobject-introspection-tests.git gobject-introspection-tests

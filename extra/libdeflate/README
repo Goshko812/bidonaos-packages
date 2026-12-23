@@ -1,0 +1,5 @@
+libdeflate
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libdeflate 1.26.
+Built from the pinned upstream source in `sources` with the target toolchain.

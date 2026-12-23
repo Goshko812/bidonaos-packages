@@ -1,0 +1,5 @@
+tevent
+________________________________________________________________________________
+
+Native BidonaOS source recipe for tevent 0.17.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,40 @@
+gcc
+glibc
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+kdbusaddons
+kglobalaccel
+kguiaddons
+ki18n
+kio
+kirigami
+kjobwidgets
+knotifications
+kpipewire
+kquickimageeditor
+kservice
+kstatusnotifieritem
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+layer-shell-qt
+libxcb
+prison
+purpose
+qt6-base
+qt6-declarative
+qt6-imageformats
+qt6-multimedia
+tesseract
+wayland
+xcb-util
+xcb-util-cursor
+xcb-util-image
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make
+plasma-wayland-protocols make

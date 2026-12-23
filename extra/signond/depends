@@ -1,0 +1,9 @@
+gcc
+glibc
+qt6-base
+git make
+gnu-free-fonts make
+graphviz make
+make make
+pkgconf make
+qt6-tools make

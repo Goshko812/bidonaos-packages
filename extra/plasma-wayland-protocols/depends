@@ -1,0 +1,6 @@
+cmake make
+extra-cmake-modules make
+gcc make
+make make
+pkgconf make
+qt6-base make

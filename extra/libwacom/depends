@@ -1,0 +1,11 @@
+gcc
+glib
+glibc
+libevdev
+libgudev
+libxml2 make
+make make
+meson make
+pkgconf make
+python make
+samurai make

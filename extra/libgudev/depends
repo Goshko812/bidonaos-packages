@@ -1,0 +1,13 @@
+gcc
+glib
+glibc
+systemd
+git make
+gobject-introspection make
+gtk-doc make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+vala make

@@ -1,0 +1,10 @@
+bash
+glibc
+krb5
+libcap-ng
+gcc make
+linux-headers make
+make make
+openldap make
+pkgconf make
+python make

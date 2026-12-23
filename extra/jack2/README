@@ -1,0 +1,5 @@
+jack2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for jack2 1.9.22.
+Built from the pinned upstream source in `sources` with the target toolchain.

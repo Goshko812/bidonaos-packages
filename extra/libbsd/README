@@ -1,0 +1,5 @@
+libbsd
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libbsd 0.12.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

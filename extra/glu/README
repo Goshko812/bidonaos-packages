@@ -1,0 +1,5 @@
+glu
+________________________________________________________________________________
+
+Native BidonaOS source recipe for glu 9.0.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

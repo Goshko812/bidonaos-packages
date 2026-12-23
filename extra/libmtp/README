@@ -1,0 +1,5 @@
+libmtp
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libmtp 1.1.23.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+dconf
+________________________________________________________________________________
+
+Native BidonaOS source recipe for dconf 51.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

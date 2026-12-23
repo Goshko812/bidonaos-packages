@@ -1,0 +1,5 @@
+drkonqi
+________________________________________________________________________________
+
+Native BidonaOS source recipe for drkonqi 6.8.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

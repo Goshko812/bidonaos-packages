@@ -1,0 +1,8 @@
+python
+python-jaraco.text
+gcc make
+make make
+pkgconf make
+python-build make
+python-installer make
+python-wheel make

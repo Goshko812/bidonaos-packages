@@ -1,0 +1,13 @@
+glibc
+lv2
+serd
+sord
+sratom
+zix
+gcc make
+libsndfile make
+make make
+meson make
+pkgconf make
+python make
+samurai make

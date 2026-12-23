@@ -1,0 +1,10 @@
+glibc
+libpciaccess
+ncurses
+systemd
+cairo make
+gcc make
+libx11 make
+libxml2 make
+make make
+pkgconf make

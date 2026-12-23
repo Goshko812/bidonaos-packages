@@ -1,0 +1,4 @@
+#!/bin/sh -e
+export PIP_NO_CACHE_DIR=1
+python3 -m pip wheel --no-deps --wheel-dir dist .
+python3 -m pip install --no-deps --no-index --root "$1" --prefix /usr dist/*.whl

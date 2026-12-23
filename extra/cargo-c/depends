@@ -1,0 +1,10 @@
+curl
+gcc
+glibc
+libgit2
+libssh2
+openssl
+rust
+sqlite
+make make
+pkgconf make

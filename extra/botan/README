@@ -1,0 +1,5 @@
+botan
+________________________________________________________________________________
+
+Native BidonaOS source recipe for botan 3.14.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

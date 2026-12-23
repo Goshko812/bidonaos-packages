@@ -1,0 +1,12 @@
+dbus
+pango
+wayland
+cmake make
+gcc make
+gtk+3 make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+wayland-protocols make

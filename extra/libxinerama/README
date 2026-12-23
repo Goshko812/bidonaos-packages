@@ -1,0 +1,5 @@
+libxinerama
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxinerama 1.1.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

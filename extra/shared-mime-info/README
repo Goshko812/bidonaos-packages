@@ -1,0 +1,5 @@
+shared-mime-info
+________________________________________________________________________________
+
+Native BidonaOS source recipe for shared-mime-info 2.5.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

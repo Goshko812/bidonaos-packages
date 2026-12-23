@@ -1,0 +1,7 @@
+python
+gcc make
+git make
+make make
+pkgconf make
+python-build make
+python-installer make

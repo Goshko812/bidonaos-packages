@@ -1,0 +1,5 @@
+fuse3
+________________________________________________________________________________
+
+Native BidonaOS source recipe for fuse3 3.18.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

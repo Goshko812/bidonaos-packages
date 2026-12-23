@@ -1,0 +1,5 @@
+cargo-c
+________________________________________________________________________________
+
+Native BidonaOS source recipe for cargo-c 0.10.28.
+Built from the pinned upstream source in `sources` with the target toolchain.

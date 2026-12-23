@@ -1,0 +1,5 @@
+noto-fonts-emoji
+________________________________________________________________________________
+
+Native BidonaOS source recipe for noto-fonts-emoji 20260924.
+Built from the pinned upstream source in `sources` with the target toolchain.

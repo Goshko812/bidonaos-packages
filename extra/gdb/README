@@ -1,0 +1,5 @@
+gdb
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gdb 18.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

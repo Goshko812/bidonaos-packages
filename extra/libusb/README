@@ -1,0 +1,5 @@
+libusb
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libusb 1.0.30.
+Built from the pinned upstream source in `sources` with the target toolchain.

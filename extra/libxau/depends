@@ -1,0 +1,8 @@
+glibc
+xorgproto
+gcc make
+make make
+meson make
+pkgconf make
+python make
+samurai make

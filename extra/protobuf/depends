@@ -1,0 +1,13 @@
+abseil-cpp
+gcc
+glibc
+zlib
+cmake make
+git make
+gtest make
+make make
+pkgconf make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make

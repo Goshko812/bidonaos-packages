@@ -1,0 +1,5 @@
+icu
+________________________________________________________________________________
+
+Native BidonaOS source recipe for icu 78.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

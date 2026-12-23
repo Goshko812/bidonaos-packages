@@ -1,0 +1,5 @@
+librsvg
+________________________________________________________________________________
+
+Native BidonaOS source recipe for librsvg 2.63.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

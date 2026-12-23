@@ -1,0 +1,5 @@
+modemmanager
+________________________________________________________________________________
+
+Native BidonaOS source recipe for modemmanager 1.24.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

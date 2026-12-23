@@ -1,0 +1,5 @@
+libtasn1
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libtasn1 4.21.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

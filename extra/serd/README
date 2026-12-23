@@ -1,0 +1,5 @@
+serd
+________________________________________________________________________________
+
+Native BidonaOS source recipe for serd 0.32.10.
+Built from the pinned upstream source in `sources` with the target toolchain.

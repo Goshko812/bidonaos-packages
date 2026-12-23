@@ -1,0 +1,10 @@
+libxext
+mesa
+gcc make
+libx11 make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+xorgproto make

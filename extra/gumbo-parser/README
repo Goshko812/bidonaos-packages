@@ -1,0 +1,5 @@
+gumbo-parser
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gumbo-parser 0.14.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

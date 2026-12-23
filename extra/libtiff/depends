@@ -1,0 +1,15 @@
+gcc
+glibc
+jbigkit
+libdeflate
+libjpeg-turbo
+libwebp
+xz
+zlib
+zstd
+cmake make
+git make
+glu make
+make make
+mesa make
+pkgconf make

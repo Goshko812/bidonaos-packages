@@ -1,0 +1,8 @@
+gcc
+glibc
+graphviz make
+make make
+meson make
+pkgconf make
+python make
+samurai make

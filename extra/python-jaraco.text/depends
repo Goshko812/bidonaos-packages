@@ -1,0 +1,12 @@
+python
+python-autocommand
+python-jaraco.context
+python-jaraco.functools
+python-more-itertools
+gcc make
+git make
+make make
+pkgconf make
+python-build make
+python-installer make
+python-wheel make

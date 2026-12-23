@@ -1,0 +1,6 @@
+glibc
+xz
+zlib
+gcc make
+make make
+pkgconf make

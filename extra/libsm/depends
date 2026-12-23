@@ -1,0 +1,7 @@
+glibc
+libice
+util-linux
+xorgproto
+gcc make
+make make
+pkgconf make

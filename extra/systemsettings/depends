@@ -1,0 +1,29 @@
+gcc
+glibc
+kauth
+kcmutils
+kcolorscheme
+kconfig
+kconfigwidgets
+kcoreaddons
+kcrash
+kdbusaddons
+ki18n
+kio
+kirigami
+kitemmodels
+kitemviews
+kjobwidgets
+krunner
+kservice
+kwidgetsaddons
+kwindowsystem
+kxmlgui
+plasma-activities
+qt6-base
+qt6-declarative
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

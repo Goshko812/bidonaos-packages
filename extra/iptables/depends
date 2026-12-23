@@ -1,0 +1,16 @@
+bash
+glibc
+libmnl
+libnetfilter_conntrack
+libnfnetlink
+libnftnl
+libpcap
+nftables
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+linux-headers make
+make make
+pkgconf make

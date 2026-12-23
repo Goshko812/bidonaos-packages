@@ -1,0 +1,5 @@
+xorg-xprop
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xorg-xprop 1.2.8.
+Built from the pinned upstream source in `sources` with the target toolchain.

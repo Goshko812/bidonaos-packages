@@ -1,0 +1,5 @@
+python-sentry_sdk
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-sentry_sdk 3.1.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

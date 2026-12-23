@@ -1,0 +1,5 @@
+lz4
+________________________________________________________________________________
+
+Native BidonaOS source recipe for lz4 1.11.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

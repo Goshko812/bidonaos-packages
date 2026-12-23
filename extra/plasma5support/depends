@@ -1,0 +1,23 @@
+gcc
+glibc
+kconfig
+kcoreaddons
+kguiaddons
+kholidays
+ki18n
+kidletime
+kio
+kjobwidgets
+knotifications
+kservice
+kunitconversion
+libksysguard
+qt6-base
+qt6-declarative
+solid
+cmake make
+extra-cmake-modules make
+make make
+networkmanager-qt make
+pkgconf make
+plasma-activities make

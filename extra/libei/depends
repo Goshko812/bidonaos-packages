@@ -1,0 +1,11 @@
+gcc
+glibc
+libevdev
+libxkbcommon
+systemd
+git make
+make make
+meson make
+pkgconf make
+python make
+samurai make

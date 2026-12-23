@@ -1,0 +1,5 @@
+wireplumber
+________________________________________________________________________________
+
+Native BidonaOS source recipe for wireplumber 0.5.21.
+Built from the pinned upstream source in `sources` with the target toolchain.

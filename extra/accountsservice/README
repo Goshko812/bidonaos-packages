@@ -1,0 +1,5 @@
+accountsservice
+________________________________________________________________________________
+
+Native BidonaOS source recipe for accountsservice 26.27.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+zix
+________________________________________________________________________________
+
+Native BidonaOS source recipe for zix 0.8.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+sdl3
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sdl3 3.4.22.
+Built from the pinned upstream source in `sources` with the target toolchain.

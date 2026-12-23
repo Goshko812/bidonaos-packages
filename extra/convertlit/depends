@@ -1,0 +1,5 @@
+glibc
+libtommath
+gcc make
+make make
+pkgconf make

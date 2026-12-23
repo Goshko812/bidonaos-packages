@@ -1,0 +1,6 @@
+gcc
+glibc
+pcre2
+make make
+pkgconf make
+rust make

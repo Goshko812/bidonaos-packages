@@ -1,0 +1,5 @@
+jansson
+________________________________________________________________________________
+
+Native BidonaOS source recipe for jansson 2.15.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+avahi
+________________________________________________________________________________
+
+Native BidonaOS source recipe for avahi 0.9rc5.
+Built from the pinned upstream source in `sources` with the target toolchain.

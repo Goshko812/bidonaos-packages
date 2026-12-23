@@ -1,0 +1,5 @@
+libcap-ng
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libcap-ng 1.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

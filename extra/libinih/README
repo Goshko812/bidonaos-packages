@@ -1,0 +1,5 @@
+libinih
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libinih 62.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+gobject-introspection
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gobject-introspection 1.86.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

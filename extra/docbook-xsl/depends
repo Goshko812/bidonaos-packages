@@ -1,0 +1,5 @@
+docbook-xml
+libxml2
+libxslt
+make make
+pkgconf make

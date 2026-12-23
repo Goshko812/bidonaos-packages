@@ -1,0 +1,9 @@
+bash
+gcc
+glibc
+cmake make
+git make
+make make
+pkgconf make
+python make
+samurai make

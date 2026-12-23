@@ -1,0 +1,5 @@
+libarchive
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libarchive 3.8.12.
+Built from the pinned upstream source in `sources` with the target toolchain.

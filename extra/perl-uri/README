@@ -1,0 +1,5 @@
+perl-uri
+________________________________________________________________________________
+
+Native BidonaOS source recipe for perl-uri 5.40.
+Built from the pinned upstream source in `sources` with the target toolchain.

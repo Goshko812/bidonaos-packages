@@ -1,0 +1,5 @@
+libldac
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libldac 2.0.2.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

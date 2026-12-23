@@ -1,0 +1,13 @@
+flac
+gcc
+glibc
+libogg
+libsndfile
+libvorbis
+mpg123
+portaudio
+pulseaudio
+zlib
+autoconf-archive make
+make make
+pkgconf make

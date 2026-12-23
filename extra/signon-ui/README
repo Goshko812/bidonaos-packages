@@ -1,0 +1,5 @@
+signon-ui
+________________________________________________________________________________
+
+Native BidonaOS source recipe for signon-ui 0.17+20231016.
+Built from the pinned upstream source in `sources` with the target toolchain.

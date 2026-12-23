@@ -1,0 +1,12 @@
+gcc
+glib
+glibc
+libqmi
+libqrtr-glib
+protobuf-c
+git make
+make make
+meson make
+pkgconf make
+python make
+samurai make

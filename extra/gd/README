@@ -1,0 +1,5 @@
+gd
+________________________________________________________________________________
+
+Native BidonaOS source recipe for gd 2.3.3.
+Built from the pinned upstream source in `sources` with the target toolchain.

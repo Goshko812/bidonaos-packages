@@ -1,0 +1,5 @@
+perl-mime-base32
+________________________________________________________________________________
+
+Native BidonaOS source recipe for perl-mime-base32 1.303.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+libxdmcp
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxdmcp 1.1.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,15 @@
+alsa-lib
+db5.3
+dbus
+gcc
+glibc
+libsamplerate
+opus
+systemd
+autoconf make
+automake make
+expat make
+git make
+libtool make
+make make
+pkgconf make

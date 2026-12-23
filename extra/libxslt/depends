@@ -1,0 +1,11 @@
+bash
+glibc
+libxml2
+autoconf make
+automake make
+gcc make
+git make
+libtool make
+make make
+pkgconf make
+python make

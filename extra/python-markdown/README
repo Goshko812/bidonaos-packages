@@ -1,0 +1,5 @@
+python-markdown
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-markdown 3.11.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

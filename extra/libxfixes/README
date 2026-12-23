@@ -1,0 +1,5 @@
+libxfixes
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxfixes 6.0.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+lmdb
+________________________________________________________________________________
+
+Native BidonaOS source recipe for lmdb 1.0.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

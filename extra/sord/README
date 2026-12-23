@@ -1,0 +1,5 @@
+sord
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sord 0.16.22.
+Built from the pinned upstream source in `sources` with the target toolchain.

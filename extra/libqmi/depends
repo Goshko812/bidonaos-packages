@@ -1,0 +1,14 @@
+bash
+gcc
+glib
+glibc
+libgudev
+libmbim
+libqrtr-glib
+git make
+gobject-introspection make
+make make
+meson make
+pkgconf make
+python make
+samurai make

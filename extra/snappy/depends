@@ -1,0 +1,8 @@
+gcc
+glibc
+cmake make
+git make
+gtest make
+llvm make
+make make
+pkgconf make

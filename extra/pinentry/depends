@@ -1,0 +1,11 @@
+glib
+glibc
+libassuan
+libsecret
+ncurses
+gcc make
+kguiaddons make
+kwindowsystem make
+make make
+pkgconf make
+qt6-base make

@@ -1,0 +1,5 @@
+python-certifi
+________________________________________________________________________________
+
+Native BidonaOS source recipe for python-certifi 2026.11.20.
+Built from the pinned upstream source in `sources` with the target toolchain.

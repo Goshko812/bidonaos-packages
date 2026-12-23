@@ -1,0 +1,5 @@
+clinfo
+________________________________________________________________________________
+
+Native BidonaOS source recipe for clinfo 3.0.25.02.14.
+Built from the pinned upstream source in `sources` with the target toolchain.

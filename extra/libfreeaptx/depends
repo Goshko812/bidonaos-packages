@@ -1,0 +1,4 @@
+glibc
+git make
+make make
+pkgconf make

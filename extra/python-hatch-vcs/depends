@@ -1,0 +1,9 @@
+python-hatchling
+python-setuptools-scm
+gcc make
+git make
+make make
+pkgconf make
+python make
+python-build make
+python-installer make

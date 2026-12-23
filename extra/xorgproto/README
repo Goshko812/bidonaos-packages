@@ -1,0 +1,5 @@
+xorgproto
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xorgproto 2026.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

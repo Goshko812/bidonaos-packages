@@ -1,0 +1,8 @@
+bash
+diffutils
+gawk
+m4
+perl
+gcc make
+make make
+pkgconf make

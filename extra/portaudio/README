@@ -1,0 +1,5 @@
+portaudio
+________________________________________________________________________________
+
+Native BidonaOS source recipe for portaudio 19.7.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

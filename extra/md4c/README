@@ -1,0 +1,5 @@
+md4c
+________________________________________________________________________________
+
+Native BidonaOS source recipe for md4c 0.6.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

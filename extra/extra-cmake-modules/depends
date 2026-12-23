@@ -1,0 +1,5 @@
+cmake
+gcc make
+make make
+pkgconf make
+qt6-tools make

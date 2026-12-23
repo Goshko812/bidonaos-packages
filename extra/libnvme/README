@@ -1,0 +1,5 @@
+libnvme
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libnvme 1.17.
+Built from the pinned upstream source in `sources` with the target toolchain.

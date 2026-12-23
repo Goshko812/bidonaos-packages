@@ -1,0 +1,5 @@
+libxxf86vm
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxxf86vm 1.1.7.
+Built from the pinned upstream source in `sources` with the target toolchain.

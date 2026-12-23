@@ -1,0 +1,9 @@
+gcc
+glibc
+kwallet
+qt6-base
+signond
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make

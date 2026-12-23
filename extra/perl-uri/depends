@@ -1,0 +1,5 @@
+perl
+perl-mime-base32
+gcc make
+make make
+pkgconf make

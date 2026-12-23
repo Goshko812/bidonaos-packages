@@ -1,0 +1,7 @@
+python
+python-packaging
+python-pyproject-hooks
+gcc make
+git make
+make make
+pkgconf make

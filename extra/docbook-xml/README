@@ -1,0 +1,5 @@
+docbook-xml
+________________________________________________________________________________
+
+Native BidonaOS source recipe for docbook-xml 4.5.
+Built from the pinned upstream source in `sources` with the target toolchain.

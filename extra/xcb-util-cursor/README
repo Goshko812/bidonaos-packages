@@ -1,0 +1,5 @@
+xcb-util-cursor
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xcb-util-cursor 0.1.6.
+Built from the pinned upstream source in `sources` with the target toolchain.

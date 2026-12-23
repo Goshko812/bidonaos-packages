@@ -1,0 +1,13 @@
+glib
+glibc
+libxml2
+sqlite
+gcc make
+gobject-introspection make
+make make
+meson make
+pkgconf make
+python make
+python-packaging make
+samurai make
+vala make

@@ -1,0 +1,5 @@
+knotifications
+________________________________________________________________________________
+
+Native BidonaOS source recipe for knotifications 6.33.0.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+numactl
+________________________________________________________________________________
+
+Native BidonaOS source recipe for numactl 2.0.19.
+Built from the pinned upstream source in `sources` with the target toolchain.

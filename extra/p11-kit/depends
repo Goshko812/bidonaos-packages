@@ -1,0 +1,13 @@
+coreutils
+glibc
+libffi
+libtasn1
+gcc make
+git make
+gtk-doc make
+make make
+meson make
+pkgconf make
+python make
+samurai make
+systemd make

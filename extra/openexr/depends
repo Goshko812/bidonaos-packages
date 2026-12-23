@@ -1,0 +1,10 @@
+gcc
+glibc
+imath
+libdeflate
+openjph
+zstd
+cmake make
+git make
+make make
+pkgconf make

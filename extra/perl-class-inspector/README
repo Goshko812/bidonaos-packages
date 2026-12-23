@@ -1,0 +1,5 @@
+perl-class-inspector
+________________________________________________________________________________
+
+Native BidonaOS source recipe for perl-class-inspector 1.36.
+Built from the pinned upstream source in `sources` with the target toolchain.

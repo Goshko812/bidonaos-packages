@@ -1,0 +1,37 @@
+gcc
+glib
+glibc
+kcmutils
+kcolorscheme
+kcompletion
+kconfig
+kcoreaddons
+kdbusaddons
+kdeclarative
+ki18n
+kio
+kirigami
+kirigami-addons
+kjobwidgets
+knotifications
+kquickcharts
+kservice
+kwidgetsaddons
+kwindowsystem
+libplasma
+modemmanager-qt
+networkmanager
+networkmanager-qt
+openssl
+plasma-workspace
+prison
+qcoro
+qt6-base
+qt6-declarative
+qtkeychain
+solid
+cmake make
+extra-cmake-modules make
+make make
+pkgconf make
+qt6-webengine make

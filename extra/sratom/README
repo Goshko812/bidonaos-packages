@@ -1,0 +1,5 @@
+sratom
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sratom 0.6.22.
+Built from the pinned upstream source in `sources` with the target toolchain.

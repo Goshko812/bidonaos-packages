@@ -1,0 +1,5 @@
+libb2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libb2 0.98.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+perl
+perl-http-date
+gcc make
+make make
+pkgconf make

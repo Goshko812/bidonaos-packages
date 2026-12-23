@@ -1,0 +1,5 @@
+libxml2
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libxml2 2.15.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

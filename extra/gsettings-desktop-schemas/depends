@@ -1,0 +1,11 @@
+adwaita-fonts
+dconf
+gcc make
+git make
+glib make
+gobject-introspection make
+make make
+meson make
+pkgconf make
+python make
+samurai make

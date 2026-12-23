@@ -1,0 +1,14 @@
+brotli
+curl
+expat
+gcc
+gettext
+glibc
+libinih
+zlib
+cmake make
+git make
+gtest make
+make make
+pkgconf make
+samurai make

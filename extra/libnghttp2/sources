@@ -1,0 +1,4 @@
+git+https://github.com/nghttp2/nghttp2.git@v1.72.0
+git+https://github.com/ngtcp2/munit.git munit
+git+https://github.com/mruby/mruby.git mruby
+git+https://github.com/tatsuhiro-t/neverbleed.git neverbleed

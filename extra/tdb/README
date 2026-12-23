@@ -1,0 +1,5 @@
+tdb
+________________________________________________________________________________
+
+Native BidonaOS source recipe for tdb 1.4.16.
+Built from the pinned upstream source in `sources` with the target toolchain.

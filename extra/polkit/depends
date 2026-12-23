@@ -1,0 +1,16 @@
+duktape
+expat
+gcc
+glib
+glibc
+pam
+systemd
+dbus make
+git make
+gobject-introspection make
+gtk-doc make
+make make
+meson make
+pkgconf make
+python make
+samurai make

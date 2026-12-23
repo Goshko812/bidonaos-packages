@@ -1,0 +1,5 @@
+libpaper
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libpaper 2.2.8.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,7 @@
+gcc
+glibc
+libtiff
+cmake make
+git make
+make make
+pkgconf make

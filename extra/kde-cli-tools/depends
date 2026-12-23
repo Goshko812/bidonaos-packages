@@ -1,0 +1,22 @@
+bash
+gcc
+glibc
+kcmutils
+kcompletion
+kconfig
+kcoreaddons
+kdesu
+ki18n
+kiconthemes
+kio
+kparts
+kservice
+kwidgetsaddons
+kwindowsystem
+qt6-base
+qt6-svg
+cmake make
+extra-cmake-modules make
+kdoctools make
+make make
+pkgconf make

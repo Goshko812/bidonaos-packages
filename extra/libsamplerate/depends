@@ -1,0 +1,7 @@
+glibc
+alsa-lib make
+cmake make
+gcc make
+make make
+opus make
+pkgconf make

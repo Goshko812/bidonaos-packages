@@ -1,0 +1,11 @@
+gcc
+glibc
+qt6-base
+qt6-declarative
+qt6-quick3d
+cmake make
+git make
+make make
+pkgconf make
+qt6-shadertools make
+samurai make

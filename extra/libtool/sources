@@ -1,3 +1,1 @@
-git+https://git.savannah.gnu.org/git/libtool.git@309bb53a8adfb22c6e5869cc8da049bf123e5438
-git+https://git.savannah.gnu.org/git/gnulib.git gnulib
-git+https://github.com/gnulib-modules/bootstrap.git gnulib-bootstrap
+https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.xz

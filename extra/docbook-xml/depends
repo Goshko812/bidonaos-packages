@@ -1,3 +1,4 @@
 libxml2
+python make
 make make
 pkgconf make

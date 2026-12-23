@@ -1,21 +1,33 @@
 #!/bin/sh -e
-if [ -f meson.build ]; then
-    meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release --auto-features=auto --wrap-mode=nodownload
-    ninja -C build
-    DESTDIR="$1" ninja -C build install
-elif [ -f CMakeLists.txt ]; then
-    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
-    cmake --build build
-    DESTDIR="$1" cmake --install build
-elif [ -x ./configure ] || [ -f configure.ac ] || [ -f configure.in ]; then
-    [ -x ./configure ] || autoreconf -fi
-    ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static
-    make
-    make DESTDIR="$1" install
-elif [ -f Makefile ] || [ -f makefile ]; then
-    make
-    make DESTDIR="$1" install
-else
-    echo "No supported native build system found" >&2
-    exit 1
-fi
+work="$PWD/dtd"
+mkdir -p "$work"
+python3 -m zipfile -e docbkx412.zip "$work/4.1.2"
+for ver in 4.2 4.3 4.4 4.5; do
+    python3 -m zipfile -e "docbook-xml-$ver/docbook-xml-$ver.zip" "$work/$ver"
+done
+for ver in 4.1.2 4.2 4.3 4.4 4.5; do
+    dir="$1/usr/share/xml/docbook/xml-dtd-$ver"
+    install -d "$dir"
+    cp -R "$work/$ver"/* "$dir/"
+done
+install -d "$1/etc/xml"
+catfile="$1/etc/xml/docbook-xml"
+xmlcatalog --noout --create "$catfile"
+for ver in 4.1.2 4.2 4.3 4.4 4.5; do
+    xmlcatalog --noout --add rewriteSystem \
+        "http://www.oasis-open.org/docbook/xml/$ver" \
+        "file:///usr/share/xml/docbook/xml-dtd-$ver" "$catfile"
+    xmlcatalog --noout --add rewriteURI \
+        "http://www.oasis-open.org/docbook/xml/$ver" \
+        "file:///usr/share/xml/docbook/xml-dtd-$ver" "$catfile"
+done
+initcatalog="$1/etc/xml/catalog"
+xmlcatalog --noout --create "$initcatalog"
+for prefix in "-//OASIS//ENTITIES DocBook XML" "-//OASIS//DTD DocBook XML"; do
+    xmlcatalog --noout --add delegatePublic "$prefix" \
+        "file:///etc/xml/docbook-xml" "$initcatalog"
+done
+xmlcatalog --noout --add delegateSystem "http://www.oasis-open.org/docbook/" \
+    "file:///etc/xml/docbook-xml" "$initcatalog"
+xmlcatalog --noout --add delegateURI "http://www.oasis-open.org/docbook/" \
+    "file:///etc/xml/docbook-xml" "$initcatalog"

@@ -1,7 +1,4 @@
-autoconf make
-automake make
+glibc
 gcc make
-git make
-libtool make
 make make
 pkgconf make

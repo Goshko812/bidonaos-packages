@@ -2,17 +2,17 @@
 if [ ! -x ./configure ]; then
     if [ -x ./autogen.sh ]; then
         NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
     else
         autoreconf -fi
     fi
 fi
-./configure \
-    --prefix=/usr \
-    --libdir=/usr/lib \
-    --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
-make
-make DESTDIR="$1" install
+./configure --prefix=/usr --mandir=/usr/share/man
+for f in scripts/desc/*.xml; do
+    name=${f##*/}
+    name=${name%.xml}
+    : > "scripts/$name.txt"
+done
+make -C scripts scripts
+make DESTDIR="$1" -C scripts install
+install -Dm644 LICENSE "$1/usr/share/licenses/xdg-utils/LICENSE"
+install -d "$1/usr/share/desktop-directories"

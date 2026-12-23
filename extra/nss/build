@@ -6,4 +6,7 @@ includedir="$1/usr/include/nss"
 mkdir -p "$libdir" "$includedir" "$1/usr/bin"
 install -Dt "$libdir" dist/Release/lib/*.so
 install -Dt "$includedir" -m644 dist/public/nss/*.h
-install -Dt "$1/usr/bin" dist/Release/bin/{*util,nss,shlibsign,signver,ssltap}
+for util in dist/Release/bin/*util dist/Release/bin/nss dist/Release/bin/shlibsign dist/Release/bin/signver dist/Release/bin/ssltap; do
+    [ -e "$util" ] || continue
+    install -Dt "$1/usr/bin" "$util"
+done

@@ -1,0 +1,19 @@
+#!/bin/sh
+catfile=/etc/xml/catalog
+[ -f "$catfile" ] || xmlcatalog --noout --create "$catfile"
+for ver in 1.79.2 current; do
+    for x in rewriteSystem rewriteURI; do
+        xmlcatalog --noout --add "$x" \
+            "http://cdn.docbook.org/release/xsl/$ver" \
+            "/usr/share/xml/docbook/xsl-stylesheets-1.79.2" "$catfile"
+        xmlcatalog --noout --add "$x" \
+            "http://cdn.docbook.org/release/xsl-nons/$ver" \
+            "/usr/share/xml/docbook/xsl-stylesheets-1.79.2-nons" "$catfile"
+        xmlcatalog --noout --add "$x" \
+            "http://docbook.sourceforge.net/release/xsl-ns/$ver" \
+            "/usr/share/xml/docbook/xsl-stylesheets-1.79.2" "$catfile"
+        xmlcatalog --noout --add "$x" \
+            "http://docbook.sourceforge.net/release/xsl/$ver" \
+            "/usr/share/xml/docbook/xsl-stylesheets-1.79.2-nons" "$catfile"
+    done
+done

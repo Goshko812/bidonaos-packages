@@ -1,18 +1,10 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
-    --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
+    --includedir=/usr/include/nspr \
+    --enable-optimize \
+    --disable-debug \
+    --enable-64bit
 make
 make DESTDIR="$1" install

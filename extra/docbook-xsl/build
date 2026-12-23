@@ -1,21 +1,26 @@
 #!/bin/sh -e
-if [ -f meson.build ]; then
-    meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release --auto-features=auto --wrap-mode=nodownload
-    ninja -C build
-    DESTDIR="$1" ninja -C build install
-elif [ -f CMakeLists.txt ]; then
-    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
-    cmake --build build
-    DESTDIR="$1" cmake --install build
-elif [ -x ./configure ] || [ -f configure.ac ] || [ -f configure.in ]; then
-    [ -x ./configure ] || autoreconf -fi
-    ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static
-    make
-    make DESTDIR="$1" install
-elif [ -f Makefile ] || [ -f makefile ]; then
-    make
-    make DESTDIR="$1" install
-else
-    echo "No supported native build system found" >&2
-    exit 1
-fi
+install_tree() {
+    src="$1"
+    root="$2"
+    install -d "$root"
+    install -m644 "$src/VERSION" "$src/VERSION.xsl" "$root/"
+    for fn in assembly common eclipse epub epub3 fo highlighting html \
+        htmlhelp javahelp lib manpages params profiling roundtrip template \
+        website xhtml xhtml-1_1 xhtml5; do
+        [ -d "$src/$fn" ] || continue
+        install -d "$root/$fn"
+        for f in "$src/$fn"/*; do
+            [ -f "$f" ] || continue
+            case "$f" in
+                *.xml|*.xsl|*.dtd|*.ent) install -m644 "$f" "$root/$fn/" ;;
+            esac
+        done
+    done
+}
+
+install_tree "." "$1/usr/share/xml/docbook/xsl-stylesheets-1.79.2"
+install_tree "docbook-xsl-nons-1.79.2" \
+    "$1/usr/share/xml/docbook/xsl-stylesheets-1.79.2-nons"
+ln -s xsl-stylesheets-1.79.2 "$1/usr/share/xml/docbook/xsl-stylesheets"
+ln -s xsl-stylesheets-1.79.2-nons "$1/usr/share/xml/docbook/xsl-stylesheets-nons"
+install -Dm644 COPYING "$1/usr/share/licenses/docbook-xsl/COPYING"

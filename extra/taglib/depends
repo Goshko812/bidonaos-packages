@@ -6,3 +6,4 @@ cmake make
 git make
 make make
 pkgconf make
+utf8cpp make

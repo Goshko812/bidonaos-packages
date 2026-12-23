@@ -1,0 +1,5 @@
+xorg-util-macros
+________________________________________________________________________________
+
+Native BidonaOS recipe for X.Org autotools macros used when bootstrapping
+X.Org libraries from upstream Git sources.

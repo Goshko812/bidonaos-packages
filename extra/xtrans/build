@@ -1,0 +1,4 @@
+#!/bin/sh -e
+./configure --prefix=/usr --libdir=/usr/lib --disable-static
+make
+make DESTDIR="$1" install

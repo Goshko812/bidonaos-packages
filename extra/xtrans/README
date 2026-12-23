@@ -1,0 +1,5 @@
+xtrans
+________________________________________________________________________________
+
+Native BidonaOS recipe for the X11 transport library headers and autotools
+macros used by libX11 and related X.Org client libraries.

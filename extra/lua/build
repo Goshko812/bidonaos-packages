@@ -1,7 +1,8 @@
 #!/bin/sh -e
 make linux MYCFLAGS="$CFLAGS -fPIC" MYLDFLAGS="$LDFLAGS"
-objs=$(ls src/*.o | grep -v -E 'src/(lua|luac)\.o$')
-cc -shared -Wl,-soname,liblua.so.5.5 -o src/liblua.so.5.5.1 $objs -lm -ldl
+# shellcheck disable=SC2046
+cc -shared -Wl,-soname,liblua.so.5.5 -o src/liblua.so.5.5.1 \
+    $(find src -maxdepth 1 -name '*.o' ! -name lua.o ! -name luac.o) -lm -ldl
 ln -sf liblua.so.5.5.1 src/liblua.so.5.5
 ln -sf liblua.so.5.5.1 src/liblua.so
 make linux \

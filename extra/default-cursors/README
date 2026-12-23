@@ -1,5 +1,5 @@
 default-cursors
 ________________________________________________________________________________
 
-Native BidonaOS source recipe for default-cursors 3.
-Built from the pinned upstream source in `sources` with the target toolchain.
+Native data recipe for the system default cursor theme pointer. Sets the
+default GTK/fontconfig/X11 cursor theme to inherit from Adwaita.

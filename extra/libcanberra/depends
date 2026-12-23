@@ -9,6 +9,5 @@ automake make
 gcc make
 git make
 gtk+3 make
-gtk-doc make
 make make
 pkgconf make

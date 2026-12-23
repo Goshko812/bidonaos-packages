@@ -15,7 +15,6 @@ tdb
 tevent
 acl make
 dbus make
-docbook-xsl make
 gcc make
 krb5 make
 libcap make
@@ -24,5 +23,4 @@ liburing make
 make make
 pam make
 pkgconf make
-python-markdown make
 systemd make

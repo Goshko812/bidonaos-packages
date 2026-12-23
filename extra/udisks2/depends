@@ -13,7 +13,6 @@ autoconf-archive make
 automake make
 git make
 gobject-introspection make
-gtk-doc make
 libtool make
 lvm2 make
 make make

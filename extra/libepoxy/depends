@@ -3,7 +3,6 @@ libglvnd
 libx11
 gcc make
 git make
-graphviz make
 make make
 mesa make
 meson make

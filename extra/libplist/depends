@@ -2,9 +2,7 @@ gcc
 glibc
 autoconf make
 automake make
-cython make
 git make
 libtool make
 make make
 pkgconf make
-python-setuptools make

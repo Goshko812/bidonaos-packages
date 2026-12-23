@@ -87,8 +87,6 @@ pango make
 pkgconf make
 pulseaudio make
 python make
-python-lxml make
-python-setuptools make
 qrencode make
 qt6-base make
 qt6-declarative make

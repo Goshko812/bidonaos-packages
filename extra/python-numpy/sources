@@ -1,7 +1,0 @@
-git+https://github.com/numpy/numpy@v2.5.5
-git+https://github.com/numpy/meson.git numpy-meson
-git+https://github.com/google/highway.git numpy-highway
-git+https://github.com/intel/x86-simd-sort numpy-x86-simd-sort
-git+https://github.com/mreineck/pocketfft numpy-pocketfft
-git+https://github.com/numpy/SVML.git numpy-svml
-git+https://github.com/python/pythoncapi-compat numpy-pythoncapi-compat

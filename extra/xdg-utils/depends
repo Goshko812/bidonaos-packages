@@ -2,7 +2,6 @@ bash
 file
 autoconf make
 automake make
-docbook-xsl make
 gcc make
 git make
 libtool make

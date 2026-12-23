@@ -1,7 +1,6 @@
 libidn2
 libunistring
 gcc make
-gtk-doc make
 libxslt make
 make make
 pkgconf make

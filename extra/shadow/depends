@@ -5,7 +5,6 @@ libxcrypt
 pam
 autoconf make
 automake make
-docbook-xsl make
 gcc make
 git make
 libcap make

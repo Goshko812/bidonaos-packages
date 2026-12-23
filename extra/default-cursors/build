@@ -1,21 +1,5 @@
 #!/bin/sh -e
-if [ -f meson.build ]; then
-    meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --localstatedir=/var --buildtype=release --auto-features=auto --wrap-mode=nodownload
-    ninja -C build
-    DESTDIR="$1" ninja -C build install
-elif [ -f CMakeLists.txt ]; then
-    cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
-    cmake --build build
-    DESTDIR="$1" cmake --install build
-elif [ -x ./configure ] || [ -f configure.ac ] || [ -f configure.in ]; then
-    [ -x ./configure ] || autoreconf -fi
-    ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-static
-    make
-    make DESTDIR="$1" install
-elif [ -f Makefile ] || [ -f makefile ]; then
-    make
-    make DESTDIR="$1" install
-else
-    echo "No supported native build system found" >&2
-    exit 1
-fi
+install -Dm644 /dev/stdin "$1/usr/share/icons/default/index.theme" <<'THEME'
+[Icon Theme]
+Inherits=Adwaita
+THEME

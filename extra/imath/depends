@@ -6,4 +6,3 @@ git make
 make make
 pkgconf make
 python make
-python-numpy make

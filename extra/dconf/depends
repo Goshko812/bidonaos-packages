@@ -4,7 +4,6 @@ glib
 glibc
 dbus make
 git make
-gtk-doc make
 make make
 meson make
 pkgconf make

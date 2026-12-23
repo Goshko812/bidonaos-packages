@@ -1,6 +1,5 @@
 gcc
 glibc
-graphviz make
 make make
 meson make
 pkgconf make

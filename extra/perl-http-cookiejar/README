@@ -1,5 +1,0 @@
-perl-http-cookiejar
-________________________________________________________________________________
-
-Native BidonaOS source recipe for perl-http-cookiejar 0.014.
-Built from the pinned upstream source in `sources` with the target toolchain.

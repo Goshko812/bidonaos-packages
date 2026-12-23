@@ -1,2 +1,1 @@
 git+https://github.com/shadow-maint/shadow.git@4.20.5
-https://gitlab.archlinux.org/archlinux/packaging/upstream/shadow/-/releases/4.20.5-arch1/downloads/shadow-4.20.5-arch1.patch.zst shadow-4.20.5-arch1.patch.zst

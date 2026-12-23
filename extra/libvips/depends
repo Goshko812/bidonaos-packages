@@ -24,7 +24,6 @@ openjpeg2
 pango
 zlib
 gobject-introspection make
-graphviz make
 libheif make
 libjxl make
 make make

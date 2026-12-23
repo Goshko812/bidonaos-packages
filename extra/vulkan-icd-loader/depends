@@ -6,6 +6,5 @@ libx11 make
 libxrandr make
 make make
 pkgconf make
-python-lxml make
 samurai make
 wayland make

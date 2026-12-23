@@ -1,5 +1,0 @@
-perl-http-date
-________________________________________________________________________________
-
-Native BidonaOS source recipe for perl-http-date 6.08.
-Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,5 +1,0 @@
-perl-net-http
-________________________________________________________________________________
-
-Native BidonaOS source recipe for perl-net-http 6.24.
-Built from the pinned upstream source in `sources` with the target toolchain.

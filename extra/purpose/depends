@@ -16,7 +16,6 @@ qt6-base
 qt6-declarative
 cmake make
 extra-cmake-modules make
-intltool make
 make make
 pkgconf make
 prison make

@@ -8,7 +8,6 @@ json-glib
 libgudev
 pipewire
 systemd
-docbook-xsl make
 git make
 make make
 meson make

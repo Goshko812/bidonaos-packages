@@ -2,7 +2,6 @@ gcc
 gdk-pixbuf
 glib
 glibc
-docbook-xsl make
 git make
 gobject-introspection make
 make make

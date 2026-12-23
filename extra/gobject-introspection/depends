@@ -8,7 +8,6 @@ python-setuptools
 cairo make
 gcc make
 git make
-gtk-doc make
 make make
 meson make
 pkgconf make

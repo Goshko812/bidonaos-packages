@@ -1,5 +1,0 @@
-perl-clone
-________________________________________________________________________________
-
-Native BidonaOS source recipe for perl-clone 0.53.
-Built from the pinned upstream source in `sources` with the target toolchain.

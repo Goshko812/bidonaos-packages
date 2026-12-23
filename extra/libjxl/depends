@@ -8,8 +8,6 @@ libjpeg-turbo
 libpng
 cmake make
 git make
-graphviz make
-gtest make
 make make
 pkgconf make
 python make

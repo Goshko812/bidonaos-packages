@@ -2,7 +2,6 @@ gcc
 glib
 glibc
 libxml2
-docbook-xsl make
 gettext make
 make make
 meson make

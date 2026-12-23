@@ -1,4 +1,8 @@
 #!/bin/sh -e
-export PIP_NO_CACHE_DIR=1
-python3 -m pip wheel --no-deps --wheel-dir dist .
-python3 -m pip install --no-deps --no-index --root "$1" --prefix /usr dist/*.whl
+cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+cmake --build build
+DESTDIR="$1" cmake --install build

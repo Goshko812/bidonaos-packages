@@ -9,7 +9,6 @@ readline
 autoconf make
 automake make
 git make
-intltool make
 libtool make
 make make
 pkgconf make

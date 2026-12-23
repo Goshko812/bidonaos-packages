@@ -8,8 +8,6 @@ extra-cmake-modules make
 make make
 pkgconf make
 plasma-wayland-protocols make
-python-build make
-python-setuptools make
 qt6-declarative make
 qt6-tools make
 wayland-protocols make

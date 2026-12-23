@@ -1,5 +1,0 @@
-python-installer
-________________________________________________________________________________
-
-Native BidonaOS source recipe for python-installer 1.1.0.
-Built from the pinned upstream source in `sources` with the target toolchain.

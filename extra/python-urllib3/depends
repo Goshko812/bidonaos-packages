@@ -2,8 +2,3 @@ python
 gcc make
 make make
 pkgconf make
-python-build make
-python-hatch-vcs make
-python-hatchling make
-python-installer make
-python-wheel make

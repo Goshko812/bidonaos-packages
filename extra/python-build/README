@@ -1,5 +1,0 @@
-python-build
-________________________________________________________________________________
-
-Native BidonaOS source recipe for python-build 1.6.1.
-Built from the pinned upstream source in `sources` with the target toolchain.

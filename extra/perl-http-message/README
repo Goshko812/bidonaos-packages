@@ -1,5 +1,0 @@
-perl-http-message
-________________________________________________________________________________
-
-Native BidonaOS source recipe for perl-http-message 7.04.
-Built from the pinned upstream source in `sources` with the target toolchain.

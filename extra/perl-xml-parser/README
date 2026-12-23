@@ -1,5 +1,0 @@
-perl-xml-parser
-________________________________________________________________________________
-
-Native BidonaOS source recipe for perl-xml-parser 2.61.
-Built from the pinned upstream source in `sources` with the target toolchain.

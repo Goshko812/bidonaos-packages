@@ -1,5 +1,0 @@
-archlinux-appstream-data
-________________________________________________________________________________
-
-Native BidonaOS source recipe for archlinux-appstream-data 20261017.
-Built from the pinned upstream source in `sources` with the target toolchain.

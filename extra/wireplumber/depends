@@ -6,10 +6,8 @@ pipewire
 systemd
 git make
 gobject-introspection make
-graphviz make
 make make
 meson make
 pkgconf make
 python make
-python-lxml make
 samurai make

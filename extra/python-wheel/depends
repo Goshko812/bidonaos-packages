@@ -3,6 +3,3 @@ python-packaging
 gcc make
 make make
 pkgconf make
-python-build make
-python-flit-core make
-python-installer make

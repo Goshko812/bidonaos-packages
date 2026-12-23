@@ -12,4 +12,3 @@ json-c make
 libtool make
 make make
 pkgconf make
-python-pygments make

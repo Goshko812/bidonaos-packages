@@ -7,10 +7,8 @@ openssl
 readline
 autoconf make
 automake make
-cython make
 gcc make
 git make
 libtool make
 make make
 pkgconf make
-python-setuptools make

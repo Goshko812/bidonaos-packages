@@ -1,6 +1,0 @@
-perl
-perl-http-date
-perl-http-message
-gcc make
-make make
-pkgconf make

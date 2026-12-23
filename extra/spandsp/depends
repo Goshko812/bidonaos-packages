@@ -3,7 +3,6 @@ libjpeg-turbo
 libtiff
 autoconf make
 automake make
-docbook-xsl make
 gcc make
 git make
 libtool make

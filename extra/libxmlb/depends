@@ -6,7 +6,6 @@ xz
 zstd
 git make
 gobject-introspection make
-gtk-doc make
 make make
 meson make
 pkgconf make

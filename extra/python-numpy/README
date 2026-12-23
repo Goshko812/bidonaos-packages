@@ -1,5 +1,0 @@
-python-numpy
-________________________________________________________________________________
-
-Native BidonaOS source recipe for python-numpy 2.5.5.
-Built from the pinned upstream source in `sources` with the target toolchain.

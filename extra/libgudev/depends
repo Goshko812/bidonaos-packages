@@ -4,7 +4,6 @@ glibc
 systemd
 git make
 gobject-introspection make
-gtk-doc make
 make make
 meson make
 pkgconf make

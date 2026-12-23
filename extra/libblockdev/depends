@@ -22,7 +22,6 @@ automake make
 dosfstools make
 git make
 gobject-introspection make
-gtk-doc make
 libtool make
 make make
 pkgconf make

@@ -25,7 +25,6 @@ spandsp
 systemd
 webrtc-audio-processing-1
 git make
-graphviz make
 jack2 make
 libcanberra make
 libx11 make

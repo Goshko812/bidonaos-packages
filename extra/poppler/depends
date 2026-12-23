@@ -20,7 +20,6 @@ git make
 glib make
 gobject-introspection make
 gtk+3 make
-gtk-doc make
 icu make
 make make
 pkgconf make

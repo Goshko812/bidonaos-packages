@@ -1,5 +1,0 @@
-intltool
-________________________________________________________________________________
-
-Native BidonaOS source recipe for intltool 0.51.0.
-Built from the pinned upstream source in `sources` with the target toolchain.

@@ -1,0 +1,5 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+# su and login must be setuid root so PAM can read /etc/shadow.
+chmod u+s /usr/bin/su /usr/bin/login

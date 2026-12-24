@@ -93,6 +93,17 @@ log.
 
 ## After the first reboot
 
+The minimal `base` preset does not include `sudo`. Log in as `root` on another
+console (Ctrl+Alt+F2) or use `su -` with the root password. On the published
+`740d2a0f...` ISO, if `su` reports `Authentication service cannot retrieve
+authentication info`, log in as root and set the missing setuid bits:
+
+```sh
+chmod u+s /usr/bin/su /usr/bin/login /usr/bin/busybox-suid
+```
+
+Newer builds apply those bits automatically during package installation.
+
 At the Plasma Login greeter screen, move the mouse, press a key, or click to
 reveal the login prompt, then log in with the regular user. Test the following
 commands from Konsole or a TTY:

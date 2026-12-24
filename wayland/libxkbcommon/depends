@@ -5,3 +5,4 @@ wayland
 wayland-protocols make
 xkeyboard-config
 libxcb
+libxml2

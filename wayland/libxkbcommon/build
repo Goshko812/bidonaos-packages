@@ -9,7 +9,7 @@ meson setup \
     -Denable-docs=false \
     -Denable-wayland=true \
     -Denable-x11=true \
-    -Denable-xkbregistry=false \
+    -Denable-xkbregistry=true \
     output
 
 ninja -C output

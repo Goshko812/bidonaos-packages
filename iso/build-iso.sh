@@ -134,6 +134,9 @@ chmod 1777 "$LIVE_ROOT/tmp"
 find "$LIVE_ROOT/var/log" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || :
 rm -f "$LIVE_ROOT/etc/machine-id" "$LIVE_ROOT/etc/resolv.conf" \
       "$LIVE_ROOT/etc/bidonaos-live"
+# systemd-resolved supplies the live resolver; link the standard stub file so
+# NetworkManager DHCP DNS works during source downloads in the installer.
+ln -s ../run/systemd/resolve/stub-resolv.conf "$LIVE_ROOT/etc/resolv.conf"
 rm -rf "$LIVE_ROOT/etc/bidonaos" "$LIVE_ROOT/var/lib/bidonaos"
 
 log "Installing installer and live overlay"

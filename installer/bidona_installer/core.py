@@ -863,6 +863,8 @@ def configure_base_system(cfg: Config, logger: ServiceLog | None = None) -> None
     ]
     if cfg.swap_part and cfg.swap_uuid:
         fstab.append(f"UUID={cfg.swap_uuid} none swap defaults 0 0")
+    if cfg.firmware == "uefi":
+        fstab.append("efivarfs /sys/firmware/efi/efivars efivarfs defaults 0 0")
     _atomic_write(etc / "fstab", "\n".join(fstab) + "\n", 0o644)
 
     # Ensure directories expected by systemd and desktop login exist.

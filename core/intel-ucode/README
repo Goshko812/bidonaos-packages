@@ -1,0 +1,12 @@
+intel-ucode
+________________________________________________________________________________
+
+Intel Processor Microcode Update data files for Linux, snapshot 20261110.
+Installs the family/model/stepping microcode files under
+/usr/lib/firmware/intel-ucode. The BidonaOS kernel embeds these files so
+microcode is applied early at boot without requiring an initramfs.
+
+The intel-ucode-with-caveats directory is intentionally not packaged; those
+updates require model-specific kernel workarounds.
+
+Upstream: https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files

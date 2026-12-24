@@ -1,0 +1,7 @@
+#!/bin/sh -e
+
+install -d "$1/usr/lib/firmware"
+cp -a intel-ucode "$1/usr/lib/firmware/"
+
+install -Dm644 license "$1/usr/share/licenses/intel-ucode/license"
+install -Dm644 README.md "$1/usr/share/licenses/intel-ucode/README.md"

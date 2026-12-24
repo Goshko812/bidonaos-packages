@@ -8,6 +8,25 @@ make defconfig
 # dependencies. Do not use merge_config.sh here: it requires bash, which is
 # not part of the minimal bootstrap base.
 cat config.fragment >> .config
+
+# The installed system boots without an initramfs, so embed the Intel and AMD
+# CPU microcode in the kernel image. Early microcode loading checks built-in
+# firmware first (CONFIG_EXTRA_FIRMWARE) and applies it before userspace runs.
+rm -rf extra-firmware
+mkdir -p extra-firmware
+cp -R /usr/lib/firmware/intel-ucode extra-firmware/
+cp -R /usr/lib/firmware/amd-ucode extra-firmware/
+firmware_files=
+for firmware in extra-firmware/intel-ucode/* extra-firmware/amd-ucode/*.bin; do
+    [ -f "$firmware" ] || continue
+    firmware_files="${firmware_files}${firmware_files:+ }${firmware#extra-firmware/}"
+done
+[ -n "$firmware_files" ] || {
+    echo "No CPU microcode files found under /usr/lib/firmware" >&2
+    exit 1
+}
+printf 'CONFIG_EXTRA_FIRMWARE="%s"\n' "$firmware_files" >> .config
+printf 'CONFIG_EXTRA_FIRMWARE_DIR="%s"\n' "$PWD/extra-firmware" >> .config
 make olddefconfig
 
 # Keep the final configuration next to the image for reference.

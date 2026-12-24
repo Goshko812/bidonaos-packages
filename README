@@ -15,15 +15,17 @@ BIDONOV_PATH.
 The `master` branch provides BidonaOS 0.3.0: one glibc/systemd base and an
 installer-only ISO with a TTY installer and `base`/`plasma` package presets.
 The release artifact is `bidonaos-0.3.0-installer-amd64.iso` (SHA-256
-`46def86b243680837cb98714a381364bf9815079ef2d1a9417153ca1b18a2783`). QEMU
+`d15cf5b2ba2fb5c318427f17f8ec625366a550ac069bf5e9a5ed25c95c9df7db`). QEMU
 verification covers BIOS and UEFI `base` install/reboot plus a regular-user
 Plasma Wayland session booted from the compiled `plasma` closure. Profiles
 are no longer used on this branch; the old musl/BusyBox `minimal` and glibc
 `full` bootstrap profiles remain available from the `0.2.0` tag and release.
 Do not mix musl and glibc packages in one root.
 
-See `docs/0.3.0-plan.md` for the architecture and verification status and
-`docs/0.3.0-installation.md` for the installer ISO pipeline and TTY workflow.
+See `docs/0.3.0-plan.md` for the architecture and verification status,
+`docs/0.3.0-installation.md` for the installer ISO pipeline and TTY workflow,
+and `docs/bare-metal-preflight.md` for the physical-machine and ThinkPad T440s
+checklist.
 The 0.2.0 bootstrap archives are chroot build environments, not installable
 OS images. Binutils 2.47 is not hardened for untrusted object files. Release
 artifacts use the BidonaOS release key published at

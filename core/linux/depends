@@ -8,3 +8,5 @@ linux-headers make
 openssl make
 perl make
 xz
+intel-ucode
+linux-firmware

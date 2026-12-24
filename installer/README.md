@@ -49,6 +49,9 @@ e2fsprogs, dosfstools, GRUB, efibootmgr, and bidonov.
    - remove the build cache and write `/etc/bidonaos/install.json` with the
      preset, target layout, and recipe file hashes.
 
+For physical-hardware preparation (backups, firmware settings, and the
+ThinkPad T440s support notes), see `../docs/bare-metal-preflight.md`.
+
 A failed phase offers **Retry**, which resumes from installed packages because
 `bidonov` skips already-satisfied dependencies and the installer skips
 top-level packages whose installed version matches the pinned recipe. `F2`

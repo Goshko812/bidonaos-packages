@@ -5,6 +5,7 @@
 # Bootable system
 linux
 linux-firmware
+intel-ucode
 grub
 efibootmgr
 efivar

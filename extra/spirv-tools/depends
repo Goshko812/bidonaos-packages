@@ -7,3 +7,4 @@ make make
 pkgconf make
 python make
 samurai make
+spirv-headers

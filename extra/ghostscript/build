@@ -1,18 +1,19 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
+rm -rf tesseract leptonica cups/libs ijs jbig2dec jpeg lcms2mt libpng openjpeg tiff zlib gpdl Resource/CMap
+export CFLAGS="$CFLAGS -std=gnu17"
 ./configure \
     --prefix=/usr \
-    --libdir=/usr/lib \
-    --sysconfdir=/etc \
-    --localstatedir=/var \
-    --disable-static
-make
-make DESTDIR="$1" install
+    --with-ijs \
+    --with-jbig2dec \
+    --with-x \
+    --with-drivers=ALL \
+    --with-fontpath=/usr/share/fonts/gsfonts \
+    --without-versioned-path \
+    --enable-fontconfig \
+    --enable-freetype \
+    --enable-openjpeg \
+    --with-system-libtiff \
+    --with-libpaper \
+    --disable-compile-inits
+make so
+make DESTDIR="$1" soinstall

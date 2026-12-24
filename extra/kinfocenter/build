@@ -1,4 +1,13 @@
 #!/bin/sh -e
+python3 - <<'PY2'
+from pathlib import Path
+p = Path("kcms/about-distro/src/CMakeLists.txt")
+s = p.read_text().replace("add_subdirectory(egl-helper)\nadd_subdirectory(vulkan-helper)", "# skipped: Qt6 built without Vulkan")
+p.write_text(s)
+p = Path("kcms/about-distro/src/GPUEntry.h")
+s = p.read_text().replace("#include <QVulkanInstance>", "#include <vulkan/vulkan.h>")
+p.write_text(s)
+PY2
 cmake -S . -B build \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \

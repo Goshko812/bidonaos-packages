@@ -6,6 +6,10 @@ cmake -S . -B build \
     -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DSPIRV-Headers_SOURCE_DIR=/usr \
+    -DSPIRV_TOOLS_BUILD_STATIC=OFF \
+    -DSPIRV_WERROR=OFF \
+    -DBUILD_SHARED_LIBS=ON \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build

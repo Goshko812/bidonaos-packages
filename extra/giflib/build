@@ -1,3 +1,6 @@
 #!/bin/sh -e
+# Skip xmlto-generated documentation; build and install only the library/tools.
+# shellcheck disable=SC2016
+sed -i '/\$(MAKE) -C doc$/d' Makefile
 make
-make DESTDIR="$1" install
+make PREFIX=/usr DESTDIR="$1" install-bin install-include install-lib

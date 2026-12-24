@@ -1,0 +1,5 @@
+libedit
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libedit 20260512-3.1.
+Built from the pinned upstream source in `sources` with the target toolchain.

@@ -41,4 +41,3 @@ extra-cmake-modules make
 make make
 networkmanager-qt make
 pkgconf make
-qt6-webengine make

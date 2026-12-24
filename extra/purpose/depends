@@ -1,7 +1,6 @@
 gcc
 glibc
 hicolor-icon-theme
-kaccounts-integration
 kcmutils
 kconfig
 kcoreaddons
@@ -11,7 +10,6 @@ kirigami
 kitemmodels
 knotifications
 kservice
-libaccounts-qt
 qt6-base
 qt6-declarative
 cmake make

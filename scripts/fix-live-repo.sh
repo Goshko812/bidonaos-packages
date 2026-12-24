@@ -52,8 +52,9 @@ EOF
 write_file "$REPO/extra/icu/build" <<'EOF'
 #!/bin/sh -e
 
-# The ICU4C release tarball places its build tree under icu/source.
-cd icu/source
+# The ICU4C release tarball places its build tree under icu/source; bidonov
+# strips the top-level icu directory, leaving source/ at the build root.
+cd source
 
 if [ ! -x ./configure ]; then
     if [ -x ./autogen.sh ]; then

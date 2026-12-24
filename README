@@ -12,16 +12,18 @@ and package-specific licenses are retained in the individual files.
 The package manager is bidonov. Repository search paths are configured with
 BIDONOV_PATH.
 
-The `master` branch now targets BidonaOS 0.3.0: one glibc/systemd base and an
-installer-only ISO with a TTY installer and package presets. Profiles are no
-longer used on this branch; the old musl/BusyBox `minimal` and glibc `full`
-bootstrap profiles remain available from the `0.2.0` tag and release. Do not
-mix musl and glibc packages in one root.
+The `master` branch provides BidonaOS 0.3.0: one glibc/systemd base and an
+installer-only ISO with a TTY installer and `base`/`plasma` package presets.
+The release artifact is `bidonaos-0.3.0-installer-amd64.iso` (SHA-256
+`31092753fecba8c70ab67fcc967d5875acfcd965940780a4cfa4e148a89cbaeb`). Profiles
+are no longer used on this branch; the old musl/BusyBox `minimal` and glibc
+`full` bootstrap profiles remain available from the `0.2.0` tag and release.
+Do not mix musl and glibc packages in one root.
 
-The 0.3.0 release is under development; see `docs/0.3.0-plan.md` for the
-current architecture and status and `docs/0.3.0-installation.md` for the
-installer ISO pipeline and TTY workflow. The 0.2.0 bootstrap archives are chroot build
-environments, not installable OS images. Binutils 2.47 is not hardened for
-untrusted object files. Release artifacts are signed with the BidonaOS release
-key published at `signing/bidonaos-release-key.asc`; the security review and
-residual risk notes are in `docs/security.md`.
+See `docs/0.3.0-plan.md` for the architecture and verification status and
+`docs/0.3.0-installation.md` for the installer ISO pipeline and TTY workflow.
+The 0.2.0 bootstrap archives are chroot build environments, not installable
+OS images. Binutils 2.47 is not hardened for untrusted object files. Release
+artifacts use the BidonaOS release key published at
+`signing/bidonaos-release-key.asc`; the security review and residual risk notes
+are in `docs/security.md`.

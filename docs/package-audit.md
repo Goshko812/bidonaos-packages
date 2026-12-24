@@ -1,6 +1,6 @@
 # Package version audit (upstream sources only)
 
-0.3.0 development additions (2026-12-22): `core/bash`, `core/coreutils`,
+0.3.0 additions (2026-12-24): `core/bash`, `core/coreutils`,
 `core/diffutils`, `core/findutils`, `core/grep`, `core/gzip`, `core/less`,
 `core/linux`, `core/linux-firmware`, `core/networkmanager`, `core/patch`,
 `core/sed`, `core/tar`, `extra/bc`, `extra/libndp`, and `extra/readline` were

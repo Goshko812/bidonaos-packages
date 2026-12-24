@@ -169,6 +169,7 @@ def live_command(
         logger("$ " + shlex.join(cmd))
     proc = subprocess.Popen(
         cmd,
+        stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,

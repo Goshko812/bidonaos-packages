@@ -49,10 +49,17 @@ write_file "$REPO/wayland/libinput/checksums" <<'EOF'
 53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98
 EOF
 
+# avahi's autogen.sh invokes gettextize; without the build dependency it
+# turns into a sed command that reads from the installer terminal and blocks.
+AVAHI_DEPS="$REPO/extra/avahi/depends"
+if [ -f "$AVAHI_DEPS" ] && ! grep -qx 'gettext make' "$AVAHI_DEPS"; then
+    printf 'gettext make\n' >> "$AVAHI_DEPS"
+fi
+
 # Discard cached source files for the patched recipes so Retry fetches the
-# corrected URLs/checksums.
+# corrected URLs/checksums and restarts the interrupted avahi checkout.
 CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"
-for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput; do
+for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput avahi; do
     rm -rf "${CACHE:?}/$pkg"
 done
 

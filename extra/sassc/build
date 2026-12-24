@@ -1,0 +1,4 @@
+#!/bin/sh -e
+make -C libsass -j4 static
+make -C sassc -j4 SASS_LIBSASS_PATH="$PWD/libsass" BUILD=static bin/sassc
+install -Dm755 sassc/bin/sassc "$1/usr/bin/sassc"

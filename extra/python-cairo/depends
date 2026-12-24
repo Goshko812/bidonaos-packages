@@ -1,0 +1,5 @@
+python
+cairo
+pkgconf make
+gcc make
+make make

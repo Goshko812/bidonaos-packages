@@ -1,0 +1,5 @@
+sassc
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sassc 3.6.2 (with libsass 3.6.6).
+Built from the pinned upstream sources in `sources` with the target toolchain.

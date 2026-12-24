@@ -962,9 +962,13 @@ def configure_post_packages(cfg: Config, logger: ServiceLog | None = None) -> No
             if link.exists() or link.is_symlink():
                 link.unlink()
             link.symlink_to(f"/usr/lib/systemd/system/{display_unit}")
-            log_line(f"enabled display manager {display_unit}")
+            default_target = etc / "systemd/system/default.target"
+            if default_target.exists() or default_target.is_symlink():
+                default_target.unlink()
+            default_target.symlink_to("/usr/lib/systemd/system/graphical.target")
+            log_line(f"enabled display manager {display_unit}; default target graphical.target")
             if logger:
-                logger(f"Enabled display manager: {display_unit}")
+                logger(f"Enabled display manager: {display_unit} (default target: graphical.target)")
             break
     else:
         log_line("warning: no display manager unit was installed by the desktop preset")

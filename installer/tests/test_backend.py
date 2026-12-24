@@ -241,6 +241,9 @@ class ServiceConfigurationTests(unittest.TestCase):
         dm = self.root / "etc/systemd/system/display-manager.service"
         self.assertTrue(dm.is_symlink())
         self.assertEqual(dm.readlink().as_posix(), "/usr/lib/systemd/system/plasmalogin.service")
+        default_target = self.root / "etc/systemd/system/default.target"
+        self.assertTrue(default_target.is_symlink())
+        self.assertEqual(default_target.readlink().as_posix(), "/usr/lib/systemd/system/graphical.target")
         serial = self.root / "etc/systemd/system/getty.target.wants/serial-getty@ttyS0.service"
         self.assertTrue(serial.is_symlink())
         self.assertEqual(serial.readlink().as_posix(), "/usr/lib/systemd/system/serial-getty@.service")

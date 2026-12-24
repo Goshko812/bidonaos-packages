@@ -16,3 +16,11 @@ DESTDIR="$1" cmake --install build
 install -Dm644 plasmalogin "$1/etc/pam.d/plasmalogin"
 install -Dm644 plasmalogin-autologin "$1/etc/pam.d/plasmalogin-autologin"
 install -Dm644 plasmalogin-greeter "$1/etc/pam.d/plasmalogin-greeter"
+
+# The greeter's KWin session needs local DRM/input device access before the
+# login session exists; keep the greeter user in the device groups.
+mkdir -p "$1/usr/lib/sysusers.d"
+cat > "$1/usr/lib/sysusers.d/z-plasmalogin-groups.conf" <<'EOF'
+m plasmalogin video
+m plasmalogin input
+EOF

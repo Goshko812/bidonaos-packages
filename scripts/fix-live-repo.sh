@@ -49,6 +49,32 @@ write_file "$REPO/wayland/libinput/checksums" <<'EOF'
 53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98
 EOF
 
+write_file "$REPO/extra/icu/build" <<'EOF'
+#!/bin/sh -e
+
+# The ICU4C release tarball places its build tree under icu/source.
+cd icu/source
+
+if [ ! -x ./configure ]; then
+    if [ -x ./autogen.sh ]; then
+        NOCONFIGURE=1 ./autogen.sh
+    elif [ -x ./bootstrap ]; then
+        NOCONFIGURE=1 ./bootstrap
+    else
+        autoreconf -fi
+    fi
+fi
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-static
+make
+make DESTDIR="$1" install
+EOF
+chmod +x "$REPO/extra/icu/build"
+
 # avahi's autogen.sh invokes gettextize; without the build dependency it
 # turns into a sed command that reads from the installer terminal and blocks.
 AVAHI_DEPS="$REPO/extra/avahi/depends"
@@ -59,7 +85,7 @@ fi
 # Discard cached source files for the patched recipes so Retry fetches the
 # corrected URLs/checksums and restarts the interrupted avahi checkout.
 CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"
-for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput avahi; do
+for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput avahi icu; do
     rm -rf "${CACHE:?}/$pkg"
 done
 

@@ -1,4 +1,8 @@
 #!/bin/sh -e
+
+# The ICU4C release tarball places its build tree under icu/source.
+cd icu/source
+
 if [ ! -x ./configure ]; then
     if [ -x ./autogen.sh ]; then
         NOCONFIGURE=1 ./autogen.sh

@@ -1,0 +1,70 @@
+#!/bin/sh
+# Patch the pinned recipe snapshot in a running BidonaOS installer shell.
+# Run from the live installer's "s: shell" on the download-error screen.
+set -eu
+
+TARGET=${1:-/mnt}
+REPO="$TARGET/var/lib/bidonaos/repo"
+
+if [ ! -d "$REPO/extra" ] || [ ! -d "$REPO/wayland" ]; then
+    echo "BidonaOS target recipe snapshot not found at $REPO" >&2
+    echo "Run this from the installer error-shell while the target is mounted." >&2
+    exit 1
+fi
+
+write_file() {
+    path=$1
+    mkdir -p "${path%/*}"
+    cat > "$path"
+}
+
+# Pin correct upstream source URLs (some GitLab archives changed format) and
+# their current checksums for the 0.3.0 Plasma closure.
+write_file "$REPO/extra/freetype-harfbuzz/sources" <<'EOF'
+https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz freetype
+https://github.com/harfbuzz/harfbuzz/archive/refs/tags/15.2.0.tar.gz harfbuzz
+EOF
+
+write_file "$REPO/extra/libsodium/sources" <<'EOF'
+https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz
+EOF
+
+write_file "$REPO/extra/libglvnd/sources" <<'EOF'
+https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.1/libglvnd-v1.7.1.tar.bz2
+EOF
+
+write_file "$REPO/extra/libglvnd/checksums" <<'EOF'
+a5bf26f16ca07af2241a19e4852f073c6fcda182966ed6d18a80f3cc0806faad
+EOF
+
+write_file "$REPO/extra/bolt/checksums" <<'EOF'
+f3668dda4f0533e79e2653aa76d4a4cb4d07437e85280cd28327dc46870b0938
+EOF
+
+write_file "$REPO/wayland/libinput/sources" <<'EOF'
+https://gitlab.freedesktop.org/libinput/libinput/-/archive/VERSION/libinput-VERSION.tar.gz
+EOF
+
+write_file "$REPO/wayland/libinput/checksums" <<'EOF'
+53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98
+EOF
+
+# Discard cached source files for the patched recipes so Retry fetches the
+# corrected URLs/checksums.
+CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"
+for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput; do
+    rm -rf "${CACHE:?}/$pkg"
+done
+
+# Fix setuid bits in the staged target so su/login/passwd work after reboot.
+for bin in usr/bin/su usr/bin/login usr/bin/busybox-suid; do
+    if [ -e "$TARGET/$bin" ]; then
+        if [ "$(id -u)" = 0 ]; then
+            chown 0:0 "$TARGET/$bin"
+        fi
+        chmod u+s "$TARGET/$bin"
+    fi
+done
+
+echo "Live installer recipe snapshot patched successfully."
+echo "Type 'exit' to return to the installer, then choose Retry (r)."

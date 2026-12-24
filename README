@@ -15,7 +15,7 @@ BIDONOV_PATH.
 The `master` branch provides BidonaOS 0.3.0: one glibc/systemd base and an
 installer-only ISO with a TTY installer and `base`/`plasma` package presets.
 The release artifact is `bidonaos-0.3.0-installer-amd64.iso` (SHA-256
-`5765600277aa1046cbb07a9b059c79d53f29074f71577a1dab9fdffb68ded31a`). QEMU
+`46def86b243680837cb98714a381364bf9815079ef2d1a9417153ca1b18a2783`). QEMU
 verification covers BIOS and UEFI `base` install/reboot plus a regular-user
 Plasma Wayland session booted from the compiled `plasma` closure. Profiles
 are no longer used on this branch; the old musl/BusyBox `minimal` and glibc

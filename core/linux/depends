@@ -10,3 +10,4 @@ perl make
 xz
 intel-ucode
 linux-firmware
+wireless-regdb

@@ -13,7 +13,7 @@ REPO_ROOT=$(cd -- "$(dirname -- "$0")/.." && pwd)
 ROOT=""
 JOBS=4
 SOURCE_CACHE=${XDG_CACHE_HOME:-"$HOME/.cache"}/bidonov/sources
-PACKAGES="readline libndp tar gzip bash patch diffutils findutils sed grep coreutils less glib python-packaging e2fsprogs dosfstools efivar efibootmgr grub wpa_supplicant networkmanager linux-firmware intel-ucode linux tzdata"
+PACKAGES="readline libndp tar gzip bash patch diffutils findutils sed grep coreutils less glib python-packaging e2fsprogs dosfstools efivar efibootmgr grub wpa_supplicant networkmanager linux-firmware intel-ucode wireless-regdb linux tzdata"
 
 usage() {
     cat >&2 <<EOF

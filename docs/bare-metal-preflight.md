@@ -62,10 +62,10 @@ On a 2-core/4-thread Haswell CPU with 8 GiB RAM, choose about 3 build jobs; use
 | Graphics | Intel HD Graphics 4400 via `i915` and Mesa; external mini-DisplayPort/VGA output still needs a physical check. |
 | Storage | SATA AHCI built in. |
 | Ethernet | Intel I218-LM via built-in `e1000e`. |
-| Wi-Fi | Intel Wireless 7260/7265 family via `iwlwifi`/`iwlmvm` and `linux-firmware`; WPA/WPA2-PSK works. |
+| Wi-Fi | Intel Wireless 7260/7265 family via `iwlwifi`/`iwlmvm`, `linux-firmware` (including legacy `iwlwifi-*.ucode` compatibility links), and `wireless-regdb`; WPA/WPA2-PSK works. |
 | Bluetooth | Intel combo radio via `btusb`/`btintel`; enable/disable with the ThinkPad hotkey or rfkill. |
 | Audio | Intel HDA with Realtek codec support (`snd_hda_intel` + `snd_hda_codec_realtek`), routed through PipeWire/WirePlumber. |
-| Keyboard, TrackPoint, touchpad | PS/2 keyboard and TrackPoint built in; Synaptics touchpad support built in through `psmouse` and libinput. |
+| Keyboard, TrackPoint, touchpad | PS/2 keyboard and TrackPoint built in; Synaptics touchpad support built in through `psmouse`, RMI4/SMBus, and libinput. |
 | ThinkPad hotkeys, fan, battery | `thinkpad_acpi` is built in with ACPI video/backlight and rfkill support. |
 | Webcam | UVC webcam via `uvcvideo`. |
 | SD card reader | Realtek RTSX PCI card reader via `rtsx_pci` and `mmc_realtek_pci` (if fitted). |

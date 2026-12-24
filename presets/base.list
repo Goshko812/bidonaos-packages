@@ -6,6 +6,7 @@
 linux
 linux-firmware
 intel-ucode
+wireless-regdb
 grub
 efibootmgr
 efivar

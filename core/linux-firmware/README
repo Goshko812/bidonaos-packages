@@ -7,3 +7,6 @@ MediaTek, Qualcomm, and other wired, wireless, GPU, audio, and Bluetooth
 hardware supported by the BidonaOS kernel.
 
 Upstream: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+
+Intel Wi-Fi firmware is also linked at the top-level /usr/lib/firmware/
+iwlwifi-* paths for kernels that predate the intel/iwlwifi layout.

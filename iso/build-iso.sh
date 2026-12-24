@@ -58,7 +58,7 @@ if [ ! -d "$REPO_ROOT/core" ] || [ ! -d "$REPO_ROOT/extra" ] || [ ! -d "$REPO_RO
     exit 1
 fi
 
-for cmd in tar xz mkisofs python3; do
+for cmd in tar zstd mkisofs python3; do
     command -v "$cmd" >/dev/null 2>&1 || {
         printf 'Required host command not found: %s\n' "$cmd" >&2
         exit 1
@@ -181,9 +181,16 @@ enable_live_unit NetworkManager.service
 enable_live_unit wpa_supplicant.service
 enable_live_unit systemd-resolved.service
 enable_live_unit systemd-timesyncd.service
+if [ -e "$LIVE_ROOT/usr/lib/systemd/system/getty@.service" ]; then
+    mkdir -p "$LIVE_ROOT/etc/systemd/system/getty.target.wants"
+    ln -sf /usr/lib/systemd/system/getty@.service \
+        "$LIVE_ROOT/etc/systemd/system/getty.target.wants/getty@tty1.service"
+    ln -sf /usr/lib/systemd/system/getty@.service \
+        "$LIVE_ROOT/etc/systemd/system/getty.target.wants/getty@tty2.service"
+fi
 if [ -e "$LIVE_ROOT/usr/lib/systemd/system/serial-getty@.service" ]; then
     mkdir -p "$LIVE_ROOT/etc/systemd/system/getty.target.wants"
-    ln -sf /usr/lib/systemd/system/serial-getty@ttyS0.service \
+    ln -sf /usr/lib/systemd/system/serial-getty@.service \
         "$LIVE_ROOT/etc/systemd/system/getty.target.wants/serial-getty@ttyS0.service"
 fi
 enable_live_unit systemd-udevd.service sysinit.target
@@ -248,7 +255,7 @@ python3 "$ISO_DIR/mkcpio.py" "$LIVE_ROOT" \
     --add-char-dev console:5:1 \
     --add-char-dev null:1:3 \
     --add-char-dev tty:5:0
-xz --check=crc32 -T0 -3 -c "$WORKDIR/initramfs.cpio" > "$ISO_TREE/boot/initrd.img"
+zstd -q -T0 -3 -c "$WORKDIR/initramfs.cpio" > "$ISO_TREE/boot/initrd.img"
 rm -f "$WORKDIR/initramfs.cpio"
 cp -f "$ISO_TREE/boot/initrd.img" "$WORKDIR/initrd.img"
 

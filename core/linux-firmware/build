@@ -8,6 +8,17 @@ cp -a . "$1/usr/lib/firmware/"
 cp -f WHENCE COPYRIGHT "$1/usr/share/licenses/linux-firmware/" 2>/dev/null || :
 cp -a LICENSES "$1/usr/share/licenses/linux-firmware/" 2>/dev/null || :
 
+# Current linux-firmware keeps Intel Wi-Fi blobs under intel/iwlwifi, while
+# the BidonaOS 6.18 kernel and other older drivers request the legacy
+# top-level iwlwifi-* names. Keep compatibility symlinks at the firmware root.
+if [ -d "$1/usr/lib/firmware/intel/iwlwifi" ]; then
+    for firmware in "$1/usr/lib/firmware/intel/iwlwifi"/iwlwifi-*; do
+        [ -f "$firmware" ] || continue
+        name=${firmware##*/}
+        ln -s "intel/iwlwifi/$name" "$1/usr/lib/firmware/$name"
+    done
+fi
+
 # Remove source-tree-only documentation and metadata from the firmware path.
 # Qualcomm qcom and NXP dpaa2 firmware targets ARM/embedded SoCs, not the
 # x86_64 BidonaOS kernel ABI. Keep all x86-relevant GPU, Wi-Fi, Bluetooth,

@@ -1,0 +1,9 @@
+wireless-regdb
+________________________________________________________________________________
+
+Wireless regulatory database snapshot 2026.09.03. Installs the signed
+regulatory.db and regulatory.db.p7s consumed by cfg80211 to
+/usr/lib/firmware so Wi-Fi channels and transmit power limits are applied
+correctly.
+
+Upstream: https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git

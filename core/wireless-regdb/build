@@ -1,0 +1,5 @@
+#!/bin/sh -e
+
+install -d "$1/usr/lib/firmware"
+install -m 0644 regulatory.db regulatory.db.p7s "$1/usr/lib/firmware/"
+install -Dm644 LICENSE "$1/usr/share/licenses/wireless-regdb/LICENSE"

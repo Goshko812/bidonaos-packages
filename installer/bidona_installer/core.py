@@ -968,8 +968,16 @@ def configure_post_packages(cfg: Config, logger: ServiceLog | None = None) -> No
             break
     else:
         log_line("warning: no display manager unit was installed by the desktop preset")
+    # Enable the PipeWire user socket stack and WirePlumber for desktop
+    # sessions. These links are system-wide user defaults under /etc and apply
+    # to every login on the installed target.
+    for wants, unit in (
+        ("sockets.target", "pipewire.socket"),
+        ("sockets.target", "pipewire-pulse.socket"),
+        ("pipewire.service", "wireplumber.service"),
+    ):
+        enable_user_unit(unit, wants=wants, logger=logger)
     for service in (
-        "pipewire.service", "pipewire-pulse.service", "wireplumber.service",
         "plasma-kwin_wayland.service", "plasma-kwin_x11.service",
         "xdg-desktop-portal.service", "xdg-desktop-portal-kde.service",
     ):
@@ -990,6 +998,20 @@ def enable_unit(unit: str, wants: str = "multi-user.target", logger: ServiceLog 
         return
     link.symlink_to(f"/usr/lib/systemd/system/{unit}")
     log_line(f"enabled {unit} -> {wants}")
+
+
+def enable_user_unit(unit: str, wants: str = "default.target", logger: ServiceLog | None = None) -> None:
+    unit_path = TARGET / "usr/lib/systemd/user" / unit
+    if not unit_path.exists():
+        log_line(f"user unit not present, not enabling: {unit}")
+        return
+    wants_dir = TARGET / "etc/systemd/user" / f"{wants}.wants"
+    wants_dir.mkdir(parents=True, exist_ok=True)
+    link = wants_dir / unit
+    if link.exists() or link.is_symlink():
+        return
+    link.symlink_to(f"/usr/lib/systemd/user/{unit}")
+    log_line(f"enabled user {unit} -> {wants}")
 
 
 

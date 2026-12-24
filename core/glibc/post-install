@@ -1,0 +1,4 @@
+#!/bin/sh
+# Generate the UTF-8 C locale used by Qt/Plasma even on minimal systems.
+mkdir -p /usr/lib/locale
+localedef -i C -f UTF-8 C.UTF-8

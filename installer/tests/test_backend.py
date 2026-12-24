@@ -207,6 +207,10 @@ class ServiceConfigurationTests(unittest.TestCase):
         for unit in ("NetworkManager.service", "wpa_supplicant.service",
                      "plasmalogin.service", "serial-getty@.service"):
             (units / unit).write_text("[Unit]\n")
+        user_units = self.root / "usr" / "lib" / "systemd" / "user"
+        user_units.mkdir(parents=True)
+        for unit in ("pipewire.socket", "pipewire-pulse.socket", "wireplumber.service"):
+            (user_units / unit).write_text("[Unit]\n")
         self.old_target = core.TARGET
         core.TARGET = self.root
 
@@ -225,10 +229,19 @@ class ServiceConfigurationTests(unittest.TestCase):
         serial = self.root / "etc/systemd/system/getty.target.wants/serial-getty@ttyS0.service"
         self.assertTrue(serial.is_symlink())
         self.assertEqual(serial.readlink().as_posix(), "/usr/lib/systemd/system/serial-getty@.service")
+        for wants, unit in (
+            ("sockets.target", "pipewire.socket"),
+            ("sockets.target", "pipewire-pulse.socket"),
+            ("pipewire.service", "wireplumber.service"),
+        ):
+            link = self.root / "etc/systemd/user" / f"{wants}.wants" / unit
+            self.assertTrue(link.is_symlink(), link)
+            self.assertEqual(link.readlink().as_posix(), f"/usr/lib/systemd/user/{unit}")
 
     def test_base_preset_does_not_enable_display_manager(self) -> None:
         core.configure_post_packages(core.Config(preset="base"))
         self.assertFalse((self.root / "etc/systemd/system/display-manager.service").exists())
+        self.assertFalse((self.root / "etc/systemd/user").exists())
 
 
 class AlternativeActivationTests(unittest.TestCase):

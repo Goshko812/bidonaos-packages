@@ -20,3 +20,7 @@ meson setup build \
     -Dstream-restore-clear-old-devices=true
 ninja -C build
 DESTDIR="$1" ninja -C build install
+
+# PipeWire's pipewire-pulse provides the desktop PulseAudio service. Keep the
+# client library/tools, but do not let the standalone daemon XDG autostart run.
+rm -f "$1/etc/xdg/autostart/pulseaudio.desktop"

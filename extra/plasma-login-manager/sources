@@ -1,1 +1,4 @@
 https://download.kde.org/stable/plasma/6.8.4/plasma-login-manager-6.8.4.tar.xz
+files/plasmalogin
+files/plasmalogin-autologin
+files/plasmalogin-greeter

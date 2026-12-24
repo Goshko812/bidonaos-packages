@@ -10,3 +10,9 @@ cmake -S . -B build \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build
+
+# Install BidonaOS PAM service stacks (the upstream OS-specific files rely on
+# distro include chains not present in the minimal glibc/PAM base).
+install -Dm644 plasmalogin "$1/etc/pam.d/plasmalogin"
+install -Dm644 plasmalogin-autologin "$1/etc/pam.d/plasmalogin-autologin"
+install -Dm644 plasmalogin-greeter "$1/etc/pam.d/plasmalogin-greeter"

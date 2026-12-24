@@ -1,0 +1,4 @@
+#!/bin/sh
+# Remove stale PulseAudio XDG autostart data left by pre-0.3.0-rc package
+# upgrades; PipeWire's pipewire-pulse is the desktop sound service.
+rm -f /etc/xdg/autostart/pulseaudio.desktop

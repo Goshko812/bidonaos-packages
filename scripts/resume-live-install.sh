@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -111,7 +112,20 @@ try:
     log(f"Preset={cfg.preset} jobs={cfg.parallel_jobs} user={cfg.username or 'unknown'}")
 
     log("=== Building remaining preset packages ===")
-    core.build_preset(cfg, log)
+    for attempt in range(4):
+        try:
+            core.build_preset(cfg, log)
+            break
+        except Exception as exc:
+            try:
+                tail = core.INSTALL_LOG.read_text(encoding="utf-8", errors="replace")[-2000:]
+            except OSError:
+                tail = ""
+            if "returned error: 429" in tail and attempt < 3:
+                log("Upstream returned HTTP 429 (rate limit); waiting 60 seconds before retrying...")
+                time.sleep(60)
+                continue
+            raise exc
     log("=== Configuring post-package services ===")
     core.configure_post_packages(cfg, log)
     log("=== Installing bootloader ===")

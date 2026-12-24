@@ -62,7 +62,6 @@ xcb-util-keysyms
 xdg-user-dirs
 cmake make
 extra-cmake-modules make
-kaccounts-integration make
 kdoctools make
 make make
 pkgconf make

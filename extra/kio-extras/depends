@@ -26,8 +26,6 @@ plasma-activities
 qt6-base
 qt6-declarative
 qt6-svg
-ripgrep-all
-samba
 solid
 syntax-highlighting
 cmake make
@@ -35,7 +33,6 @@ extra-cmake-modules make
 gperf make
 kdoctools make
 make make
-openexr make
 pkgconf make
 plasma-activities-stats make
 qcoro make

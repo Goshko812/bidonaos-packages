@@ -6,6 +6,13 @@ cmake -S . -B build \
     -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DENABLE_BOOST=OFF \
+    -DENABLE_QT5=OFF \
+    -DENABLE_QT6=ON \
+    -DENABLE_GLIB=OFF \
+    -DENABLE_UTILS=OFF \
+    -DENABLE_GTK_DOC=OFF \
+    -DENABLE_UNSTABLE_API_ABI_HEADERS=ON \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build

@@ -6,6 +6,11 @@ meson setup build \
     --localstatedir=/var \
     --buildtype=release \
     --auto-features=auto \
-    --wrap-mode=nodownload
+    --wrap-mode=nodownload \
+    -Duseroot=false \
+    -Dinitscriptdir= \
+    -Dexamples=false \
+    -Dtests=false
 ninja -C build
 DESTDIR="$1" ninja -C build install
+chmod u+s "$1/usr/bin/fusermount3"

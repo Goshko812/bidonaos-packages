@@ -1,3 +1,10 @@
 #!/bin/sh -e
-make
-make DESTDIR="$1" install
+python3 -m zipfile -e clit18src.zip .
+sed -i 's|\(dir_program\[MAX_PATH\)\(] = \)|\1-1\2|' clit18/clit.c
+sed -i "s|../libtommath-0.30/libtommath.a|/usr/lib/libtommath.so \${LDFLAGS}|" clit18/Makefile
+sed -i 's|CFLAGS=-O3 -Wall|CFLAGS+=|' lib/Makefile
+sed -i 's|CFLAGS=-funsigned-char -Wall -O2|CFLAGS+=|' clit18/Makefile
+export CFLAGS="$CFLAGS -Wno-implicit-function-declaration"
+make -C lib
+make -C clit18
+install -Dm755 clit18/clit "$1/usr/bin/clit"

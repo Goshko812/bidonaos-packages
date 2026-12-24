@@ -139,6 +139,10 @@ rm -f "$LIVE_ROOT/etc/machine-id" "$LIVE_ROOT/etc/resolv.conf" \
 ln -s ../run/systemd/resolve/stub-resolv.conf "$LIVE_ROOT/etc/resolv.conf"
 rm -rf "$LIVE_ROOT/etc/bidonaos" "$LIVE_ROOT/var/lib/bidonaos"
 
+log "Updating udev hardware database in live root"
+mkdir -p "$LIVE_ROOT/etc/udev"
+"$ISO_DIR/run-in-root.sh" "$LIVE_ROOT" /usr/bin/systemd-hwdb update
+
 log "Installing installer and live overlay"
 mkdir -p "$LIVE_ROOT/usr/lib/bidona-installer"
 rm -rf "$LIVE_ROOT/usr/lib/bidona-installer/bidona_installer"

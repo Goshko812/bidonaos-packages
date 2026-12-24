@@ -202,6 +202,9 @@ CONFIG_CRYPTO_USER_API_SKCIPHER=y
 CONFIG_DM_CRYPT=m
 CONFIG_MD=y
 
+# I2C character devices for ddcutil and hardware sensors.
+CONFIG_I2C_CHARDEV=m
+
 # Common USB and platform devices.
 CONFIG_USB_SERIAL=m
 CONFIG_USB_SERIAL_OPTION=m

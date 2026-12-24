@@ -198,6 +198,21 @@ class AccountTests(unittest.TestCase):
         self.assertIsNone(core.validate_password_pair("", "", allow_empty=True))
 
 
+class BuildEnvironmentTests(unittest.TestCase):
+    def test_parallel_jobs_are_honoured(self) -> None:
+        env = core._prepare_build_env(core.Config(parallel_jobs=12))
+        self.assertEqual(env["MAKEFLAGS"], "-j12")
+        self.assertEqual(env["NINJAFLAGS"], "-j12")
+        self.assertEqual(env["SAMUFLAGS"], "-j12")
+        self.assertEqual(env["CMAKE_BUILD_PARALLEL_LEVEL"], "12")
+        self.assertEqual(env["CARGO_BUILD_JOBS"], "12")
+
+    def test_parallel_jobs_have_minimum_one(self) -> None:
+        env = core._prepare_build_env(core.Config(parallel_jobs=0))
+        self.assertEqual(env["MAKEFLAGS"], "-j1")
+        self.assertEqual(env["CMAKE_BUILD_PARALLEL_LEVEL"], "1")
+
+
 class ServiceConfigurationTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

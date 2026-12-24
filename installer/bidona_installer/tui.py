@@ -520,12 +520,16 @@ class InstallerUI:
                 scroll = min(len(lines), scroll + visible)
 
 
+def detected_cpus() -> int:
+    return max(1, os.cpu_count() or 1)
+
+
 class InstallerApp:
     def __init__(self, ui: InstallerUI) -> None:
         self.ui = ui
         self.cfg = core.Config()
         self.cfg.firmware = core.firmware_mode()
-        self.cfg.parallel_jobs = max(1, min(4, os.cpu_count() or 1))
+        self.cfg.parallel_jobs = min(4, detected_cpus())
 
     # ---------- screens ----------
 
@@ -539,7 +543,7 @@ class InstallerApp:
                 "recipe snapshot from this image.\n\n"
                 "WARNING: partitioning erases the selected disk. Back up your data first.\n\n"
                 f"Firmware mode: {self.cfg.firmware.upper()}\n"
-                f"Detected CPUs: {os.cpu_count() or 1} (build parallel jobs limited to {self.cfg.parallel_jobs})"
+                f"Detected CPUs: {detected_cpus()} (default build jobs: {self.cfg.parallel_jobs}; configurable during setup)"
             )
             self.ui.draw_header("Welcome to BidonaOS", "Installer-only live image — nothing is installed until you confirm.")
             height, width = self.ui.size()
@@ -765,11 +769,12 @@ class InstallerApp:
                 f"Locale: {self.cfg.locale}",
                 f"Root password: {root_set}",
                 f"Regular user: {user_label}",
+                f"Build jobs: {self.cfg.parallel_jobs} (detected CPUs: {detected_cpus()})",
                 "Continue",
             ]
             idx = self.ui.menu(
                 "Users and localization",
-                "Set the installed system's identity, timezone, locale, and accounts.",
+                "Set the installed system's identity, timezone, locale, accounts, and build parallelism.",
                 items,
             )
             if idx is None:
@@ -832,6 +837,25 @@ class InstallerApp:
                         self.cfg.user_password = password
                         break
                     self.ui.message("Invalid username", "Use lowercase letters, digits, underscore, or hyphen; start with a letter or underscore.")
+            elif idx == 5:
+                max_jobs = detected_cpus()
+                while True:
+                    value = self.ui.input(
+                        "Build jobs",
+                        f"Parallel build jobs (1-{max_jobs}):",
+                        default=str(self.cfg.parallel_jobs),
+                        note="More jobs build faster but require more RAM. The default is 4.",
+                    )
+                    if value is None:
+                        break
+                    try:
+                        jobs = int(value.strip())
+                    except ValueError:
+                        jobs = -1
+                    if 1 <= jobs <= max_jobs:
+                        self.cfg.parallel_jobs = jobs
+                        break
+                    self.ui.message("Invalid job count", f"Enter an integer between 1 and {max_jobs}.")
             else:
                 if not self.cfg.root_password:
                     self.ui.message("Root password missing", "Set a root password before continuing.")
@@ -862,7 +886,7 @@ class InstallerApp:
                 f"Estimated compile workspace needed before cleanup:",
                 f"  base:   at least {core.human_size(core.MIN_FREE_BYTES['base'])} free",
                 f"  plasma: at least {core.human_size(core.MIN_FREE_BYTES['plasma'])} free",
-                "Build jobs are bounded to at most 4.",
+                "Build jobs are configurable up to detected logical CPUs (default 4).",
             ],
         )
         if idx is None:
@@ -889,6 +913,7 @@ class InstallerApp:
             f"Timezone/Locale: {self.cfg.timezone} / {self.cfg.locale}",
             f"Root password:   {'set' if self.cfg.root_password else 'NOT SET'}",
             f"Regular user:    {self.cfg.username or 'none'}",
+            f"Build jobs:      {self.cfg.parallel_jobs} (detected CPUs: {detected_cpus()})",
             f"Preset:          {self.cfg.preset} ({len(packages)} top-level packages)",
             f"Recipe snapshot: {core.REPO_SOURCE} -> /{core.TARGET_REPO}",
             f"Build cache:     /{core.TARGET_BUILD_CACHE} (removed after success)",

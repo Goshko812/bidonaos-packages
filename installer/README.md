@@ -27,9 +27,10 @@ e2fsprogs, dosfstools, GRUB, efibootmgr, and bidonov.
 2. **Network** — NetworkManager device status, Wi-Fi scan/password, wired DHCP,
    and an HTTPS connectivity test. Connection profiles created in the live
    environment are copied to the installed system.
-3. **Accounts/localization** — hostname, timezone, locale, root password, and
+3. **Accounts/localization** — hostname, timezone, locale, root password,
    optional regular user in `wheel`, `audio`, `video`, `input`, `render`, and
-   related groups.
+   related groups, and the parallel build-job count (default 4, selectable
+   from 1 to detected logical CPUs).
 4. **Preset** — `plasma` (default) or `base`; preset `include` directives are
    resolved recursively and de-duplicated.
 5. **Confirm** — preflights that every top-level preset recipe is present.
@@ -41,7 +42,8 @@ e2fsprogs, dosfstools, GRUB, efibootmgr, and bidonov.
    - write hostname, hosts, timezone, locale, fstab by UUID, users, machine-id,
      NetworkManager profiles, and systemd wants links;
    - compile each selected preset package not already installed at the same
-     version, inside `chroot /mnt`, using `bidonov` and at most 4 build jobs;
+     version, inside `chroot /mnt`, using `bidonov` and the build-job count
+   selected in the users/localization step (default 4, up to detected CPUs);
    - install GRUB (`grub-mkstandalone` + efibootmgr for UEFI, `grub-install`
      i386-pc for BIOS) and write `/boot/grub/grub.cfg`;
    - remove the build cache and write `/etc/bidonaos/install.json` with the

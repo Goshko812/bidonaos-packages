@@ -1084,6 +1084,7 @@ def targets_mounted() -> bool:
 
 
 def _prepare_build_env(cfg: Config) -> dict[str, str]:
+    jobs = max(1, int(cfg.parallel_jobs))
     return {
         "HOME": "/root",
         "LOGNAME": "root",
@@ -1096,11 +1097,11 @@ def _prepare_build_env(cfg: Config) -> dict[str, str]:
         "BIDONOV_COMPRESS": "zst",
         "CFLAGS": "-march=x86-64 -mtune=generic -pipe -O2",
         "CXXFLAGS": "-march=x86-64 -mtune=generic -pipe -O2",
-        "MAKEFLAGS": f"-j{max(1, min(4, cfg.parallel_jobs))}",
-        "NINJAFLAGS": f"-j{max(1, min(4, cfg.parallel_jobs))}",
-        "SAMUFLAGS": f"-j{max(1, min(4, cfg.parallel_jobs))}",
-        "CMAKE_BUILD_PARALLEL_LEVEL": str(max(1, min(4, cfg.parallel_jobs))),
-        "CARGO_BUILD_JOBS": str(max(1, min(4, cfg.parallel_jobs))),
+        "MAKEFLAGS": f"-j{jobs}",
+        "NINJAFLAGS": f"-j{jobs}",
+        "SAMUFLAGS": f"-j{jobs}",
+        "CMAKE_BUILD_PARALLEL_LEVEL": str(jobs),
+        "CARGO_BUILD_JOBS": str(jobs),
         "XDG_CACHE_HOME": f"/{TARGET_BUILD_CACHE}",
         "TAR_OPTIONS": "--no-same-owner",
     }

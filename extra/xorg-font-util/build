@@ -1,0 +1,12 @@
+#!/bin/sh -e
+if [ ! -x ./configure ]; then
+    autoreconf -fi
+fi
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-static
+make
+make DESTDIR="$1" install

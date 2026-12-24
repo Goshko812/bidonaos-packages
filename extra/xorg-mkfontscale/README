@@ -1,0 +1,5 @@
+xorg-mkfontscale
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xorg-mkfontscale 1.2.4.
+Built from the pinned upstream source in `sources` with the target toolchain.

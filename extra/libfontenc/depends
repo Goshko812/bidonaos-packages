@@ -1,5 +1,4 @@
 glibc
-xorg-fonts-encodings
 zlib
 autoconf make
 automake make
@@ -9,3 +8,4 @@ libtool make
 make make
 pkgconf make
 xorgproto make
+xorg-font-util make

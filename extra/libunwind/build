@@ -8,6 +8,7 @@ if [ ! -x ./configure ]; then
         autoreconf -fi
     fi
 fi
+patch -p1 < b67d508a.patch/b67d508a.patch
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \

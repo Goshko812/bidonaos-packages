@@ -1,0 +1,15 @@
+#!/bin/sh -e
+cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+    -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_TESTS=OFF \
+    -DBUILD_WITH_SYSTEM_JSONCPP=OFF \
+    -DPRESENTATION_BACKEND=xlib \
+    -DDYNAMIC_LOADER=ON \
+    -DBUILD_TESTING=OFF
+cmake --build build
+DESTDIR="$1" cmake --install build

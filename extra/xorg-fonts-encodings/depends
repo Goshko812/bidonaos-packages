@@ -4,3 +4,5 @@ meson make
 pkgconf make
 python make
 samurai make
+xorg-mkfontscale make
+xorg-font-util make

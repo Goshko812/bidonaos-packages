@@ -1,0 +1,5 @@
+xorg-font-util
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xorg-font-util 1.4.2.
+Built from the pinned upstream source in `sources` with the target toolchain.

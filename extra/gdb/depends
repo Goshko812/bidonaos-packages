@@ -8,7 +8,6 @@ mpfr
 ncurses
 python
 readline
-source-highlight
 xxhash
 xz
 zstd

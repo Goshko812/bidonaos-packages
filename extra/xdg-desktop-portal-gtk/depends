@@ -5,7 +5,6 @@ glib
 glibc
 gsettings-desktop-schemas
 gtk+3
-xdg-desktop-portal
 git make
 make make
 meson make

@@ -19,7 +19,6 @@ kservice
 kwidgetsaddons
 kwindowsystem
 libplasma
-modemmanager-qt
 networkmanager
 networkmanager-qt
 openssl
@@ -34,4 +33,3 @@ cmake make
 extra-cmake-modules make
 make make
 pkgconf make
-qt6-webengine make

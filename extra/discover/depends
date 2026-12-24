@@ -27,7 +27,6 @@ purpose
 qcoro
 qt6-base
 qt6-declarative
-qt6-webview
 cmake make
 extra-cmake-modules make
 make make

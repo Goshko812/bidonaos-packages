@@ -25,7 +25,6 @@ libfakekey
 libx11
 libxkbcommon
 libxtst
-modemmanager-qt
 openssl
 pulseaudio-qt
 qqc2-desktop-style

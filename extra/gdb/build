@@ -13,6 +13,8 @@ fi
     --libdir=/usr/lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
+    --disable-static \
+    --disable-source-highlight \
+    --with-system-readline
 make
 make DESTDIR="$1" install

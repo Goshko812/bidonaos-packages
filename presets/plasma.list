@@ -84,7 +84,7 @@ kdeconnect
 kdegraphics-thumbnailers
 kdialog
 kfind
-khelpcenter
+# khelpcenter is optional; it requires Qt6 WebEngine/Chromium and is not in the default closure.
 kio-extras
 kruler
 ksystemlog

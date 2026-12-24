@@ -24,7 +24,6 @@ plasma-workspace
 qt6-base
 qt6-declarative
 wayland
-xdg-desktop-portal
 cmake make
 extra-cmake-modules make
 make make

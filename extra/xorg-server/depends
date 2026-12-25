@@ -31,3 +31,4 @@ xcb-util-keysyms make
 xcb-util-renderutil make
 xcb-util-wm make
 xorgproto make
+xorg-util-macros make

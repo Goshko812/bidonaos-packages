@@ -118,6 +118,14 @@ if [ -f "$MESA_DEPS" ] && ! grep -qx 'libxrandr' "$MESA_DEPS"; then
     printf 'libxrandr\n' >> "$MESA_DEPS"
 fi
 
+# Git-based X.Org library recipes run autogen.sh, which needs the m4 macros.
+for pkg in libfontenc libxfont2 libxi libxpm libxtst xorg-server xorg-xkbcomp; do
+    deps="$REPO/extra/$pkg/depends"
+    if [ -f "$deps" ] && ! grep -qx 'xorg-util-macros make' "$deps"; then
+        printf 'xorg-util-macros make\n' >> "$deps"
+    fi
+done
+
 # Discard cached source files only for recipes whose source URL or checksum
 # actually changed, so rerunning this script does not re-download valid files.
 if [ -n "$CHANGED_PKGS" ]; then

@@ -8,3 +8,4 @@ git make
 libtool make
 make make
 pkgconf make
+xorg-util-macros make

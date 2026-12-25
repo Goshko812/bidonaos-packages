@@ -9,3 +9,4 @@ make make
 pkgconf make
 xorgproto make
 xorg-font-util make
+xorg-util-macros make

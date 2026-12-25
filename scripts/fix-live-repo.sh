@@ -49,6 +49,14 @@ write_file "$REPO/wayland/libinput/checksums" <<'EOF'
 53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98
 EOF
 
+write_file "$REPO/extra/libxrender/sources" <<'EOF'
+https://xorg.freedesktop.org/releases/individual/lib/libXrender-0.9.13.tar.xz
+EOF
+
+write_file "$REPO/extra/libxrender/checksums" <<'EOF'
+3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1cda561ad64912bb64
+EOF
+
 write_file "$REPO/extra/icu/build" <<'EOF'
 #!/bin/sh -e
 
@@ -91,7 +99,7 @@ fi
 # Discard cached source files for the patched recipes so Retry fetches the
 # corrected URLs/checksums and restarts the interrupted avahi checkout.
 CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"
-for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput avahi icu; do
+for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput avahi icu libxrender; do
     rm -rf "${CACHE:?}/$pkg"
 done
 

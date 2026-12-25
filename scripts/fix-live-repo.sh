@@ -3,7 +3,14 @@
 # Run from the live installer's "s: shell" on the download-error screen.
 set -eu
 
-TARGET=${1:-/mnt}
+TARGET=/mnt
+PATCH_ONLY=0
+for arg in "$@"; do
+    case $arg in
+        --patch-only) PATCH_ONLY=1 ;;
+        *) TARGET=$arg ;;
+    esac
+done
 REPO="$TARGET/var/lib/bidonaos/repo"
 
 if [ ! -d "$REPO/extra" ] || [ ! -d "$REPO/wayland" ]; then
@@ -12,10 +19,25 @@ if [ ! -d "$REPO/extra" ] || [ ! -d "$REPO/wayland" ]; then
     exit 1
 fi
 
+CHANGED_PKGS=""
 write_file() {
     path=$1
+    tmp="${path}.new.$$"
     mkdir -p "${path%/*}"
-    cat > "$path"
+    cat > "$tmp"
+    if [ ! -e "$path" ] || ! cmp -s "$path" "$tmp"; then
+        mv -f "$tmp" "$path"
+        case ${path##*/} in
+            sources|checksums)
+                rel=${path#"$REPO"/}
+                pkg=${rel#*/}
+                pkg=${pkg%%/*}
+                CHANGED_PKGS="${CHANGED_PKGS} ${pkg}"
+                ;;
+        esac
+    else
+        rm -f "$tmp"
+    fi
 }
 
 # Pin correct upstream source URLs (some GitLab archives changed format) and
@@ -96,12 +118,14 @@ if [ -f "$MESA_DEPS" ] && ! grep -qx 'libxrandr' "$MESA_DEPS"; then
     printf 'libxrandr\n' >> "$MESA_DEPS"
 fi
 
-# Discard cached source files for the patched recipes so Retry fetches the
-# corrected URLs/checksums and restarts the interrupted avahi checkout.
-CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"
-for pkg in freetype-harfbuzz libsodium libglvnd bolt libinput avahi icu libxrender; do
-    rm -rf "${CACHE:?}/$pkg"
-done
+# Discard cached source files only for recipes whose source URL or checksum
+# actually changed, so rerunning this script does not re-download valid files.
+if [ -n "$CHANGED_PKGS" ]; then
+    CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"
+    for pkg in $CHANGED_PKGS; do
+        rm -rf "${CACHE:?}/$pkg"
+    done
+fi
 
 # Fix setuid bits in the staged target so su/login/passwd work after reboot.
 for bin in usr/bin/su usr/bin/login usr/bin/busybox-suid; do
@@ -114,4 +138,9 @@ for bin in usr/bin/su usr/bin/login usr/bin/busybox-suid; do
 done
 
 echo "Live installer recipe snapshot patched successfully."
-echo "Type 'exit' to return to the installer, then choose Retry (r)."
+if [ "$PATCH_ONLY" = 1 ]; then
+    echo "Type 'exit' to return to the installer, then choose Retry (r)."
+    exit 0
+fi
+echo "Starting installation resume..."
+curl -fsSL https://raw.githubusercontent.com/Goshko812/bidonaos-packages/master/scripts/resume-live-install.sh | sh

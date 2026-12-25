@@ -19,3 +19,4 @@ libxshmfence
 libxcb
 libglvnd
 libxxf86vm
+libxrandr

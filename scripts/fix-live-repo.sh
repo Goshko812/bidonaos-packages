@@ -83,6 +83,11 @@ if [ -f "$AVAHI_DEPS" ] && ! grep -qx 'gettext make' "$AVAHI_DEPS"; then
     printf 'gettext make\n' >> "$AVAHI_DEPS"
 fi
 
+MESA_DEPS="$REPO/extra/mesa/depends"
+if [ -f "$MESA_DEPS" ] && ! grep -qx 'libxrandr' "$MESA_DEPS"; then
+    printf 'libxrandr\n' >> "$MESA_DEPS"
+fi
+
 # Discard cached source files for the patched recipes so Retry fetches the
 # corrected URLs/checksums and restarts the interrupted avahi checkout.
 CACHE="$TARGET/var/cache/bidonaos-builder/bidonov/sources"

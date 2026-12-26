@@ -80,7 +80,7 @@ write_file "$REPO/extra/libxrender/checksums" <<'EOF'
 EOF
 
 write_file "$REPO/extra/sndio/sources" <<'EOF'
-http://sndio.org/sndio-VERSION.tar.gz
+https://distfiles.alpinelinux.org/distfiles/edge/sndio-1.11.0.tar.gz
 EOF
 
 write_file "$REPO/extra/mandoc/sources" <<'EOF'

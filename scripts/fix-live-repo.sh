@@ -79,6 +79,11 @@ write_file "$REPO/extra/libxrender/checksums" <<'EOF'
 3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1cda561ad64912bb64
 EOF
 
+write_file "$REPO/extra/mandoc/sources" <<'EOF'
+http://mandoc.bsd.lv/snapshots/mandoc-VERSION.tar.gz
+patches/mandoc-no-warn.patch
+EOF
+
 write_file "$REPO/extra/libcanberra/sources" <<'EOF'
 https://deb.debian.org/debian/pool/main/libc/libcanberra/libcanberra_0.30.orig.tar.xz
 EOF
@@ -168,6 +173,7 @@ fi
 # The interrupted crate build may have left an inconsistent parallel build;
 # always start libcanberra from a clean source cache (the tarball is tiny).
 rm -rf "$TARGET/var/cache/bidonaos-builder/bidonov/sources/libcanberra"
+rm -rf "$TARGET/var/cache/bidonaos-builder/bidonov/sources/mandoc"
 
 # Fix setuid bits in the staged target so su/login/passwd work after reboot.
 for bin in usr/bin/su usr/bin/login usr/bin/busybox-suid; do

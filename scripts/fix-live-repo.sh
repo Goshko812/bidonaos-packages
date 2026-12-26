@@ -174,11 +174,6 @@ if [ -n "$CHANGED_PKGS" ]; then
         rm -rf "${CACHE:?}/$pkg"
     done
 fi
-# The interrupted crate build may have left an inconsistent parallel build;
-# always start libcanberra from a clean source cache (the tarball is tiny).
-rm -rf "$TARGET/var/cache/bidonaos-builder/bidonov/sources/libcanberra"
-rm -rf "$TARGET/var/cache/bidonaos-builder/bidonov/sources/mandoc"
-rm -rf "$TARGET/var/cache/bidonaos-builder/bidonov/sources/sndio"
 
 # Fix setuid bits in the staged target so su/login/passwd work after reboot.
 for bin in usr/bin/su usr/bin/login usr/bin/busybox-suid; do

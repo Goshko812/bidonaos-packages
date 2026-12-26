@@ -79,6 +79,37 @@ write_file "$REPO/extra/libxrender/checksums" <<'EOF'
 3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1cda561ad64912bb64
 EOF
 
+write_file "$REPO/extra/libcanberra/sources" <<'EOF'
+https://deb.debian.org/debian/pool/main/libc/libcanberra/libcanberra_0.30.orig.tar.xz
+EOF
+
+write_file "$REPO/extra/libcanberra/checksums" <<'EOF'
+c2b671e67e0c288a69fc33dc1b6f1b534d07882c2aceed37004bf48c601afa72
+EOF
+
+write_file "$REPO/extra/libcanberra/build" <<'EOF'
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-static \
+    --disable-gtk-doc \
+    --disable-gtk3 \
+    --with-builtin=dso \
+    --enable-null \
+    --disable-oss \
+    --enable-alsa \
+    --enable-pulse
+# Build serially: plugin targets can race under parallel make.
+make -j1
+make -j1 DESTDIR="$1" install
+rm -f "$1"/usr/lib/*.la "$1"/usr/lib/gtk-3.0/modules/*.la
+rm -rf "$1"/usr/share/gnome "$1"/usr/share/gdm
+EOF
+chmod +x "$REPO/extra/libcanberra/build"
+
 write_file "$REPO/extra/icu/build" <<'EOF'
 #!/bin/sh -e
 
@@ -134,6 +165,9 @@ if [ -n "$CHANGED_PKGS" ]; then
         rm -rf "${CACHE:?}/$pkg"
     done
 fi
+# The interrupted crate build may have left an inconsistent parallel build;
+# always start libcanberra from a clean source cache (the tarball is tiny).
+rm -rf "$TARGET/var/cache/bidonaos-builder/bidonov/sources/libcanberra"
 
 # Fix setuid bits in the staged target so su/login/passwd work after reboot.
 for bin in usr/bin/su usr/bin/login usr/bin/busybox-suid; do

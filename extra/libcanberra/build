@@ -12,7 +12,8 @@
     --disable-oss \
     --enable-alsa \
     --enable-pulse
-make
-make DESTDIR="$1" install
+# Build serially: plugin targets can race under parallel make.
+make -j1
+make -j1 DESTDIR="$1" install
 rm -f "$1"/usr/lib/*.la "$1"/usr/lib/gtk-3.0/modules/*.la
 rm -rf "$1"/usr/share/gnome "$1"/usr/share/gdm

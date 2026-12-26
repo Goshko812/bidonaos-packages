@@ -4,9 +4,11 @@ set -eu
 TARGET=${1:-/mnt}
 LOG=${BIDONA_INSTALL_LOG:-/tmp/bidona-installer.log}
 
-installed=$(ls "$TARGET/var/db/bidonov/installed" 2>/dev/null | wc -l | tr -d ' ')
+installed=$(find "$TARGET/var/db/bidonov/installed" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+left=$((625 - installed))
+[ "$left" -ge 0 ] || left=0
 echo "Installed packages in target: $installed / ~625 for full Plasma"
-echo "Approx packages still to install: $((625 - installed > 0 ? 625 - installed : 0))"
+echo "Approx packages still to install: $left"
 
 if [ -r "$LOG" ]; then
     top=$(grep -aE 'Building package [0-9]+/[0-9]+:' "$LOG" | tail -n 1 || true)

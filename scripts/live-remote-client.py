@@ -64,9 +64,13 @@ def main() -> None:
         raise SystemExit("usage: live-remote-client.py HOST PORT TOKEN")
     print(f"Connecting outward to {BASE} ...", flush=True)
     warned = 0.0
+    connected = False
     while True:
         try:
             raw = post("/poll", b"", timeout=10)
+            if not connected:
+                print("Connected. Waiting for commands...", flush=True)
+                connected = True
             if raw:
                 job = json.loads(raw.decode("utf-8"))
                 if job.get("id"):

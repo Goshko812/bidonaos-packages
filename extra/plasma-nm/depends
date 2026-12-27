@@ -33,3 +33,4 @@ cmake make
 extra-cmake-modules make
 make make
 pkgconf make
+modemmanager-qt

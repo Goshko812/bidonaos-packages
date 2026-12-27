@@ -153,6 +153,11 @@ if [ -f "$AVAHI_DEPS" ] && ! grep -qx 'gettext make' "$AVAHI_DEPS"; then
     printf 'gettext make\n' >> "$AVAHI_DEPS"
 fi
 
+PLASMA_NM_DEPS="$REPO/extra/plasma-nm/depends"
+if [ -f "$PLASMA_NM_DEPS" ] && ! grep -qx 'modemmanager-qt' "$PLASMA_NM_DEPS"; then
+    printf 'modemmanager-qt\n' >> "$PLASMA_NM_DEPS"
+fi
+
 MESA_DEPS="$REPO/extra/mesa/depends"
 if [ -f "$MESA_DEPS" ] && ! grep -qx 'libxrandr' "$MESA_DEPS"; then
     printf 'libxrandr\n' >> "$MESA_DEPS"

@@ -59,8 +59,12 @@ write_file "$REPO/extra/libglvnd/checksums" <<'EOF'
 a5bf26f16ca07af2241a19e4852f073c6fcda182966ed6d18a80f3cc0806faad
 EOF
 
+write_file "$REPO/extra/bolt/sources" <<'EOF'
+https://distfiles.alpinelinux.org/distfiles/edge/bolt-0.9.11.tar.gz
+EOF
+
 write_file "$REPO/extra/bolt/checksums" <<'EOF'
-f3668dda4f0533e79e2653aa76d4a4cb4d07437e85280cd28327dc46870b0938
+cde4fc6d4a188e37d088cf59a5b2d174ac4b03d57bf9d084d711ba92105c33c0
 EOF
 
 write_file "$REPO/wayland/libinput/sources" <<'EOF'

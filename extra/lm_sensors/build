@@ -1,3 +1,16 @@
 #!/bin/sh -e
-make
-make DESTDIR="$1" install
+make \
+    PREFIX=/usr \
+    LIBDIR=/usr/lib \
+    BINDIR=/usr/bin \
+    SBINDIR=/usr/bin \
+    ETCDIR=/etc \
+    MANDIR=/usr/share/man
+make \
+    PREFIX=/usr \
+    LIBDIR=/usr/lib \
+    BINDIR=/usr/bin \
+    SBINDIR=/usr/bin \
+    ETCDIR=/etc \
+    MANDIR=/usr/share/man \
+    DESTDIR="$1" install

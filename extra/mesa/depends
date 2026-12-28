@@ -22,3 +22,4 @@ libxxf86vm
 libxrandr
 spirv-llvm-translator
 clang
+lm_sensors

@@ -30,7 +30,7 @@ meson \
     -Degl=enabled \
     -Dvalgrind=disabled \
     -Dzstd=disabled \
-    -Dgallium-drivers=i915,crocus,iris,llvmpipe,nouveau,r300,r600,radeonsi,softpipe,virgl \
+    -Dgallium-drivers=i915,crocus,llvmpipe,nouveau,r300,r600,radeonsi,softpipe,virgl \
     -Dvulkan-drivers= \
     -Dglvnd="$glvnd" \
     . output

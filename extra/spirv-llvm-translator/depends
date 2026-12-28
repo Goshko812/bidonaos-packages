@@ -1,0 +1,8 @@
+gcc
+glibc
+llvm
+spirv-headers
+spirv-tools
+cmake make
+make make
+pkgconf make

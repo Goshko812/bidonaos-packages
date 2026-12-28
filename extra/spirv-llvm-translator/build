@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DLLVM_DIR=/usr/lib/cmake/llvm \
+    -DLLVM_SPIRV_BUILD_EXTERNAL=YES \
+    -DLLVM_SPIRV_INCLUDE_TESTS=OFF \
+    -DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=/usr \
+    -DBUILD_SHARED_LIBS=ON
+cmake --build build
+DESTDIR="$1" cmake --install build

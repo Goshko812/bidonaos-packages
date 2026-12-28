@@ -1,0 +1,8 @@
+spirv-llvm-translator
+________________________________________________________________________________
+
+Khronos SPIRV-LLVM-Translator 23.1.4, providing LLVMSPIRVLib 23.1 for
+Mesa's CLC/crocus/iris build path. Built against the BidonaOS LLVM 23.1.8
+development files and the installed SPIR-V Headers/Tools recipes.
+
+Upstream: https://github.com/KhronosGroup/SPIRV-LLVM-Translator

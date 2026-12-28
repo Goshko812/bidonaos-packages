@@ -20,3 +20,4 @@ libxcb
 libglvnd
 libxxf86vm
 libxrandr
+spirv-llvm-translator

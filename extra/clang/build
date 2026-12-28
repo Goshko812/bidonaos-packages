@@ -1,5 +1,24 @@
 #!/bin/sh -e
 
+# The standalone clang build needs llvm-tblgen, which the llvm package does
+# not install. Build it from the llvm/ tree in this same source archive.
+cmake -S llvm -B tblgen-build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DLLVM_TARGETS_TO_BUILD=host \
+    -DLLVM_INCLUDE_TESTS=OFF \
+    -DLLVM_INCLUDE_EXAMPLES=OFF \
+    -DLLVM_INCLUDE_BENCHMARKS=OFF \
+    -DLLVM_INCLUDE_DOCS=OFF \
+    -DLLVM_INCLUDE_UTILS=OFF \
+    -DLLVM_BUILD_UTILS=OFF \
+    -DLLVM_ENABLE_TERMINFO=OFF \
+    -DLLVM_ENABLE_LIBXML2=OFF \
+    -DLLVM_ENABLE_ZSTD=OFF \
+    -DLLVM_ENABLE_ZLIB=OFF \
+    -Wno-dev
+cmake --build tblgen-build --target llvm-tblgen
+tblgen_bin="$PWD/tblgen-build/bin"
+
 # The monolithic llvm-project source archive places the clang tree here.
 cd clang
 
@@ -14,6 +33,7 @@ cmake -B build \
     -DCLANG_INCLUDE_DOCS=OFF \
     -DCLANG_INCLUDE_TESTS=OFF \
     -DLIBCLANG_BUILD_STATIC=ON \
+    -DLLVM_TOOLS_BINARY_DIR="$tblgen_bin" \
     -Wno-dev
 
 cmake --build   build

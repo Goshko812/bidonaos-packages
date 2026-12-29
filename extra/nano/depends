@@ -1,0 +1,6 @@
+glibc
+ncurses
+gettext make
+gcc make
+make make
+pkgconf make

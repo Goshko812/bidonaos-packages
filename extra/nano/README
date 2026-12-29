@@ -1,0 +1,6 @@
+nano
+________________________________________________________________________________
+
+Native BidonaOS source recipe for GNU nano 9.4.
+Built with ncursesw, NLS translations, UTF-8 support and the standard
+syntax-highlighting files installed under /usr/share/nano.

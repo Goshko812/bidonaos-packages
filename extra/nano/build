@@ -1,0 +1,19 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --enable-nls \
+    --disable-rpath \
+    --disable-libmagic
+make
+make DESTDIR="$1" install
+
+# Enable the installed syntax-highlighting definitions by default.
+install -d "$1/etc"
+cat > "$1/etc/nanorc" <<'NANORC'
+# Include all installed syntax highlighting definitions.
+include "/usr/share/nano/*.nanorc"
+NANORC
+chmod 0644 "$1/etc/nanorc"

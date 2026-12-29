@@ -1,0 +1,8 @@
+#!/bin/sh -e
+
+# Build the compiled MIME database. Without it, GIO reports compressed
+# catalogs such as Flathub appstream.xml.gz as application/octet-stream
+# and AppStream fails to decompress/load them.
+if command -v update-mime-database >/dev/null 2>&1; then
+    update-mime-database /usr/share/mime
+fi

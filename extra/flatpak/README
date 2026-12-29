@@ -1,0 +1,6 @@
+flatpak
+________________________________________________________________________________
+
+Native BidonaOS source recipe for Flatpak 1.18.6.
+Built with the system bubblewrap/xdg-dbus-proxy/fusermount3 helpers, libostree,
+GnuTLS networking, polkit system helper, seccomp and Wayland security context.

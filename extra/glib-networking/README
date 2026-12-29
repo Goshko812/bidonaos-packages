@@ -1,5 +1,5 @@
 glib-networking
 ________________________________________________________________________________
 
-Native BidonaOS source recipe for glib-networking 2.90.1.
-Built from the pinned upstream source in `sources` with the target toolchain.
+Native BidonaOS source recipe for glib-networking 2.90.1 with the GnuTLS TLS
+backend, libproxy resolver and GNOME proxy resolver.

@@ -1,0 +1,12 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-static \
+    --disable-example \
+    --disable-mtab
+sed -i "s/static int closefrom(int minfd)/static int fuse_closefrom(int minfd)/; s/closefrom(5);/fuse_closefrom(5);/" util/ulockmgr_server.c
+make
+make DESTDIR="$1" install

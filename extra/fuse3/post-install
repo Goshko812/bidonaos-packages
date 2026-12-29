@@ -1,0 +1,5 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+# Flatpak and other unprivileged FUSE users need fusermount3 setuid root.
+chmod u+s /usr/bin/fusermount3

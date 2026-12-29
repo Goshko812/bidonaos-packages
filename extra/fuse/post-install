@@ -1,0 +1,5 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+# The AppImage type-2 runtime invokes the FUSE 2 fusermount helper.
+chmod u+s /usr/bin/fusermount

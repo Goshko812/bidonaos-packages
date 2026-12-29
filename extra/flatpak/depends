@@ -1,0 +1,31 @@
+appstream
+bubblewrap
+curl
+dconf
+fuse3
+gdk-pixbuf
+glib
+glib-networking
+glibc
+gnupg
+gpgme
+json-glib
+libarchive
+libcap
+libseccomp
+libxml2
+libxau
+ostree
+polkit
+systemd
+wayland
+wayland-protocols
+xdg-dbus-proxy
+zstd
+bison make
+gcc make
+meson make
+pkgconf make
+python make
+python-pyparsing make
+samurai make

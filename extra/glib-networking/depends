@@ -3,9 +3,8 @@ glibc
 gnutls
 gsettings-desktop-schemas
 libproxy
+gettext make
 gcc make
-git make
-make make
 meson make
 pkgconf make
 python make

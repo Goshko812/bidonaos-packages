@@ -1,18 +1,14 @@
 #!/bin/sh -e
-if [ ! -x ./configure ]; then
-    if [ -x ./autogen.sh ]; then
-        NOCONFIGURE=1 ./autogen.sh
-    elif [ -x ./bootstrap ]; then
-        NOCONFIGURE=1 ./bootstrap
-    else
-        autoreconf -fi
-    fi
-fi
-./configure \
+meson setup build \
     --prefix=/usr \
-    --libdir=/usr/lib \
+    --libdir=lib \
     --sysconfdir=/etc \
     --localstatedir=/var \
-    --disable-static
-make
-make DESTDIR="$1" install
+    --buildtype=release \
+    --wrap-mode=nodownload \
+    -Druntime=libidn2 \
+    -Dbuiltin=true \
+    -Ddocs=false \
+    -Dtests=false
+ninja -C build
+DESTDIR="$1" ninja -C build install

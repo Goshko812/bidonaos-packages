@@ -1,0 +1,6 @@
+sudo
+________________________________________________________________________________
+
+Native BidonaOS source recipe for sudo 1.9.17p2.
+Built with PAM, zlib and syslog logging; members of the `wheel` group may run
+any command via /etc/sudoers.d/10-wheel.

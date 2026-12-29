@@ -1,0 +1,5 @@
+fuse
+________________________________________________________________________________
+
+Native BidonaOS source recipe for FUSE 2.9.9 (libfuse2 and fusermount).
+Provides the setuid `fusermount` helper used by AppImage type-2 runtimes.

@@ -1,8 +1,5 @@
 glibc
-autoconf make
-automake make
+zlib
 gcc make
-git make
-libtool make
 make make
 pkgconf make

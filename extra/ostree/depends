@@ -1,0 +1,12 @@
+glib
+glibc
+gpgme
+e2fsprogs
+libarchive
+libsoup3
+systemd
+xz
+zlib
+gcc make
+make make
+pkgconf make

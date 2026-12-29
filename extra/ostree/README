@@ -1,0 +1,8 @@
+ostree
+________________________________________________________________________________
+
+Native BidonaOS source recipe for libostree 2026.8.
+Built with libsoup3 HTTP, GnuTLS-backed TLS via glib-networking, gpgme and
+libarchive support; system deployment helpers (libmount, composefs, rofiles-fuse,
+SELinux/Smack, Avahi, curl) are disabled because Flatpak uses ostree as a
+per-user/per-system repository engine.

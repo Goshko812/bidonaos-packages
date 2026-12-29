@@ -1,0 +1,30 @@
+#!/bin/sh -e
+meson setup build \
+    --prefix=/usr \
+    --libdir=lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --buildtype=release \
+    --wrap-mode=nodownload \
+    -Dtests=false \
+    -Dinstalled_tests=false \
+    -Dinternal_checks=false \
+    -Dinternal_tests=false \
+    -Dman=disabled \
+    -Ddocbook_docs=disabled \
+    -Dgtkdoc=disabled \
+    -Dgir=disabled \
+    -Dmalcontent=disabled \
+    -Dauto_sideloading=false \
+    -Dsystemd=enabled \
+    -Ddconf=enabled \
+    -Dlibzstd=enabled \
+    -Dsystem_helper=enabled \
+    -Dsystem_bubblewrap=/usr/bin/bwrap \
+    -Dsystem_dbus_proxy=/usr/bin/xdg-dbus-proxy \
+    -Dsystem_fusermount=/usr/bin/fusermount3 \
+    -Dwayland_security_context=enabled \
+    -Dseccomp=enabled \
+    -Dxauth=enabled
+ninja -C build
+DESTDIR="$1" ninja -C build install

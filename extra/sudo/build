@@ -1,0 +1,38 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --with-pam \
+    --with-logging=syslog \
+    --with-env-editor \
+    --with-passprompt="[sudo] password for %p: " \
+    --with-rundir=/run/sudo \
+    --with-vardir=/var/db/sudo \
+    --enable-zlib \
+    --disable-nls \
+    --disable-openssl
+make
+make DESTDIR="$1" install
+
+install -d "$1/etc/pam.d" "$1/etc/sudoers.d" "$1/usr/lib/tmpfiles.d"
+cat > "$1/etc/pam.d/sudo" <<'PAM'
+#%PAM-1.0
+auth       sufficient   pam_rootok.so
+auth       required     pam_unix.so
+account    required     pam_unix.so
+password   required     pam_unix.so
+session    required     pam_unix.so
+session    optional     pam_systemd.so
+PAM
+cat > "$1/etc/sudoers.d/10-wheel" <<'SUDOERS'
+%wheel ALL=(ALL:ALL) ALL
+SUDOERS
+cat > "$1/usr/lib/tmpfiles.d/sudo.conf" <<'TMPFILES'
+# Create an empty sudo time stamp directory on systems using systemd.
+d /run/sudo 0711 root root -
+D /run/sudo/ts 0700 root root -
+TMPFILES
+chmod 0644 "$1/etc/pam.d/sudo" "$1/usr/lib/tmpfiles.d/sudo.conf"
+chmod 0440 "$1/etc/sudoers.d/10-wheel"

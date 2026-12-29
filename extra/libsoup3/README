@@ -1,5 +1,6 @@
 libsoup3
 ________________________________________________________________________________
 
-Native BidonaOS source recipe for libsoup3 3.8.2.
-Built from the pinned upstream source in `sources` with the target toolchain.
+Native BidonaOS source recipe for libsoup 3.8.2.
+Built from the pinned upstream release tarball with HTTP/2, Brotli and Zstd
+support and GnuTLS networking provided at runtime by glib-networking.

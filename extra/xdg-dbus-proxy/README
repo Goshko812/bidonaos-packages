@@ -1,0 +1,5 @@
+xdg-dbus-proxy
+________________________________________________________________________________
+
+Native BidonaOS source recipe for xdg-dbus-proxy 0.1.9.
+Required by Flatpak to expose filtered D-Bus connections to sandboxes.

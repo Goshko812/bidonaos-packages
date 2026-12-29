@@ -60,6 +60,8 @@ systemsettings
 union
 xdg-desktop-portal-kde
 
+flatpak
+
 # Audio and desktop integration
 alsa-topology-conf
 alsa-ucm-conf

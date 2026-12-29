@@ -1,0 +1,6 @@
+glibc
+pam
+zlib
+gettext make
+gcc make
+make make

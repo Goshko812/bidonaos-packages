@@ -1,3 +1,5 @@
 libcap
-meson         make
+gcc make
+meson make
 pkgconf make
+samurai make

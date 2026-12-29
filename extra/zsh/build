@@ -1,0 +1,18 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --bindir=/usr/bin \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --enable-etcdir=/etc \
+    --enable-zshenv=/etc/zshenv \
+    --enable-zprofile=/etc/zprofile \
+    --enable-zshrc=/etc/zshrc \
+    --enable-zlogin=/etc/zlogin \
+    --enable-zlogout=/etc/zlogout \
+    --enable-multibyte \
+    --enable-pcre \
+    --enable-cap \
+    --disable-gdbm
+make
+make DESTDIR="$1" install

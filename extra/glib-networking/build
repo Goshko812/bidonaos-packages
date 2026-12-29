@@ -5,7 +5,12 @@ meson setup build \
     --sysconfdir=/etc \
     --localstatedir=/var \
     --buildtype=release \
-    --auto-features=auto \
-    --wrap-mode=nodownload
+    --wrap-mode=nodownload \
+    -Dgnutls=enabled \
+    -Dopenssl=disabled \
+    -Dlibproxy=enabled \
+    -Dgnome_proxy=enabled \
+    -Dtests=false \
+    -Dinstalled_tests=false
 ninja -C build
 DESTDIR="$1" ninja -C build install

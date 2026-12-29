@@ -1,0 +1,6 @@
+zsh
+________________________________________________________________________________
+
+Native BidonaOS source recipe for zsh 5.9.3.
+Built with multibyte, PCRE2 and POSIX capability modules; the post-install hook
+registers /usr/bin/zsh in /etc/shells.

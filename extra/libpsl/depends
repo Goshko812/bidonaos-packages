@@ -1,7 +1,9 @@
 libidn2
 libunistring
+glibc
 gcc make
-libxslt make
 make make
+meson make
 pkgconf make
 python make
+samurai make

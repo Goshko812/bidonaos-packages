@@ -1,0 +1,6 @@
+glib
+glibc
+gcc make
+meson make
+pkgconf make
+samurai make

@@ -1,0 +1,24 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-static \
+    --disable-man \
+    --disable-gtk-doc \
+    --enable-introspection=no \
+    --without-curl \
+    --with-soup3 \
+    --without-libmount \
+    --without-composefs \
+    --without-avahi \
+    --without-selinux \
+    --without-smack \
+    --without-ed25519-libsodium \
+    --disable-rofiles-fuse \
+    --with-gpgme \
+    --with-libarchive \
+    --with-crypto=glib
+make
+make DESTDIR="$1" install

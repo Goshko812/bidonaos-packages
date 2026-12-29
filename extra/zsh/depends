@@ -1,0 +1,6 @@
+glibc
+ncurses
+pcre2
+libcap
+gcc make
+make make

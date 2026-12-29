@@ -33,3 +33,6 @@ grep
 coreutils
 less
 tzdata
+sudo
+zsh
+fuse

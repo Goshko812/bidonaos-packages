@@ -1,0 +1,4 @@
+#!/bin/sh -e
+if ! grep -qx /usr/bin/zsh /etc/shells; then
+    printf '/usr/bin/zsh\n' >> /etc/shells
+fi

@@ -1,13 +1,13 @@
 #!/bin/sh -e
-
-export DESTDIR="$1"
-
-meson setup \
-    -Dprefix=/usr \
-    -Dlocalstatedir=/var \
+meson setup build \
+    --prefix=/usr \
+    --libdir=lib \
+    --localstatedir=/var \
+    --buildtype=release \
+    --wrap-mode=nodownload \
     -Dbash_completion=disabled \
-    -Dtests=false \
-    build
-
+    -Dman=disabled \
+    -Dselinux=disabled \
+    -Dtests=false
 ninja -C build
-ninja -C build install
+DESTDIR="$1" ninja -C build install

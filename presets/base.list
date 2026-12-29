@@ -38,3 +38,5 @@ zsh
 fuse
 nano
 libcom_err
+btop
+fastfetch

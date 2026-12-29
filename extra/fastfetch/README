@@ -1,0 +1,6 @@
+fastfetch
+________________________________________________________________________________
+
+Native BidonaOS source recipe for fastfetch 2.73.1.
+Built from source with Wayland/X11 RandR, DRM, EGL/GLX, GIO/dconf, D-Bus,
+SQLite and libelf detection enabled and optional heavy dependencies disabled.

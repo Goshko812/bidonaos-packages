@@ -1,0 +1,16 @@
+glibc
+glib
+dbus
+sqlite
+libdrm
+libelf
+wayland
+libxcb
+libx11
+libxrandr
+libglvnd
+mesa
+gcc make
+cmake make
+make make
+pkgconf make

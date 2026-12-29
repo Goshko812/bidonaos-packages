@@ -1,0 +1,6 @@
+btop
+________________________________________________________________________________
+
+Native BidonaOS source recipe for btop++ 1.4.8.
+Resources monitor built with the system C++ toolchain; includes themes, icons,
+desktop entry and documentation.

@@ -1,0 +1,19 @@
+#!/bin/sh -e
+cmake -S . -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTS=OFF \
+    -DBUILD_FLASHFETCH=OFF \
+    -DENABLE_VULKAN=OFF \
+    -DENABLE_VADRM=OFF \
+    -DENABLE_VAX11=OFF \
+    -DENABLE_VDPAU=OFF \
+    -DENABLE_OPENCL=OFF \
+    -DENABLE_RPM=OFF \
+    -DENABLE_EET=OFF \
+    -DENABLE_LIBZFS=OFF \
+    -DENABLE_LUA=OFF \
+    -DENABLE_IMAGE_LOGO=OFF
+cmake --build build
+DESTDIR="$1" cmake --install build

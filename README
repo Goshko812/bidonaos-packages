@@ -12,20 +12,33 @@ and package-specific licenses are retained in the individual files.
 The package manager is bidonov. Repository search paths are configured with
 BIDONOV_PATH.
 
-The `master` branch provides BidonaOS 0.3.0: one glibc/systemd base and an
-installer-only ISO with a TTY installer and `base`/`plasma` package presets.
-The release artifact is `bidonaos-0.3.0-installer-amd64.iso` (SHA-256
-`740d2a0f7f0acd7bd62e07f1259fa02976f286965543c88a20263c85c83770a9`). QEMU
-verification covers BIOS and UEFI `base` install/reboot plus a regular-user
-Plasma Wayland session booted from the compiled `plasma` closure. Profiles
-are no longer used on this branch; the old musl/BusyBox `minimal` and glibc
-`full` bootstrap profiles remain available from the `0.2.0` tag and release.
-Do not mix musl and glibc packages in one root.
+The `master` branch provides BidonaOS 1.0.0: one glibc/systemd base and a slim
+installer-only ISO with a TTY installer, `base`/`plasma` package presets, and
+optional signed binary package repositories for fast installation.
 
-See `docs/0.3.0-plan.md` for the architecture and verification status,
-`docs/0.3.0-installation.md` for the installer ISO pipeline and TTY workflow,
-and `docs/bare-metal-preflight.md` for the physical-machine and ThinkPad T440s
-checklist.
+Release artifacts for `1.0.0`:
+
+- `bidonaos-1.0.0-installer-amd64.iso` (size `435 MiB`, SHA-256
+  `b24a8c30de4c5d007abd5d82a0b4c19607415e716129376160f7515a046b26de`)
+- `bidonaos-1.0.0-binary-repo-base.tar.zst` (size `287 MiB`, SHA-256
+  `013f838b66827beea32446ee862057924be8bee5c556d01d0bcbab526cd9b156`)
+- `bidonaos-1.0.0-binary-repo-plasma.tar.zst` (size `1.7 GiB`, SHA-256
+  `c190768c3fe5190f5c259c156c9d30489454da1a9c5f89f40eee3abf1f37a9ad`)
+
+Each artifact is published with `.sha256` and `.asc` signatures made with the
+BidonaOS release key (`signing/bidonaos-release-key.asc`). The installer ISO
+contains the curated firmware tree, zstd-19 initramfs, the TUI installer, and
+the pinned recipe snapshot; the binary package repositories are optional
+separate downloads and are verified against the signed index before use.
+
+The `1.0.0` release keeps the previously published `0.1.0`, `0.2.0`, and
+`0.3.0` tags and artifacts unchanged.
+
+See `docs/1.0.0-installation.md` for the installer and release pipeline,
+`docs/1.0.0-release-notes.md` for highlights and verification results,
+`docs/bare-metal-preflight.md` for the physical-machine and ThinkPad T440s
+checklist, and `docs/0.3.0-plan.md` for the architecture history.
+
 The 0.2.0 bootstrap archives are chroot build environments, not installable
 OS images. Binutils 2.47 is not hardened for untrusted object files. Release
 artifacts use the BidonaOS release key published at

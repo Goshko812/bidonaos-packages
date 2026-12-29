@@ -9,3 +9,15 @@ cmake -S . -B build \
     -DBUILD_TESTING=OFF
 cmake --build build
 DESTDIR="$1" cmake --install build
+
+# kscreenlocker authenticates against the PAM service "kde". Without this
+# file PAM falls back to /etc/pam.d/other, which denies every unlock attempt.
+install -d "$1/etc/pam.d"
+cat > "$1/etc/pam.d/kde" <<'PAM'
+#%PAM-1.0
+auth       required     pam_unix.so
+account    required     pam_unix.so
+password   required     pam_unix.so
+session    required     pam_unix.so
+PAM
+chmod 0644 "$1/etc/pam.d/kde"

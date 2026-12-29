@@ -1,0 +1,6 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+# pam_unix uses unix_chkpwd for non-root password verification, including
+# screen lockers and other unprivileged PAM clients.
+chmod u+s /usr/bin/unix_chkpwd

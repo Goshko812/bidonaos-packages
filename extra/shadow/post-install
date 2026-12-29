@@ -1,0 +1,13 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+for bin in \
+    /usr/bin/chage \
+    /usr/bin/chfn \
+    /usr/bin/chsh \
+    /usr/bin/gpasswd \
+    /usr/bin/newgrp \
+    /usr/bin/passwd
+do
+    [ -e "$bin" ] && chmod u+s "$bin"
+done

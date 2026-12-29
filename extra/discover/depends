@@ -3,6 +3,7 @@ attica
 discount
 gcc
 glib
+flatpak
 glibc
 kcmutils
 kconfig

@@ -1,2 +1,3 @@
 https://mirrors.edge.kernel.org/pub/linux/kernel/firmware/linux-firmware-VERSION.tar.xz
+files/firmware.list
 nostrip

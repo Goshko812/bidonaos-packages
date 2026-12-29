@@ -1,10 +1,21 @@
 linux-firmware
 ________________________________________________________________________________
 
-Firmware files from the upstream kernel.org linux-firmware repository snapshot
-20261124. Includes firmware for common Intel, AMD, NVIDIA, Realtek, Broadcom,
-MediaTek, Qualcomm, and other wired, wireless, GPU, audio, and Bluetooth
-hardware supported by the BidonaOS kernel.
+Curated firmware files from the upstream kernel.org linux-firmware snapshot
+20261124. The recipe ships only firmware requested by the modules of the
+BidonaOS kernel (determined by `modinfo -F firmware`), plus AMD CPU microcode
+and license/provenance files. Regenerate `files/firmware.list` after a kernel
+update with:
+
+    scripts/gen-firmware-list.py \
+        --modules /path/to/lib/modules/<kernel-version> \
+        --firmware /path/to/extracted/linux-firmware \
+        --output core/linux-firmware/files/firmware.list
+
+This keeps GPU, Wi-Fi, Bluetooth, audio, camera, Ethernet, and server NIC
+firmware for supported drivers while avoiding multi-hundred-megabyte blobs
+for hardware the kernel does not drive. The resulting package is about
+170 MiB compressed instead of ~557 MiB for the full upstream snapshot.
 
 Upstream: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 

@@ -78,7 +78,7 @@ The ISO builder keeps the live root as a zstd-compressed initramfs by default
 (`BIDONA_ISO_ZSTD_LEVEL`, default 19). A squashfs live root with a tiny overlay
 initramfs is available with `--live-format squashfs` (requires `mksquashfs`
 from the `squashfs-tools` recipe on the build host); it is still useful for
-low-RAM environments, though the firmware-heavy seed currently compresses
+low-RAM environments, though the curated-firmware seed currently compresses
 better as a zstd stream.
 
 For physical-hardware preparation (backups, firmware settings, and the

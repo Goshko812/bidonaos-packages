@@ -1,34 +1,31 @@
 #!/bin/sh -e
 
+firmware_list=firmware.list
+[ -f "$firmware_list" ] || {
+    echo "missing $firmware_list (generated from the kernel modules)" >&2
+    exit 1
+}
+
 mkdir -p "$1/usr/lib/firmware" "$1/usr/share/licenses/linux-firmware"
-cp -a . "$1/usr/lib/firmware/"
+
+# Ship only the firmware requested by the shipped kernel's modules. The
+# explicit file list keeps the package focused (roughly a quarter of the
+# upstream tree) while preserving symlinks and the upstream directory layout.
+tar -cf - -T "$firmware_list" | tar -xf - -C "$1/usr/lib/firmware"
 
 # Keep the provenance and license notices in the standard license directory;
-# WHENCE is large but is the authoritative per-file license/version record.
+# WHENCE is the authoritative per-file license/version record.
 cp -f WHENCE COPYRIGHT "$1/usr/share/licenses/linux-firmware/" 2>/dev/null || :
 cp -a LICENSES "$1/usr/share/licenses/linux-firmware/" 2>/dev/null || :
+rm -rf "$1/usr/lib/firmware/LICENSES" "$1/usr/lib/firmware/WHENCE"
 
 # Current linux-firmware keeps Intel Wi-Fi blobs under intel/iwlwifi, while
 # the BidonaOS 6.18 kernel and other older drivers request the legacy
 # top-level iwlwifi-* names. Keep compatibility symlinks at the firmware root.
 if [ -d "$1/usr/lib/firmware/intel/iwlwifi" ]; then
     for firmware in "$1/usr/lib/firmware/intel/iwlwifi"/iwlwifi-*; do
-        [ -f "$firmware" ] || continue
+        [ -e "$firmware" ] || [ -L "$firmware" ] || continue
         name=${firmware##*/}
-        ln -s "intel/iwlwifi/$name" "$1/usr/lib/firmware/$name"
+        ln -sfn "intel/iwlwifi/$name" "$1/usr/lib/firmware/$name"
     done
 fi
-
-# Remove source-tree-only documentation and metadata from the firmware path.
-# Qualcomm qcom and NXP dpaa2 firmware targets ARM/embedded SoCs, not the
-# x86_64 BidonaOS kernel ABI. Keep all x86-relevant GPU, Wi-Fi, Bluetooth,
-# audio, camera, Ethernet, and server NIC firmware.
-rm -rf "$1/usr/lib/firmware/LICENSES" \
-       "$1/usr/lib/firmware/.git" \
-       "$1/usr/lib/firmware/WHENCE" \
-       "$1/usr/lib/firmware/nostrip" \
-       "$1/usr/lib/firmware/qcom" \
-       "$1/usr/lib/firmware/dpaa2" \
-       "$1/usr/lib/firmware/netronome" \
-       "$1/usr/lib/firmware/mrvl" \
-       "$1/usr/lib/firmware/qed"

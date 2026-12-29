@@ -1,0 +1,6 @@
+squashfs-tools
+________________________________________________________________________________
+
+Native BidonaOS source recipe for squashfs-tools 4.7.5 (mksquashfs and
+unsquashfs). Used by the ISO builder to produce a compact squashfs live root;
+not required at runtime on installed systems.

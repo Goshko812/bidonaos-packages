@@ -1,0 +1,10 @@
+#!/bin/sh -e
+make -C squashfs-tools \
+    GZIP_SUPPORT=1 \
+    XZ_SUPPORT=1 \
+    ZSTD_SUPPORT=1 \
+    LZ4_SUPPORT=0 \
+    LZO_SUPPORT=0
+install -d "$1/usr/bin"
+install -m 0755 squashfs-tools/mksquashfs "$1/usr/bin/mksquashfs"
+install -m 0755 squashfs-tools/unsquashfs "$1/usr/bin/unsquashfs"

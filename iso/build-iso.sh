@@ -17,6 +17,10 @@ WORKDIR=""
 KEEP_WORK=0
 LABEL="BIDONAOS030"
 ZSTD_LEVEL=${BIDONA_ISO_ZSTD_LEVEL:-19}
+MKSQUASHFS=${BIDONA_MKSQUASHFS:-mksquashfs}
+SQUASHFS_COMP=${BIDONA_SQUASHFS_COMP:-zstd}
+SQUASHFS_LEVEL=${BIDONA_SQUASHFS_LEVEL:-}
+LIVE_FORMAT=${BIDONA_LIVE_FORMAT:-initramfs}
 BINARY_REPO=""
 BINARY_REPO_URL=""
 
@@ -31,6 +35,7 @@ Options:
   --repo DIR         BidonaOS recipe repository (default: $REPO_ROOT)
   --binary-repo DIR  optional local binary package repository to embed in the ISO
   --binary-repo-url URL  optional HTTP(S) binary package repository base URL
+  --live-format FMT  live root format: initramfs (default) or squashfs
   --keep-work        do not remove the build directory on success/failure
   -h, --help         show this help
 EOF
@@ -63,12 +68,26 @@ if [ ! -d "$REPO_ROOT/core" ] || [ ! -d "$REPO_ROOT/extra" ] || [ ! -d "$REPO_RO
     exit 1
 fi
 
+case $LIVE_FORMAT in
+    squashfs|initramfs) ;;
+    *) printf 'Invalid live format: %s (expected squashfs or initramfs)\n' "$LIVE_FORMAT" >&2; exit 1 ;;
+esac
+
 for cmd in tar zstd mkisofs python3; do
     command -v "$cmd" >/dev/null 2>&1 || {
         printf 'Required host command not found: %s\n' "$cmd" >&2
         exit 1
     }
 done
+if [ "$LIVE_FORMAT" = squashfs ]; then
+    case $MKSQUASHFS in
+        */*) [ -x "$MKSQUASHFS" ] || { printf 'mksquashfs not executable: %s\n' "$MKSQUASHFS" >&2; exit 1; } ;;
+        *) command -v "$MKSQUASHFS" >/dev/null 2>&1 || {
+               printf 'Required host command not found: %s (install squashfs-tools)\n' "$MKSQUASHFS" >&2
+               exit 1
+           } ;;
+    esac
+fi
 
 if [ -z "$WORKDIR" ]; then
     WORKDIR="$OUTPUT_DIR/.iso-build.$$"
@@ -268,17 +287,66 @@ cp -f "$WORKDIR/grub-live.cfg" "$ISO_TREE/boot/grub/grub.cfg"
 cp -f "$WORKDIR/eltorito.img" "$ISO_TREE/boot/grub/i386-pc/eltorito.img"
 python3 "$ISO_DIR/mkfat.py" "$ISO_TREE/boot/efi.img" "$WORKDIR/BOOTX64.EFI" EFI/BOOT/BOOTX64.EFI
 
-log "Building initramfs (live root)"
-# Synthetic console/null nodes are needed because /dev is an empty mountpoint
-# in the live tree. Kernel unpacks this archive into tmpfs and runs /init.
-python3 "$ISO_DIR/mkcpio.py" "$LIVE_ROOT" \
-    --output "$WORKDIR/initramfs.cpio" \
-    --add-char-dev console:5:1 \
-    --add-char-dev null:1:3 \
-    --add-char-dev tty:5:0
-zstd -q -T0 "-$ZSTD_LEVEL" -c "$WORKDIR/initramfs.cpio" > "$ISO_TREE/boot/initrd.img"
-rm -f "$WORKDIR/initramfs.cpio"
-cp -f "$ISO_TREE/boot/initrd.img" "$WORKDIR/initrd.img"
+if [ "$LIVE_FORMAT" = squashfs ]; then
+    log "Building squashfs live root"
+    SQUASHFS_IMG="$WORKDIR/root.squashfs"
+    rm -f "$SQUASHFS_IMG"
+    # shellcheck disable=SC2046
+    set -- "$MKSQUASHFS" "$LIVE_ROOT" "$SQUASHFS_IMG" \
+        -noappend -no-progress -b 1M -comp "$SQUASHFS_COMP" \
+        -processors "$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)"
+    case $SQUASHFS_COMP in
+        zstd) set -- "$@" -Xcompression-level "${SQUASHFS_LEVEL:-19}" ;;
+        gzip) set -- "$@" -Xcompression-level "${SQUASHFS_LEVEL:-9}" ;;
+    esac
+    "$@"
+
+    log "Building squashfs initramfs"
+    INITRD_ROOT="$WORKDIR/initrd-root"
+    rm -rf "$INITRD_ROOT"
+    mkdir -p "$INITRD_ROOT/bin" "$INITRD_ROOT/dev" "$INITRD_ROOT/proc" \
+        "$INITRD_ROOT/sys" "$INITRD_ROOT/modules"
+    BUSYBOX="$LIVE_ROOT/usr/bin/busybox"
+    [ -x "$BUSYBOX" ] || BUSYBOX="$LIVE_ROOT/bin/busybox"
+    [ -x "$BUSYBOX" ] || { echo "Live root lacks a static /usr/bin/busybox" >&2; exit 1; }
+    cp "$BUSYBOX" "$INITRD_ROOT/bin/busybox"
+    chmod 0755 "$INITRD_ROOT/bin/busybox"
+    for mod in squashfs overlay; do
+        modfile=$(find "$LIVE_ROOT/usr/lib/modules/$KERNEL_VERSION" \
+            "$LIVE_ROOT/lib/modules/$KERNEL_VERSION" -maxdepth 6 -type f \
+            -name "$mod.ko" 2>/dev/null | head -n 1 || :)
+        if [ -n "$modfile" ]; then
+            cp "$modfile" "$INITRD_ROOT/modules/$mod.ko"
+        fi
+    done
+    cp "$ISO_DIR/live-init-squashfs.sh" "$INITRD_ROOT/init"
+    chmod 0755 "$INITRD_ROOT/init"
+    ln "$SQUASHFS_IMG" "$INITRD_ROOT/root.squashfs" 2>/dev/null || \
+        cp "$SQUASHFS_IMG" "$INITRD_ROOT/root.squashfs"
+    python3 "$ISO_DIR/mkcpio.py" "$INITRD_ROOT" \
+        --output "$WORKDIR/initramfs.cpio" \
+        --add-char-dev console:5:1 \
+        --add-char-dev null:1:3 \
+        --add-char-dev tty:5:0
+    rm -f "$INITRD_ROOT/root.squashfs"
+    # The squashfs image is already compressed, so the outer initramfs cpio
+    # can remain uncompressed (supported by the kernel initramfs loader).
+    cp -f "$WORKDIR/initramfs.cpio" "$ISO_TREE/boot/initrd.img"
+    rm -f "$WORKDIR/initramfs.cpio"
+    cp -f "$ISO_TREE/boot/initrd.img" "$WORKDIR/initrd.img"
+else
+    log "Building initramfs (live root)"
+    # Synthetic console/null nodes are needed because /dev is an empty mountpoint
+    # in the live tree. Kernel unpacks this archive into tmpfs and runs /init.
+    python3 "$ISO_DIR/mkcpio.py" "$LIVE_ROOT" \
+        --output "$WORKDIR/initramfs.cpio" \
+        --add-char-dev console:5:1 \
+        --add-char-dev null:1:3 \
+        --add-char-dev tty:5:0
+    zstd -q -T0 "-$ZSTD_LEVEL" -c "$WORKDIR/initramfs.cpio" > "$ISO_TREE/boot/initrd.img"
+    rm -f "$WORKDIR/initramfs.cpio"
+    cp -f "$ISO_TREE/boot/initrd.img" "$WORKDIR/initrd.img"
+fi
 
 log "Creating hybrid BIOS/UEFI ISO"
 # Remove the staging mountpoint copies; the ISO tree carries only boot files.

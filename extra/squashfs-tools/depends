@@ -1,0 +1,6 @@
+glibc
+xz
+zlib
+zstd
+gcc make
+make make

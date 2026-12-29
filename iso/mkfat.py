@@ -13,11 +13,9 @@ import sys
 from pathlib import Path
 
 SECTOR = 512
-SPC = 4
 RESERVED = 1
 FATS = 2
 ROOT_ENTRIES = 512
-TOTAL_SECTORS = 131072  # 64 MiB
 ATTR_DIR = 0x10
 ATTR_ARCHIVE = 0x20
 ATTR_VOLUME = 0x08
@@ -58,22 +56,33 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("only up to three path components are supported")
 
     root_dir_sectors = (ROOT_ENTRIES * 32 + SECTOR - 1) // SECTOR
-    fat_sectors = 1
+    # Pick the smallest FAT16-compatible layout that holds the payload and
+    # directory hierarchy. FAT16 requires at least 4085 clusters; using one
+    # sector per cluster keeps the minimum image around 2 MiB instead of the
+    # historical fixed 64 MiB.
+    directory_count = max(0, len(target_parts) - 1)
+    spc = 1
     while True:
-        data_sectors = TOTAL_SECTORS - RESERVED - FATS * fat_sectors - root_dir_sectors
-        clusters = data_sectors // SPC
-        need_fat = ((clusters + 2) * 2 + SECTOR - 1) // SECTOR
-        if need_fat == fat_sectors:
-            break
-        fat_sectors = need_fat
+        cluster_bytes = spc * SECTOR
+        payload_clusters = (len(payload) + cluster_bytes - 1) // cluster_bytes
+        needed_clusters = payload_clusters + directory_count
+        clusters = max(4085, needed_clusters)
+        if clusters > 65524:
+            if spc >= 128:
+                raise SystemExit("EFI payload too large for FAT16 layout")
+            spc *= 2
+            continue
+        fat_sectors = ((clusters + 2) * 2 + SECTOR - 1) // SECTOR
         if fat_sectors > 255:
-            raise SystemExit("image too large for FAT16 layout")
-    if not (4085 <= clusters <= 65524):
-        raise SystemExit(f"cluster count {clusters} is outside FAT16 range")
+            if spc >= 128:
+                raise SystemExit("image too large for FAT16 layout")
+            spc *= 2
+            continue
+        total_sectors = RESERVED + FATS * fat_sectors + root_dir_sectors + clusters * spc
+        break
 
     # Allocate clusters sequentially for directories and the payload file.
     next_cluster = 2
-    cluster_bytes = SPC * SECTOR
 
     # Build the directory hierarchy from the bottom up, allocating clusters.
     # Each node: {"name", "dirs": {}, "files": [(name, bytes)]}
@@ -158,10 +167,10 @@ def main(argv: list[str] | None = None) -> int:
     image[0:3] = b"\xeb\x3c\x90"
     image[3:11] = b"BIDONAOS"
     struct.pack_into("<HBHBHHBHHHII", image, 11,
-                     SECTOR, SPC, RESERVED, FATS, ROOT_ENTRIES,
-                     TOTAL_SECTORS if TOTAL_SECTORS < 65536 else 0,
+                     SECTOR, spc, RESERVED, FATS, ROOT_ENTRIES,
+                     total_sectors if total_sectors < 65536 else 0,
                      0xF8, fat_sectors, 63, 255, 0,
-                     TOTAL_SECTORS if TOTAL_SECTORS >= 65536 else 0)
+                     total_sectors if total_sectors >= 65536 else 0)
     # Extended BIOS Parameter Block at offset 36.
     struct.pack_into("<BBBI11s8s", image, 36,
                      0x80, 0, 0x29, 0x03002026, b"BIDONAOS030", b"FAT16   ")
@@ -176,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("wb") as out:
-        out.truncate(TOTAL_SECTORS * SECTOR)
+        out.truncate(total_sectors * SECTOR)
         out.write(image)
         for i in range(FATS):
             out.seek((RESERVED + i * fat_sectors) * SECTOR)

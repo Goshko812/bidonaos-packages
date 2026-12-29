@@ -18,7 +18,10 @@ import secrets
 import shlex
 import shutil
 import subprocess
+import tempfile
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
@@ -33,6 +36,7 @@ TARGET_PRESETS = "var/lib/bidonaos/presets"
 TARGET_STATE = "var/lib/bidonaos/install-state.json"
 TARGET_INFO = "etc/bidonaos/install.json"
 TARGET_BUILD_CACHE = "var/cache/bidonaos-builder"
+TARGET_BINARY_LOG = "var/lib/bidonaos/binary-packages.list"
 
 # GPT partition type GUIDs.
 GPT_BIOS_BOOT = "21686148-6449-6E6F-744E-656564454649"
@@ -93,6 +97,7 @@ class Config:
     preset: str = "plasma"
     parallel_jobs: int = 4
     source_mirror: str = ""
+    binary_repo: str = ""
     # Filled by partition_disk().
     bios_part: str = ""
     esp_part: str = ""
@@ -646,21 +651,351 @@ def installed_version(target: Path, package: str) -> str:
     return read_version(target / "var" / "db" / "bidonov" / "installed" / package / "version")
 
 
-def target_packages_to_build(cfg: Config, logger: ServiceLog | None = None) -> list[str]:
+def _target_packages_to_build(
+    cfg: Config,
+    target: Path,
+    repo_root: Path,
+    logger: ServiceLog | None = None,
+) -> list[str]:
     packages = parse_preset(cfg.preset)
     missing: list[str] = []
     for package in packages:
-        recipe = find_recipe(package)
+        recipe = find_recipe(package, repo_root)
         if not recipe:
             raise InstallerError(f"Recipe for preset package '{package}' is missing from the ISO snapshot.")
         want = read_version(recipe / "version")
-        have = installed_version(TARGET, package)
+        have = installed_version(target, package)
         if want and have == want:
             if logger:
                 logger(f"Already installed: {package} {have}")
             continue
         missing.append(package)
     return missing
+
+
+def target_packages_to_build(cfg: Config, logger: ServiceLog | None = None) -> list[str]:
+    return _target_packages_to_build(cfg, TARGET, TARGET / TARGET_REPO, logger)
+
+
+def parse_depends_text(text: str) -> list[tuple[str, bool]]:
+    """Parse a bidonov `depends` file into (package, is_build_only) pairs."""
+    deps: list[tuple[str, bool]] = []
+    for raw in text.splitlines():
+        fields = raw.split("#", 1)[0].split()
+        if not fields:
+            continue
+        build_only = len(fields) > 1 and fields[1] == "make"
+        deps.append((fields[0], build_only))
+    return deps
+
+
+def _default_binary_repo_value() -> str:
+    cfg_file = LIVE_MEDIA / "binary-repo"
+    try:
+        value = cfg_file.read_text(encoding="utf-8").strip()
+        if value:
+            return value
+    except OSError:
+        pass
+    return str(LIVE_MEDIA / "packages")
+
+
+def binary_repo_location(cfg: Config | None = None) -> str:
+    cfg = cfg or Config()
+    value = (cfg.binary_repo or "").strip() or os.environ.get("BIDONA_BINARY_REPO", "").strip()
+    if not value:
+        value = _default_binary_repo_value()
+    if value.lower() in ("off", "none", "false", "0", "disabled"):
+        return ""
+    return value.rstrip("/")
+
+
+def _binary_repo_explicit(cfg: Config) -> bool:
+    if (cfg.binary_repo or "").strip() or os.environ.get("BIDONA_BINARY_REPO", "").strip():
+        return True
+    try:
+        return bool((LIVE_MEDIA / "binary-repo").read_text(encoding="utf-8").strip())
+    except OSError:
+        return False
+
+
+def binary_repo_ready(cfg: Config | None = None) -> bool:
+    """True if a configured binary repository index is present/reachable-looking."""
+    cfg = cfg or Config()
+    location = binary_repo_location(cfg)
+    if not location:
+        return False
+    index_ref, _base_ref = _binary_repo_refs(location)
+    if _is_remote_ref(index_ref):
+        return True
+    return Path(index_ref).is_file()
+
+
+def _binary_repo_refs(location: str) -> tuple[str, str]:
+    if location.endswith(".json"):
+        return location, location.rsplit("/", 1)[0]
+    return location + "/index.json", location
+
+
+def _is_remote_ref(value: str) -> bool:
+    return value.startswith("http://") or value.startswith("https://")
+
+
+def _read_ref_bytes(ref: str, timeout: int = 30) -> bytes:
+    if _is_remote_ref(ref):
+        with urllib.request.urlopen(ref, timeout=timeout) as response:
+            return response.read()
+    return Path(ref).read_bytes()
+
+
+def _fetch_ref_file(ref: str, dest: Path, logger: ServiceLog | None = None) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".part")
+    try:
+        if _is_remote_ref(ref):
+            if logger:
+                logger(f"Downloading {ref}")
+            with urllib.request.urlopen(ref, timeout=120) as response, tmp.open("wb") as handle:
+                shutil.copyfileobj(response, handle, 1024 * 1024)
+        else:
+            source = Path(ref)
+            if not source.is_file():
+                raise InstallerError(f"Binary package file not found: {source}")
+            shutil.copyfile(source, tmp)
+        tmp.replace(dest)
+    except Exception:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _verify_binary_index_signature(
+    index_bytes: bytes,
+    sig_bytes: bytes,
+    base_ref: str,
+    logger: ServiceLog | None = None,
+) -> None:
+    gpg = shutil.which("gpg")
+    if not gpg:
+        raise InstallerError(
+            "Binary repository index has a signature but gpg is not available in the live environment."
+        )
+    key_ref = base_ref.rstrip("/") + "/release-key.asc"
+    try:
+        key_bytes = _read_ref_bytes(key_ref)
+    except Exception as exc:
+        raise InstallerError(f"Missing binary repository verification key {key_ref}: {exc}") from exc
+    with tempfile.TemporaryDirectory(prefix="bidona-gpg-") as temp_dir:
+        tmp = Path(temp_dir)
+        os.chmod(tmp, 0o700)
+        index_file = tmp / "index.json"
+        sig_file = tmp / "index.json.asc"
+        key_file = tmp / "release-key.asc"
+        gnupg_home = tmp / "gnupg"
+        gnupg_home.mkdir(mode=0o700)
+        index_file.write_bytes(index_bytes)
+        sig_file.write_bytes(sig_bytes)
+        key_file.write_bytes(key_bytes)
+        common = [gpg, "--batch", "--quiet", "--homedir", str(gnupg_home)]
+        imported = subprocess.run(
+            [*common, "--import", str(key_file)],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True,
+        )
+        if imported.returncode != 0:
+            raise InstallerError(f"Could not import binary repository signing key: {imported.stderr.strip()}")
+        verified = subprocess.run(
+            [*common, "--verify", str(sig_file), str(index_file)],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True,
+        )
+        if verified.returncode != 0:
+            raise InstallerError(f"Binary repository signature verification failed: {verified.stderr.strip()}")
+    log_line("verified binary repository index signature")
+    if logger:
+        logger("Verified binary repository index signature")
+
+
+def load_binary_repo(cfg: Config, logger: ServiceLog | None = None) -> tuple[dict, str] | None:
+    """Load an optional local/HTTP binary package repository index.
+
+    The location can be a directory containing index.json, a direct path/URL to
+    index.json, an HTTP(S) base URL, or empty for the default /live/packages.
+    Returns (index, base_ref) where base_ref is the directory/URL containing
+    index.json and packages/.
+    """
+    location = binary_repo_location(cfg)
+    if not location:
+        return None
+    explicit = _binary_repo_explicit(cfg)
+    index_ref, base_ref = _binary_repo_refs(location)
+    try:
+        raw = _read_ref_bytes(index_ref)
+    except Exception as exc:
+        if explicit:
+            raise InstallerError(f"Could not read binary repository index {index_ref}: {exc}") from exc
+        return None
+    sig_ref = index_ref + ".asc"
+    try:
+        sig_bytes = _read_ref_bytes(sig_ref)
+    except Exception:
+        sig_bytes = None
+    if sig_bytes is not None:
+        _verify_binary_index_signature(raw, sig_bytes, base_ref, logger)
+    try:
+        index = json.loads(raw.decode("utf-8"))
+    except Exception as exc:
+        raise InstallerError(f"Invalid binary repository index {index_ref}: {exc}") from exc
+    if not isinstance(index, dict) or index.get("format") != 1 or not isinstance(index.get("packages"), dict):
+        raise InstallerError(f"Unsupported binary repository index format in {index_ref}")
+    if logger:
+        logger(f"Loaded binary package repository: {base_ref} ({len(index['packages'])} packages)")
+    return index, base_ref
+
+
+def find_binary_entry(index: dict, package: str, version: str) -> dict | None:
+    entries = index.get("packages", {}).get(package)
+    if isinstance(entries, dict):
+        entries = [entries]
+    if not isinstance(entries, list):
+        return None
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        if version and entry.get("version") != version:
+            continue
+        if isinstance(entry.get("file"), str) and isinstance(entry.get("sha256"), str):
+            return entry
+    return None
+
+
+@dataclasses.dataclass
+class BinaryPlan:
+    packages: list[tuple[str, dict]] = dataclasses.field(default_factory=list)
+    top_level: list[str] = dataclasses.field(default_factory=list)
+    source_fallback: list[str] = dataclasses.field(default_factory=list)
+
+
+def plan_binary_install(
+    cfg: Config,
+    index: dict,
+    *,
+    repo_root: Path | None = None,
+    target: Path | None = None,
+    logger: ServiceLog | None = None,
+) -> BinaryPlan:
+    """Compute an ordered binary install plan, falling back per top-level package."""
+    target = target or TARGET
+    repo_root = repo_root or (target / TARGET_REPO)
+    plan = BinaryPlan()
+    planned: set[str] = set()
+
+    def installed_now(package: str) -> str:
+        return installed_version(target, package)
+
+    def resolve(package: str, want_version: str, stack: list[str]) -> bool:
+        if want_version and installed_now(package) == want_version:
+            return True
+        if package in stack:
+            return False
+        entry = find_binary_entry(index, package, want_version)
+        if not entry:
+            return False
+        depends_text = "\n".join(str(line) for line in entry.get("depends", []) or [])
+        for dep, build_only in parse_depends_text(depends_text):
+            if build_only:
+                continue
+            dep_recipe = find_recipe(dep, repo_root)
+            dep_version = read_version(dep_recipe / "version") if dep_recipe else ""
+            if dep_version:
+                if not resolve(dep, dep_version, stack + [package]):
+                    return False
+            elif not (target / "var/db/bidonov/installed" / dep / "version").is_file():
+                return False
+        if package not in planned:
+            planned.add(package)
+            plan.packages.append((package, entry))
+        return True
+
+    for package in _target_packages_to_build(cfg, target, repo_root, logger):
+        recipe = find_recipe(package, repo_root)
+        want = read_version(recipe / "version") if recipe else ""
+        if resolve(package, want, []):
+            plan.top_level.append(package)
+        else:
+            plan.source_fallback.append(package)
+    return plan
+
+
+def _binary_asset_ref(base_ref: str, filename: str) -> str:
+    return base_ref.rstrip("/") + "/packages/" + filename
+
+
+def install_binary_plan(
+    cfg: Config,
+    plan: BinaryPlan,
+    base_ref: str,
+    logger: ServiceLog | None = None,
+    progress: Callable[[str, int, int], None] | None = None,
+) -> list[tuple[str, str, str, str]]:
+    """Install all packages in a BinaryPlan via checksum-verified tarballs."""
+    if not plan.packages:
+        return []
+    target_bin = TARGET / TARGET_BUILD_CACHE / "binary"
+    target_bin.mkdir(parents=True, exist_ok=True)
+    chroot_bin = Path("/") / TARGET_BUILD_CACHE / "binary"
+    installed: list[tuple[str, str, str, str]] = []
+    total = len(plan.packages)
+    for position, (package, entry) in enumerate(plan.packages, 1):
+        version = str(entry.get("version", ""))
+        filename = str(entry.get("file", ""))
+        expected_sha = str(entry.get("sha256", ""))
+        if not filename or "/" in filename or "\\" in filename or not filename.endswith(".tar.zst"):
+            raise InstallerError(f"Invalid binary package file name for {package}: {filename!r}")
+        if not expected_sha:
+            raise InstallerError(f"Missing checksum for binary package {package}")
+        if installed_version(TARGET, package) == version:
+            continue
+        if progress:
+            progress(package, position, total)
+        if logger:
+            logger(f"Installing prebuilt package ({position}/{total}): {package} {version}")
+        local_file = target_bin / filename
+        if not local_file.is_file() or _sha256_file(local_file) != expected_sha:
+            _fetch_ref_file(_binary_asset_ref(base_ref, filename), local_file, logger)
+            actual_sha = _sha256_file(local_file)
+            if actual_sha != expected_sha:
+                try:
+                    local_file.unlink()
+                except OSError:
+                    pass
+                raise InstallerError(f"Checksum mismatch for binary package {package}: {filename}")
+        rc = chroot_shell(
+            cfg,
+            "BIDONOV_PROMPT=0 bidonov install "
+            + shlex.quote(str(chroot_bin / filename)),
+            logger,
+        )
+        if rc != 0:
+            raise InstallerError(f"Failed to install prebuilt package {package} (exit status {rc}).")
+        installed.append((package, version, filename, expected_sha))
+        log_line(f"binary install: {package} {version} {filename} {expected_sha}")
+    if installed:
+        activate_alternatives(cfg, logger)
+        audit = TARGET / TARGET_BINARY_LOG
+        audit.parent.mkdir(parents=True, exist_ok=True)
+        with audit.open("a", encoding="utf-8") as handle:
+            for package, version, filename, sha in installed:
+                handle.write(f"{package}\t{version}\t{filename}\t{sha}\n")
+    return installed
 
 
 def free_bytes(path: Path) -> int:
@@ -1182,7 +1517,7 @@ def build_preset(
     logger: ServiceLog | None = None,
     progress: Callable[[str, int, int], None] | None = None,
 ) -> None:
-    """Compile and install every selected preset package not already present."""
+    """Install every selected preset package from binary repo or source."""
     if not targets_mounted():
         raise InstallerError("Target filesystem is not mounted.")
     packages = target_packages_to_build(cfg, logger)
@@ -1198,22 +1533,53 @@ def build_preset(
             f"{human_size(available)} available, need at least {human_size(needed)}."
         )
     mount_chroot(logger)
-    # Activate already-installed GNU tools before building anything.
+    # Activate already-installed GNU tools before installing/building anything.
     activate_alternatives(cfg, logger)
     env = _prepare_build_env(cfg)
     total = len(packages)
-    for index, package in enumerate(packages, 1):
+    binary_top_level: set[str] = set()
+    binary_repo = None
+    try:
+        binary_repo = load_binary_repo(cfg, logger)
+    except InstallerError as exc:
+        log_line(f"warning: binary repository disabled: {exc}")
+        if logger:
+            logger(f"warning: binary repository disabled: {exc}")
+    if binary_repo is not None:
+        index, base_ref = binary_repo
+        try:
+            plan = plan_binary_install(cfg, index, logger=logger)
+            if plan.packages:
+                if logger:
+                    logger(
+                        f"Binary repository covers {len(plan.top_level)} top-level package(s) "
+                        f"({len(plan.packages)} total packages)."
+                    )
+                install_binary_plan(cfg, plan, base_ref, logger=logger, progress=progress)
+                binary_top_level.update(plan.top_level)
+            if plan.source_fallback and logger:
+                preview = ", ".join(plan.source_fallback[:8])
+                suffix = "..." if len(plan.source_fallback) > 8 else ""
+                logger(f"Packages not available prebuilt; will compile from source: {preview}{suffix}")
+        except InstallerError as exc:
+            log_line(f"warning: binary package installation failed; continuing with source builds: {exc}")
+            if logger:
+                logger(f"warning: binary package installation failed; continuing with source builds: {exc}")
+    for index_num, package in enumerate(packages, 1):
         # An earlier package in this run may have pulled this top-level package
         # in as a dependency, or a resumed run may already have built it.
         recipe = find_recipe(package)
         if recipe and installed_version(TARGET, package) == read_version(recipe / "version"):
             if logger:
-                logger(f"Already installed after dependency resolution: {package}")
+                if package in binary_top_level:
+                    logger(f"Installed from binary repository: {package}")
+                else:
+                    logger(f"Already installed after dependency resolution: {package}")
             continue
         if progress:
-            progress(package, index, total)
+            progress(package, index_num, total)
         if logger:
-            logger(f"Building package {index}/{total}: {package}")
+            logger(f"Building package {index_num}/{total}: {package}")
         # Use a single explicit package per invocation. This gives the UI a
         # clean progress boundary and lets an interrupted build resume because
         # already-installed dependencies are skipped by bidonov.
@@ -1240,7 +1606,7 @@ def build_preset(
     if progress:
         progress("done", total, total)
     if logger:
-        logger("Selected preset compiled and installed successfully.")
+        logger("Selected preset installation completed successfully.")
 
 
 def cleanup_build_cache(logger: ServiceLog | None = None) -> None:
@@ -1365,6 +1731,18 @@ def install_bootloader(cfg: Config, logger: ServiceLog | None = None) -> None:
 
 def write_install_metadata(cfg: Config, status: str = "complete") -> None:
     packages = parse_preset(cfg.preset)
+    binary_packages: list[dict[str, str]] = []
+    binary_log = TARGET / TARGET_BINARY_LOG
+    if binary_log.is_file():
+        for line in binary_log.read_text(encoding="utf-8", errors="replace").splitlines():
+            fields = line.split("\t")
+            if len(fields) >= 4:
+                binary_packages.append({
+                    "name": fields[0],
+                    "version": fields[1],
+                    "file": fields[2],
+                    "sha256": fields[3],
+                })
     info = {
         "version": "0.3.0",
         "status": status,
@@ -1372,6 +1750,7 @@ def write_install_metadata(cfg: Config, status: str = "complete") -> None:
         "config": cfg.public_dict(),
         "preset": cfg.preset,
         "preset_packages": packages,
+        "binary_packages": binary_packages,
         "recipe_snapshot": "/" + TARGET_REPO,
         "recipe_hashes": fingerprint_sources(TARGET / TARGET_REPO, packages),
     }

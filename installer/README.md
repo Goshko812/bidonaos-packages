@@ -8,9 +8,9 @@ e2fsprogs, dosfstools, GRUB, efibootmgr, and bidonov.
 ## Files
 
 - `bidona-installer`: launcher copied to `/usr/bin/bidona-installer`.
-- `bidona_installer/core.py`: disk, account, package-build, bootloader, and
-  metadata operations. Destructive operations are separated from the UI so
-  they can be tested without a terminal.
+- `bidona_installer/core.py`: disk, account, binary-repository/source package
+  installation, bootloader, and metadata operations. Destructive operations are
+  separated from the UI so they can be tested without a terminal.
 - `bidona_installer/tui.py`: curses menus, input dialogs, password prompts,
   background task/log viewer, error/retry flow, and shell escape.
 - `tests/test_backend.py`: unit tests for partition geometry, preset
@@ -48,6 +48,31 @@ e2fsprogs, dosfstools, GRUB, efibootmgr, and bidonov.
      i386-pc for BIOS) and write `/boot/grub/grub.cfg`;
    - remove the build cache and write `/etc/bidonaos/install.json` with the
      preset, target layout, and recipe file hashes.
+
+## Binary package repositories
+
+A binary repository lets the installer skip compiling official presets while
+keeping the native source recipes canonical. Build one from cached `.tar.zst`
+packages with:
+
+```sh
+python3 scripts/build-binary-repo.py \
+  --cache /path/to/bidonov/bin \
+  --output /path/to/binary-repo \
+  --preset plasma \
+  --sign-key <gpg-key-id>
+```
+
+The output contains `index.json`, `packages/*.tar.zst`, per-file SHA-256
+digests, and `index.json.asc` when signed. Embed a local repository with
+`iso/build-iso.sh --binary-repo DIR` (or pass it through
+`scripts/build-release-iso.sh`), or point an installer at a hosted one with
+`--binary-repo-url https://example/bidonaos/packages` or
+`BIDONA_BINARY_REPO=https://...`. If `index.json.asc` is present, the installer
+requires `gpg`, imports the repository's `release-key.asc`, and verifies the
+signature before using any package. Packages missing from the repository fall
+back to source builds, and binary-installed packages are recorded in
+`/var/lib/bidonaos/binary-packages.list` and `install.json`.
 
 For physical-hardware preparation (backups, firmware settings, and the
 ThinkPad T440s support notes), see `../docs/bare-metal-preflight.md`.

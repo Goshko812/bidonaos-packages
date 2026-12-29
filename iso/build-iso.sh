@@ -16,6 +16,9 @@ SEED_ROOT=""
 WORKDIR=""
 KEEP_WORK=0
 LABEL="BIDONAOS030"
+ZSTD_LEVEL=${BIDONA_ISO_ZSTD_LEVEL:-19}
+BINARY_REPO=""
+BINARY_REPO_URL=""
 
 usage() {
     cat >&2 <<EOF
@@ -26,6 +29,8 @@ Options:
   --output FILE      output ISO path
   --workdir DIR      build directory (default: <output dir>/.iso-build.$$)
   --repo DIR         BidonaOS recipe repository (default: $REPO_ROOT)
+  --binary-repo DIR  optional local binary package repository to embed in the ISO
+  --binary-repo-url URL  optional HTTP(S) binary package repository base URL
   --keep-work        do not remove the build directory on success/failure
   -h, --help         show this help
 EOF
@@ -206,6 +211,22 @@ for entry in core extra wayland presets LICENSE; do
         -cf - "$entry" | tar -C "$LIVE_ROOT/live/repo" -xf -
 done
 cp -a "$REPO_ROOT/presets/." "$LIVE_ROOT/live/presets/"
+if [ -n "$BINARY_REPO_URL" ]; then
+    case $BINARY_REPO_URL in
+        http://*|https://*) ;;
+        *) printf 'Invalid binary repository URL: %s\n' "$BINARY_REPO_URL" >&2; exit 1 ;;
+    esac
+    printf '%s\n' "$BINARY_REPO_URL" > "$LIVE_ROOT/live/binary-repo"
+fi
+if [ -n "$BINARY_REPO" ]; then
+    [ -f "$BINARY_REPO/index.json" ] || {
+        printf 'Binary repository lacks index.json: %s\n' "$BINARY_REPO" >&2
+        exit 1
+    }
+    rm -rf "$LIVE_ROOT/live/packages"
+    mkdir -p "$LIVE_ROOT/live/packages"
+    cp -a "$BINARY_REPO/." "$LIVE_ROOT/live/packages/"
+fi
 # Record the source revision for auditability (best effort).
 if command -v git >/dev/null 2>&1 && git -C "$REPO_ROOT" rev-parse HEAD >/dev/null 2>&1; then
     git -C "$REPO_ROOT" rev-parse HEAD > "$LIVE_ROOT/live/repo/REVISION"
@@ -255,7 +276,7 @@ python3 "$ISO_DIR/mkcpio.py" "$LIVE_ROOT" \
     --add-char-dev console:5:1 \
     --add-char-dev null:1:3 \
     --add-char-dev tty:5:0
-zstd -q -T0 -3 -c "$WORKDIR/initramfs.cpio" > "$ISO_TREE/boot/initrd.img"
+zstd -q -T0 "-$ZSTD_LEVEL" -c "$WORKDIR/initramfs.cpio" > "$ISO_TREE/boot/initrd.img"
 rm -f "$WORKDIR/initramfs.cpio"
 cp -f "$ISO_TREE/boot/initrd.img" "$WORKDIR/initrd.img"
 

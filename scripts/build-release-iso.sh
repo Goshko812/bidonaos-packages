@@ -14,6 +14,8 @@ JOBS=4
 SOURCE_CACHE=${XDG_CACHE_HOME:-"$HOME/.cache"}/bidonov/sources
 ISO_WORKDIR=""
 SKIP_PACKAGES=0
+BINARY_REPO=""
+BINARY_REPO_URL=""
 
 usage() {
     cat >&2 <<EOF
@@ -25,6 +27,8 @@ Usage: ${0##*/} --root ROOT --output FILE.iso [options]
   --source-cache DIR     bidonov source cache
   --jobs N               build jobs, capped at 4 (default: 4)
   --iso-workdir DIR      ISO staging directory (default: next to output)
+  --binary-repo DIR      optional local binary package repository to embed in the ISO
+  --binary-repo-url URL  optional HTTP(S) binary package repository base URL
   --skip-live-packages   do not run scripts/build-live-root.sh first
 EOF
     exit 2
@@ -38,6 +42,8 @@ while [ "$#" -gt 0 ]; do
         --source-cache) [ "$#" -ge 2 ] || usage; SOURCE_CACHE=$2; shift 2 ;;
         --jobs) [ "$#" -ge 2 ] || usage; JOBS=$2; shift 2 ;;
         --iso-workdir) [ "$#" -ge 2 ] || usage; ISO_WORKDIR=$2; shift 2 ;;
+        --binary-repo) [ "$#" -ge 2 ] || usage; BINARY_REPO=$2; shift 2 ;;
+        --binary-repo-url) [ "$#" -ge 2 ] || usage; BINARY_REPO_URL=$2; shift 2 ;;
         --skip-live-packages) SKIP_PACKAGES=1; shift ;;
         -h|--help) usage ;;
         *) printf 'Unknown argument: %s\n' "$1" >&2; usage ;;
@@ -61,6 +67,12 @@ fi
 set -- --seed-root "$ROOT" --output "$OUTPUT" --repo "$REPO_ROOT"
 if [ -n "$ISO_WORKDIR" ]; then
     set -- "$@" --workdir "$ISO_WORKDIR"
+fi
+if [ -n "$BINARY_REPO" ]; then
+    set -- "$@" --binary-repo "$BINARY_REPO"
+fi
+if [ -n "$BINARY_REPO_URL" ]; then
+    set -- "$@" --binary-repo-url "$BINARY_REPO_URL"
 fi
 printf '==> Assembling installer ISO %s\n' "$OUTPUT"
 exec "$REPO_ROOT/iso/build-iso.sh" "$@"

@@ -539,7 +539,8 @@ class InstallerApp:
                 "This program installs BidonaOS 0.3.0 onto a disk.\n\n"
                 "The live ISO is an installer environment: it contains a base glibc/systemd "
                 "seed, kernel, firmware, NetworkManager, disk tools, and the TUI installer. "
-                "The selected preset is compiled from source on the target using the pinned "
+                "Prebuilt packages from an available verified binary repository are used first; "
+                "any remaining packages are compiled from source on the target using the pinned "
                 "recipe snapshot from this image.\n\n"
                 "WARNING: partitioning erases the selected disk. Back up your data first.\n\n"
                 f"Firmware mode: {self.cfg.firmware.upper()}\n"
@@ -658,17 +659,23 @@ class InstallerApp:
                 extra.append("  (no devices reported)")
             extra.append("")
             extra.append(f"General state: {core.out(['nmcli', '-t', '-f', 'STATE', 'general', 'status'], check=False) or 'unknown'}")
+            if core.binary_repo_ready(self.cfg):
+                extra.append(f"Binary repo:   {core.binary_repo_location(self.cfg)}")
+            else:
+                extra.append("Binary repo:   none (source build)")
             items: list[tuple[str, Any]] = [
                 ("Connect to Wi-Fi…", "wifi"),
                 ("Connect wired device (DHCP)…", "wired"),
                 ("Test internet/source connectivity", "test"),
+                ("Set binary package repository (optional)…", "binary"),
                 ("Refresh network status", "refresh"),
                 ("Continue with this network setup", "continue"),
             ]
             idx = self.ui.menu(
                 "Network setup",
-                "NetworkManager manages networking. Package sources are downloaded from upstream "
-                "during installation, so a working connection is required for presets with unbuilt packages.",
+                "NetworkManager manages networking. Package sources and optional binary packages are "
+                "downloaded during installation, so a working connection is required when packages are not "
+                "already available locally or prebuilt.",
                 items,
                 extra_lines=extra,
             )
@@ -676,6 +683,21 @@ class InstallerApp:
                 return False
             action = items[idx][1]
             if action == "refresh":
+                continue
+            if action == "binary":
+                value = self.ui.input(
+                    "Binary package repository",
+                    "Path or HTTP(S) base URL of the optional prebuilt package repository. "
+                    "Leave empty for automatic /live/packages detection, or enter 'off' to disable it.",
+                    default=self.cfg.binary_repo,
+                    subtitle="Prebuilt packages are checksum-verified and used before compiling from source.",
+                )
+                if value is not None:
+                    cleaned = value.strip()
+                    if cleaned.lower() in ("", "off", "none", "disabled"):
+                        self.cfg.binary_repo = "off" if cleaned else ""
+                    else:
+                        self.cfg.binary_repo = cleaned
                 continue
             if action == "wifi":
                 ok, networks, err = self.ui.run_task(
@@ -916,6 +938,11 @@ class InstallerApp:
             f"Build jobs:      {self.cfg.parallel_jobs} (detected CPUs: {detected_cpus()})",
             f"Preset:          {self.cfg.preset} ({len(packages)} top-level packages)",
             f"Recipe snapshot: {core.REPO_SOURCE} -> /{core.TARGET_REPO}",
+            (
+                f"Binary repo:     {core.binary_repo_location(self.cfg)}"
+                if core.binary_repo_ready(self.cfg)
+                else "Binary repo:     none (source build)"
+            ),
             f"Build cache:     /{core.TARGET_BUILD_CACHE} (removed after success)",
             "",
         ]

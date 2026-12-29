@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -322,7 +324,9 @@ class MediaHelperTests(unittest.TestCase):
                 self.assertEqual(module.main(), 0)
             finally:
                 sys.argv = old_argv
-            self.assertEqual(image.stat().st_size, 131072 * 512)
+            # The EFI image must be right-sized (old format used a fixed 64 MiB).
+            self.assertGreater(image.stat().st_size, 1_000_000)
+            self.assertLess(image.stat().st_size, 8 * 1024 * 1024)
             fsck = shutil.which("fsck.fat")
             if fsck:
                 proc = subprocess.run([fsck, "-vn", str(image)], text=True,
@@ -358,6 +362,150 @@ class MediaHelperTests(unittest.TestCase):
             self.assertIn(b"dev/console", data)
             self.assertNotIn(b"proc/ignored", data)
             self.assertEqual(len(data) % 512, 0)
+
+
+class BinaryRepoTests(unittest.TestCase):
+    def test_parse_depends_text(self) -> None:
+        deps = core.parse_depends_text("# comment\nglibc\npkgconf make\n# x\n")
+        self.assertEqual(deps, [("glibc", False), ("pkgconf", True)])
+
+    def test_load_binary_repo_local_and_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "index.json").write_text(json.dumps({
+                "format": 1,
+                "packages": {"demo": [{"version": "1.0 1", "file": "demo@1.0-1.tar.zst", "sha256": "abc"}]},
+            }))
+            cfg = core.Config(binary_repo=str(repo))
+            self.assertTrue(core.binary_repo_ready(cfg))
+            loaded = core.load_binary_repo(cfg)
+            self.assertIsNotNone(loaded)
+            index, base = loaded
+            self.assertEqual(base, str(repo))
+            self.assertIsNotNone(core.find_binary_entry(index, "demo", "1.0 1"))
+            self.assertIsNone(core.find_binary_entry(index, "demo", "2.0 1"))
+            missing = core.Config(binary_repo=str(repo / "does-not-exist"))
+            self.assertFalse(core.binary_repo_ready(missing))
+            with self.assertRaises(core.InstallerError):
+                core.load_binary_repo(missing)
+
+    def test_plan_binary_install_dependency_order_and_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo_root = root / "var/lib/bidonaos/repo"
+            presets = root / "presets"
+            presets.mkdir()
+            (presets / "plasma.list").write_text("app\nfallback\n")
+            for pkg, version, deps in (
+                ("app", "1.0 1", ["lib", "gcc make"]),
+                ("fallback", "1.0 1", ["missing-dep"]),
+                ("lib", "2.0 1", ["glibc"]),
+                ("glibc", "2.44 1", []),
+            ):
+                recipe = repo_root / "extra" / pkg
+                recipe.mkdir(parents=True)
+                (recipe / "version").write_text(version + "\n")
+                if deps:
+                    (recipe / "depends").write_text("\n".join(deps) + "\n")
+            index = {
+                "format": 1,
+                "packages": {
+                    "app": [{"version": "1.0 1", "file": "app@1.0-1.tar.zst", "sha256": "a", "depends": ["lib", "gcc make"]}],
+                    "fallback": [{"version": "1.0 1", "file": "fallback@1.0-1.tar.zst", "sha256": "b", "depends": ["missing-dep"]}],
+                    "lib": [{"version": "2.0 1", "file": "lib@2.0-1.tar.zst", "sha256": "c", "depends": ["glibc"]}],
+                    "glibc": [{"version": "2.44 1", "file": "glibc@2.44-1.tar.zst", "sha256": "d", "depends": []}],
+                },
+            }
+            old_presets = core.PRESET_SOURCE
+            core.PRESET_SOURCE = presets
+            try:
+                plan = core.plan_binary_install(
+                    core.Config(preset="plasma"), index,
+                    repo_root=repo_root, target=root,
+                )
+            finally:
+                core.PRESET_SOURCE = old_presets
+            self.assertEqual([name for name, _entry in plan.packages], ["glibc", "lib", "app"])
+            self.assertEqual(plan.top_level, ["app"])
+            self.assertEqual(plan.source_fallback, ["fallback"])
+
+    def test_install_binary_plan_verifies_and_records(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            (repo / "packages").mkdir(parents=True)
+            package = repo / "packages/demo@1.0-1.tar.zst"
+            package.write_bytes(b"fake-tarball")
+            digest = hashlib.sha256(package.read_bytes()).hexdigest()
+            entry = {"version": "1.0 1", "file": "demo@1.0-1.tar.zst", "sha256": digest, "depends": []}
+            plan = core.BinaryPlan(packages=[("demo", entry)], top_level=["demo"])
+            old_target = core.TARGET
+            old_shell = core.chroot_shell
+            calls: list[str] = []
+            core.TARGET = root / "target"
+            core.TARGET.mkdir()
+            def fake_shell(_cfg, script, logger=None):
+                calls.append(script)
+                return 0
+            core.chroot_shell = fake_shell
+            try:
+                installed = core.install_binary_plan(core.Config(), plan, str(repo))
+            finally:
+                core.TARGET = old_target
+                core.chroot_shell = old_shell
+            self.assertEqual(len(installed), 1)
+            self.assertEqual(installed[0][0], "demo")
+            self.assertTrue(calls and "bidonov install" in calls[0])
+            self.assertTrue((root / "target/var/cache/bidonaos-builder/binary/demo@1.0-1.tar.zst").is_file())
+            audit = (root / "target/var/lib/bidonaos/binary-packages.list").read_text()
+            self.assertIn("demo\t1.0 1\tdemo@1.0-1.tar.zst", audit)
+
+    def test_build_binary_repo_script(self) -> None:
+        if not shutil.which("zstd"):
+            self.skipTest("zstd not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            presets = repo / "presets"
+            cache = root / "cache"
+            (repo / "core").mkdir(parents=True)
+            (repo / "wayland").mkdir()
+            presets.mkdir(parents=True)
+            cache.mkdir()
+            (presets / "test.list").write_text("app\n")
+            for pkg, version, deps in (
+                ("app", "1.0 1", "lib\ngcc make\n"),
+                ("lib", "2.0 1", ""),
+            ):
+                recipe = repo / "extra" / pkg
+                recipe.mkdir(parents=True)
+                (recipe / "version").write_text(version + "\n")
+                (recipe / "depends").write_text(deps)
+                stage = root / f"stage-{pkg}"
+                meta = stage / "var/db/bidonov/installed" / pkg
+                meta.mkdir(parents=True)
+                (meta / "version").write_text(version + "\n")
+                (meta / "depends").write_text(deps)
+                tarball = cache / f"{pkg}@{version.replace(' ', '-')}.tar.zst"
+                subprocess.run(
+                    ["tar", "--use-compress-program=zstd", "-cf", str(tarball), "-C", str(stage), "."],
+                    check=True,
+                )
+            out = root / "out"
+            proc = subprocess.run(
+                [
+                    sys.executable, str(REPO / "scripts/build-binary-repo.py"),
+                    "--cache", str(cache), "--output", str(out),
+                    "--repo", str(repo), "--preset", "test",
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            index = json.loads((out / "index.json").read_text())
+            self.assertEqual(set(index["packages"]), {"app", "lib"})
+            self.assertEqual(index["packages"]["app"][0]["depends"], ["lib", "gcc make"])
+            self.assertTrue((out / "packages/app@1.0-1.tar.zst").is_file())
+            self.assertTrue((out / "packages/lib@2.0-1.tar.zst").is_file())
 
 
 if __name__ == "__main__":

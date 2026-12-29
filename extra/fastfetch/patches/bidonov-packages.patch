@@ -1,0 +1,55 @@
+diff -ruN a/src/detection/packages/packages_linux.c b/src/detection/packages/packages_linux.c
+--- a/src/detection/packages/packages_linux.c	2026-12-19 16:06:04.000000000 +0200
++++ b/src/detection/packages/packages_linux.c	2026-12-29 14:01:36.723474123 +0200
+@@ -654,7 +654,10 @@
+         packageCounts->flatpakSystem += getFlatpakPackages(baseDir, "/var/lib");
+     }
+     if (FF_PACKAGES_IS_ENABLED(options, KISS)) {
+-        packageCounts->kiss += getNumElements(baseDir, "/var/db/kiss/installed", true);
++        uint32_t bidonovCount = getNumElements(baseDir, "/var/db/bidonov/installed", true);
++        packageCounts->kiss += bidonovCount > 0
++            ? bidonovCount
++            : getNumElements(baseDir, "/var/db/kiss/installed", true);
+     }
+     if (FF_PACKAGES_IS_ENABLED(options, NIX)) {
+         packageCounts->nixDefault += ffPackagesGetNix(baseDir, "/nix/var/nix/profiles/default");
+diff -ruN a/src/modules/packages/packages.c b/src/modules/packages/packages.c
+--- a/src/modules/packages/packages.c	2026-12-19 16:06:04.000000000 +0200
++++ b/src/modules/packages/packages.c	2026-12-29 14:01:36.723891587 +0200
+@@ -1,6 +1,7 @@
+ #include "common/printing.h"
+ #include "common/jsonconfig.h"
+ #include "common/strutil.h"
++#include "common/io.h"
+ #include "detection/packages/packages.h"
+ #include "modules/packages/packages.h"
+ 
+@@ -91,7 +92,10 @@
+             FF_PRINT_PACKAGE_NAME(hpkgSystem, "hpkg")
+         }
+         FF_PRINT_PACKAGE_NAME(installrelease, "install-release")
+-        FF_PRINT_PACKAGE(kiss)
++        if (counts.kiss > 0) {
++            ffStrbufAppendUInt(&output, counts.kiss);
++            ffStrbufAppendS(&output, ffPathExists("/var/db/bidonov/installed", FF_PATHTYPE_DIRECTORY) ? " (bidonov), " : " (kiss), ");
++        }
+         FF_PRINT_PACKAGE(linglong)
+         FF_PRINT_PACKAGE(lpkg)
+         FF_PRINT_PACKAGE(lpkgbuild)
+@@ -169,6 +173,7 @@
+                 FF_ARG(counts.hpkgUser, "hpkg-user"),
+                 FF_ARG(counts.installrelease, "install-release"),
+                 FF_ARG(counts.kiss, "kiss"),
++                FF_ARG(counts.kiss, "bidonov"),
+                 FF_ARG(counts.linglong, "linglong"),
+                 FF_ARG(counts.lpkg, "lpkg"),
+                 FF_ARG(counts.lpkgbuild, "lpkgbuild"),
+@@ -473,6 +478,8 @@
+     FF_APPEND_PACKAGE_COUNT(hpkgUser)
+     FF_APPEND_PACKAGE_COUNT(installrelease)
+     FF_APPEND_PACKAGE_COUNT(kiss)
++    if (counts.kiss > 0 && ffPathExists("/var/db/bidonov/installed", FF_PATHTYPE_DIRECTORY))
++        yyjson_mut_obj_add_uint(doc, obj, "bidonov", counts.kiss);
+     FF_APPEND_PACKAGE_COUNT(linglong)
+     FF_APPEND_PACKAGE_COUNT(lpkg)
+     FF_APPEND_PACKAGE_COUNT(lpkgbuild)

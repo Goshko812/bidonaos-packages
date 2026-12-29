@@ -1,4 +1,6 @@
 #!/bin/sh -e
+patch -p1 < bidonov-packages.patch
+
 cmake -S . -B build \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \

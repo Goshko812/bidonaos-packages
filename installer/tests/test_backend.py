@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -428,6 +429,54 @@ class BinaryRepoTests(unittest.TestCase):
             self.assertEqual([name for name, _entry in plan.packages], ["glibc", "lib", "app"])
             self.assertEqual(plan.top_level, ["app"])
             self.assertEqual(plan.source_fallback, ["fallback"])
+
+    def test_plan_binary_install_memoizes_shared_dependencies(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo_root = root / "var/lib/bidonaos/repo"
+            presets = root / "presets"
+            presets.mkdir()
+            (presets / "plasma.list").write_text("top0\ntop1\n")
+            packages: dict[str, list[dict]] = {}
+            names = ["top0", "top1"]
+            levels = 18
+            for level in range(levels):
+                left, right = f"n{level}a", f"n{level}b"
+                names.extend([left, right])
+            for name in names:
+                recipe = repo_root / "extra" / name
+                recipe.mkdir(parents=True)
+                (recipe / "version").write_text(f"1.0 1\n")
+                if name in ("top0", "top1"):
+                    deps = ["n0a", "n0b"]
+                elif name.startswith("n") and name[1:2].isdigit():
+                    level = int(name[1:-1])
+                    deps = [f"n{level + 1}a", f"n{level + 1}b"] if level + 1 < levels else []
+                else:
+                    deps = []
+                if deps:
+                    (recipe / "depends").write_text("\n".join(deps) + "\n")
+                packages[name] = [{
+                    "version": "1.0 1",
+                    "file": f"{name}@1.0-1.tar.zst",
+                    "sha256": name,
+                    "depends": deps,
+                }]
+            old_presets = core.PRESET_SOURCE
+            core.PRESET_SOURCE = presets
+            try:
+                start = time.monotonic()
+                plan = core.plan_binary_install(
+                    core.Config(preset="plasma"),
+                    {"format": 1, "packages": packages},
+                    repo_root=repo_root, target=root,
+                )
+                elapsed = time.monotonic() - start
+            finally:
+                core.PRESET_SOURCE = old_presets
+            self.assertLess(elapsed, 2.0)
+            self.assertEqual(len(plan.packages), len(names))
+            self.assertEqual(plan.source_fallback, [])
 
     def test_install_binary_plan_verifies_and_records(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

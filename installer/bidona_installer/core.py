@@ -897,6 +897,7 @@ def plan_binary_install(
     repo_root = repo_root or (target / TARGET_REPO)
     plan = BinaryPlan()
     planned: set[str] = set()
+    memo: dict[tuple[str, str], bool] = {}
 
     def installed_now(package: str) -> str:
         return installed_version(target, package)
@@ -904,10 +905,14 @@ def plan_binary_install(
     def resolve(package: str, want_version: str, stack: list[str]) -> bool:
         if want_version and installed_now(package) == want_version:
             return True
+        key = (package, want_version)
+        if key in memo:
+            return memo[key]
         if package in stack:
             return False
         entry = find_binary_entry(index, package, want_version)
         if not entry:
+            memo[key] = False
             return False
         depends_text = "\n".join(str(line) for line in entry.get("depends", []) or [])
         for dep, build_only in parse_depends_text(depends_text):
@@ -917,12 +922,15 @@ def plan_binary_install(
             dep_version = read_version(dep_recipe / "version") if dep_recipe else ""
             if dep_version:
                 if not resolve(dep, dep_version, stack + [package]):
+                    memo[key] = False
                     return False
             elif not (target / "var/db/bidonov/installed" / dep / "version").is_file():
+                memo[key] = False
                 return False
         if package not in planned:
             planned.add(package)
             plan.packages.append((package, entry))
+        memo[key] = True
         return True
 
     for package in _target_packages_to_build(cfg, target, repo_root, logger):

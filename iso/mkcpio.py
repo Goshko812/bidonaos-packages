@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create a Linux initramfs (newc cpio) archive without host cpio.
 
-Used by the BidonaOS 0.3.0 ISO builder. Ownership is normalized to 0:0 so the
+Used by the BidonaOS 1.0.0 ISO builder. Ownership is normalized to 0:0 so the
 archive can be built by an unprivileged user namespace and still produces a
 root-owned live root when unpacked by the kernel.
 """

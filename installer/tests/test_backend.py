@@ -472,7 +472,8 @@ class BinaryRepoTests(unittest.TestCase):
             (repo / "wayland").mkdir()
             presets.mkdir(parents=True)
             cache.mkdir()
-            (presets / "test.list").write_text("app\n")
+            (presets / "base.list").write_text("lib\n")
+            (presets / "test.list").write_text("include base.list\napp\n")
             for pkg, version, deps in (
                 ("app", "1.0 1", "lib\ngcc make\n"),
                 ("lib", "2.0 1", ""),
@@ -506,6 +507,25 @@ class BinaryRepoTests(unittest.TestCase):
             self.assertEqual(index["packages"]["app"][0]["depends"], ["lib", "gcc make"])
             self.assertTrue((out / "packages/app@1.0-1.tar.zst").is_file())
             self.assertTrue((out / "packages/lib@2.0-1.tar.zst").is_file())
+
+            seed = root / "seed"
+            lib_meta = seed / "var/db/bidonov/installed/lib"
+            lib_meta.mkdir(parents=True)
+            (lib_meta / "version").write_text("2.0 1\n")
+            out_seed = root / "out-seed"
+            proc = subprocess.run(
+                [
+                    sys.executable, str(REPO / "scripts/build-binary-repo.py"),
+                    "--cache", str(cache), "--output", str(out_seed),
+                    "--repo", str(repo), "--preset", "test",
+                    "--exclude-installed", str(seed),
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            index_seed = json.loads((out_seed / "index.json").read_text())
+            self.assertEqual(set(index_seed["packages"]), {"app"})
+            self.assertFalse((out_seed / "packages/lib@2.0-1.tar.zst").exists())
 
 
 if __name__ == "__main__":

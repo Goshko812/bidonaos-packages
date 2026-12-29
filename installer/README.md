@@ -3,7 +3,8 @@
 `bidona-installer` is the Python `curses` installer started automatically on
 the live ISO's `tty1` and serial console. It is intentionally dependency-light:
 the live seed supplies Python 3 with curses, NetworkManager/nmcli, util-linux,
-e2fsprogs, dosfstools, GRUB, efibootmgr, and bidonov.
+e2fsprogs, dosfstools, GRUB, efibootmgr, GnuPG (for signed binary repository
+verification), and bidonov.
 
 ## Files
 
@@ -68,7 +69,9 @@ digests, and `index.json.asc` when signed. Embed a local repository with
 `iso/build-iso.sh --binary-repo DIR` (or pass it through
 `scripts/build-release-iso.sh`), or point an installer at a hosted one with
 `--binary-repo-url https://example/bidonaos/packages` or
-`BIDONA_BINARY_REPO=https://...`. If `index.json.asc` is present, the installer
+`BIDONA_BINARY_REPO=https://...`. Add `--exclude-installed /path/to/seed-root`
+when building a 1.0.0 release repository to skip packages already shipped in
+the live seed at the same version. If `index.json.asc` is present, the installer
 requires `gpg`, imports the repository's `release-key.asc`, and verifies the
 signature before using any package. Packages missing from the repository fall
 back to source builds, and binary-installed packages are recorded in

@@ -41,7 +41,7 @@ write_file() {
 }
 
 # Pin correct upstream source URLs (some GitLab archives changed format) and
-# their current checksums for the 0.3.0 Plasma closure.
+# their current checksums for the 1.0.0 Plasma closure.
 write_file "$REPO/extra/freetype-harfbuzz/sources" <<'EOF'
 https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz freetype
 https://github.com/harfbuzz/harfbuzz/archive/refs/tags/15.2.0.tar.gz harfbuzz

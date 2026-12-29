@@ -110,7 +110,7 @@ class InstallerUI:
         self.stdscr.erase()
         self.stdscr.attron(self.color(5) | curses.A_BOLD)
         self.safe_addstr(0, 0, " " * max(0, width - 1))
-        self.safe_addstr(0, 2, " BidonaOS 0.3.0 Installer ")
+        self.safe_addstr(0, 2, " BidonaOS 1.0.0 Installer ")
         self.safe_addstr(0, max(0, width - 14), " TTY / curses ")
         self.stdscr.attroff(self.color(5) | curses.A_BOLD)
         self.safe_addstr(2, 2, title, curses.A_BOLD)
@@ -536,7 +536,7 @@ class InstallerApp:
     def welcome(self) -> bool:
         while True:
             text = (
-                "This program installs BidonaOS 0.3.0 onto a disk.\n\n"
+                "This program installs BidonaOS 1.0.0 onto a disk.\n\n"
                 "The live ISO is an installer environment: it contains a base glibc/systemd "
                 "seed, kernel, firmware, NetworkManager, disk tools, and the TUI installer. "
                 "Prebuilt packages from an available verified binary repository are used first; "
@@ -1048,7 +1048,7 @@ class InstallerApp:
 
     def done_screen(self) -> None:
         while True:
-            self.ui.draw_header("Installation complete", "BidonaOS 0.3.0 has been installed to the target disk.")
+            self.ui.draw_header("Installation complete", "BidonaOS 1.0.0 has been installed to the target disk.")
             height, width = self.ui.size()
             text = (
                 f"Target: {self.cfg.disk}\n"

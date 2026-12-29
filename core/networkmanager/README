@@ -6,7 +6,7 @@ libnm, nmcli, dispatcher scripts, systemd units, D-Bus policy, and keyfile
 configuration plugin.
 
 This build intentionally disables optional components not present in the
-0.3.0 base (ModemManager, PPPoE, Open vSwitch, teamd, libaudit, SELinux,
+1.0.0 base (ModemManager, PPPoE, Open vSwitch, teamd, libaudit, SELinux,
 NSS, and GnuTLS). Internal DHCP and DHCP from wpa_supplicant are used, and
 cryptography-dependent 802.1X certificate features should be enabled when
 the GnuTLS recipe set is added in a later batch.

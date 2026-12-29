@@ -52,8 +52,10 @@ def parse_preset(name: str, presets_dir: Path, seen: set[str] | None = None) -> 
         seen = set()
     if name in seen:
         return []
-    if not name or "/" in name or name in (".", ".."):
+    if not name or "/" in name or "\\" in name or name in (".", ".."):
         raise SystemExit(f"invalid preset name: {name!r}")
+    if name.endswith(".list"):
+        name = name[:-5]
     seen.add(name)
     path = presets_dir / f"{name}.list"
     if not path.is_file():
@@ -143,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="BidonaOS recipe repository (default: parent of scripts/)")
     parser.add_argument("--preset", action="append", default=[],
                         help="limit repository to the closure of this preset (repeatable)")
+    parser.add_argument("--exclude-installed", type=Path, default=None,
+                        help="skip packages already installed at the same version in this root")
     parser.add_argument("--sign-key", default="",
                         help="GPG key ID for detached index.json.asc signature")
     parser.add_argument("--link", action="store_true",
@@ -165,8 +169,19 @@ def main(argv: list[str] | None = None) -> int:
         package = stem.split("@", 1)[0]
         cache_files[package] = path
 
+    installed_at: dict[str, str] = {}
+    if args.exclude_installed is not None:
+        installed_db = args.exclude_installed.resolve() / "var/db/bidonov/installed"
+        if not installed_db.is_dir():
+            raise SystemExit(f"installed package database not found: {installed_db}")
+        for meta in installed_db.iterdir():
+            version_file = meta / "version"
+            if version_file.is_file():
+                installed_at[meta.name] = read_version(version_file)
+
     selected: dict[str, Path] = {}
     missing: list[str] = []
+    skipped_installed: set[str] = set()
 
     def select_recipe_package(package: str) -> bool:
         if package in selected:
@@ -175,6 +190,9 @@ def main(argv: list[str] | None = None) -> int:
         if not recipe:
             return False
         version = read_version(recipe / "version")
+        if installed_at.get(package) == version:
+            skipped_installed.add(package)
+            return True
         filename = expected_filename(package, version)
         candidate = cache / filename
         if not candidate.is_file():
@@ -214,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
                 depends_text = package_depends_text(package, path, repo)
                 for line in normalize_depends(depends_text):
                     dep = line.split()[0]
-                    if dep not in selected and dep not in missing:
+                    if dep not in selected and dep not in missing and dep not in skipped_installed:
                         if select_recipe_package(dep):
                             changed = True
     else:
@@ -312,6 +330,11 @@ def main(argv: list[str] | None = None) -> int:
         f"Built binary repository at {output}: "
         f"{len(index['packages'])} packages, {copied_bytes / (1024 * 1024):.1f} MiB"
     )
+    if skipped_installed:
+        print(
+            f"skipped {len(skipped_installed)} package(s) already installed in the seed root "
+            f"at the same version"
+        )
     if missing:
         print(
             f"warning: {len(missing)} recipe(s) in selected preset closure had no cached tarball "

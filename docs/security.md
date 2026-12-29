@@ -1,5 +1,14 @@
 # Bootstrap security review
 
+BidonaOS 1.0.0 release note (2026-12-29): the master branch builds
+the slim installer-only ISO with a curated linux-firmware package (only files
+requested by the shipped kernel modules, plus AMD microcode and licenses),
+zstd-19 initramfs, signed/checksum-verified optional binary package
+repositories, and the kernel squashfs/overlay options. The 0.3.0 release note
+below remains the baseline package-security review; no new package-specific
+CVE review has been completed for 1.0.0. Do not treat the installer image as a
+hardened system.
+
 BidonaOS 0.3.0 release note (2026-12-24): the master branch builds
 one glibc/systemd base and an installer-only live ISO. New base components
 (Linux 6.18.70, linux-firmware 20261124, NetworkManager 1.58.1, wpa_supplicant

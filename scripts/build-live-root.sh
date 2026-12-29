@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the extra packages needed by the BidonaOS 0.3.0 live installer root.
+# Build the extra packages needed by the BidonaOS 1.0.0 live installer root.
 #
 # Usage: scripts/build-live-root.sh --root ROOT [--repo REPO] [--jobs N]
 #
@@ -13,7 +13,7 @@ REPO_ROOT=$(cd -- "$(dirname -- "$0")/.." && pwd)
 ROOT=""
 JOBS=4
 SOURCE_CACHE=${XDG_CACHE_HOME:-"$HOME/.cache"}/bidonov/sources
-PACKAGES="readline libndp tar gzip bash patch diffutils findutils sed grep coreutils less glib python-packaging e2fsprogs dosfstools efivar efibootmgr grub wpa_supplicant networkmanager linux-firmware intel-ucode wireless-regdb linux tzdata"
+PACKAGES="readline libndp tar gzip bash patch diffutils findutils sed grep coreutils less glib python-packaging e2fsprogs dosfstools efivar efibootmgr grub wpa_supplicant networkmanager linux-firmware intel-ucode wireless-regdb linux tzdata gnupg"
 
 usage() {
     cat >&2 <<EOF

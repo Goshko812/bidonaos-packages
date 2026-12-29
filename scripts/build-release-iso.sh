@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the complete BidonaOS 0.3.0 installer ISO from a prepared base root.
+# Build the complete BidonaOS 1.0.0 installer ISO from a prepared base root.
 #
 # The base root must be a glibc/systemd bootstrap root (from
 # bootstrap/bootstrap.sh with bootstrap/conf). This wrapper installs the live

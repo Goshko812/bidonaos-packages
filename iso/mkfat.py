@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
     # Root directory entries: volume label + top-level directories/files.
     root_entries = bytearray()
     label = bytearray(32)
-    label[0:11] = b"BIDONAOS030"
+    label[0:11] = b"BIDONAOS100"
     label[11] = ATTR_VOLUME
     root_entries += bytes(label)
     for child_name, child_tree in root["dirs"].items():
@@ -173,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
                      total_sectors if total_sectors >= 65536 else 0)
     # Extended BIOS Parameter Block at offset 36.
     struct.pack_into("<BBBI11s8s", image, 36,
-                     0x80, 0, 0x29, 0x03002026, b"BIDONAOS030", b"FAT16   ")
+                     0x80, 0, 0x29, 0x10002026, b"BIDONAOS100", b"FAT16   ")
     image[510:512] = b"\x55\xaa"
 
     fat_bytes = bytearray(fat_sectors * SECTOR)

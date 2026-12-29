@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the BidonaOS 0.3.0 installer-only live ISO.
+# Build the BidonaOS 1.0.0 installer-only live ISO.
 #
 # The input seed root must already contain the base system, kernel, modules,
 # linux-firmware, NetworkManager, GRUB, storage/network tools, and the boot
@@ -15,7 +15,7 @@ OUTPUT=""
 SEED_ROOT=""
 WORKDIR=""
 KEEP_WORK=0
-LABEL="BIDONAOS030"
+LABEL="BIDONAOS100"
 ZSTD_LEVEL=${BIDONA_ISO_ZSTD_LEVEL:-19}
 MKSQUASHFS=${BIDONA_MKSQUASHFS:-mksquashfs}
 SQUASHFS_COMP=${BIDONA_SQUASHFS_COMP:-zstd}
@@ -183,10 +183,10 @@ fi
 printf '\n' >> "$LIVE_ROOT/etc/machine-id"
 printf 'bidonaos-live\n' > "$LIVE_ROOT/etc/hostname"
 cat > "$LIVE_ROOT/etc/issue" <<'EOF'
-BidonaOS 0.3.0 Installer \n \l
+BidonaOS 1.0.0 Installer \n \l
 EOF
 cat > "$LIVE_ROOT/etc/motd" <<'EOF'
-BidonaOS 0.3.0 live installer environment.
+BidonaOS 1.0.0 live installer environment.
 The installer starts automatically on tty1/ttyS0; use tty2 or Alt+F2 for a
 plain root shell. The installed target is at /mnt after partitioning.
 EOF
@@ -250,7 +250,7 @@ fi
 if command -v git >/dev/null 2>&1 && git -C "$REPO_ROOT" rev-parse HEAD >/dev/null 2>&1; then
     git -C "$REPO_ROOT" rev-parse HEAD > "$LIVE_ROOT/live/repo/REVISION"
 fi
-printf 'BidonaOS 0.3.0 live installer\n' > "$LIVE_ROOT/live/README"
+printf 'BidonaOS 1.0.0 live installer\n' > "$LIVE_ROOT/live/README"
 
 log "Generating GRUB images in live root"
 STAGE_DIR="$LIVE_ROOT/tmp/iso-build"
@@ -353,7 +353,7 @@ log "Creating hybrid BIOS/UEFI ISO"
 rm -f "$ISO_TREE/boot/efi.img.tmp"
 mkisofs -quiet -R -J -l \
     -V "$LABEL" \
-    -A "BidonaOS 0.3.0 Installer" \
+    -A "BidonaOS 1.0.0 Installer" \
     -publisher "BidonaOS" \
     -b boot/grub/i386-pc/eltorito.img \
     -no-emul-boot -boot-load-size 4 -boot-info-table \

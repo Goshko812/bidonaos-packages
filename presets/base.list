@@ -1,4 +1,4 @@
-# BidonaOS 0.3.0 "base" installer preset.
+# BidonaOS 1.0.0 "base" installer preset.
 # Non-desktop glibc/systemd system with NetworkManager and a bootable kernel.
 # Packages already present in the base seed at the same version are skipped.
 

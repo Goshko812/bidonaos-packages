@@ -41,7 +41,7 @@ The default output is `bidonov-chroot-YY.MM.DD.tar.xz` in the current
 directory. Pass an explicit path to choose the output name:
 
 ```sh
-./bootstrap/bootstrap.sh bidonov-chroot-0.3.0-seed.tar.xz
+./bootstrap/bootstrap.sh bidonov-chroot-1.0.0-seed.tar.xz
 ```
 
 The script also writes a matching `.sha256` checksum. It reuses the host's

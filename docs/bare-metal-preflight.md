@@ -1,6 +1,6 @@
 # BidonaOS bare-metal preflight checklist
 
-This checklist covers the first physical-machine test of the BidonaOS 0.3.0
+This checklist covers the first physical-machine test of the BidonaOS 1.0.0
 installer ISO. It is written for an x86_64 laptop such as the ThinkPad T440s,
 but the general checks apply to any spare machine. The QEMU tests verify the
 installer and compiled desktop; physical hardware still needs its own first
@@ -15,21 +15,22 @@ boot check.
 - Have wired Ethernet available if possible. If you must use Wi-Fi, have a
   WPA/WPA2-PSK network ready; 802.1X/WPA-Enterprise is not available in the
   installer.
-- Check the machine has at least 6 GiB RAM for the live ISO. 8 GiB or more is
-  recommended. The T440s was sold with 4 GiB, 8 GiB, or 12 GiB; if this unit
-  has only 4 GiB, the live environment may run out of memory before the
-  installer starts.
+- Check the machine has at least 4 GiB RAM for the live ISO (3 GiB minimum to
+  unpack the initramfs reliably). The T440s was sold with 4 GiB, 8 GiB, or
+  12 GiB; 8 GiB or more is recommended for desktop builds. If this unit has
+  only 4 GiB, use `--live-format squashfs` when preparing the ISO or avoid
+  heavy parallel builds.
 - Have at least 35 GiB free on the selected disk for the `plasma` preset
   (10 GiB for `base`). The build workspace is removed after a successful
   install, but the disk must have room during compilation.
 - Write the ISO as a raw image to a USB stick, for example
-  `dd if=bidonaos-0.3.0-installer-amd64.iso of=/dev/sdX bs=4M status=progress
+  `dd if=bidonaos-1.0.0-installer-amd64.iso of=/dev/sdX bs=4M status=progress
   oflag=sync`. Do not merely copy the ISO file onto a filesystem.
 - Verify the download before writing it:
 
   ```sh
-  sha256sum -c bidonaos-0.3.0-installer-amd64.iso.sha256
-  gpg --verify bidonaos-0.3.0-installer-amd64.iso.asc bidonaos-0.3.0-installer-amd64.iso
+  sha256sum -c bidonaos-1.0.0-installer-amd64.iso.sha256
+  gpg --verify bidonaos-1.0.0-installer-amd64.iso.asc bidonaos-1.0.0-installer-amd64.iso
   ```
 
 ## ThinkPad T440s preparation
@@ -49,8 +50,9 @@ Enter BIOS setup with `F1` at power-on and check these settings:
 - A BIOS update is optional; the packaged Intel microcode is applied early at
   boot even when the installed BIOS is older.
 
-Check the T440s hardware against the support notes below. The first install
-will take hours because the `plasma` preset compiles KDE and Qt from source.
+Check the T440s hardware against the support notes below. The first install can take hours when the `plasma` preset compiles KDE and Qt from
+source; use a signed binary package repository to avoid compiling prebuilt
+packages. The `base` preset is much smaller.
 On a 2-core/4-thread Haswell CPU with 8 GiB RAM, choose about 3 build jobs; use
 4 only if the machine has more RAM or you accept slower interactive response.
 

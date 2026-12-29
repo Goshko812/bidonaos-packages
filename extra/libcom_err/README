@@ -1,0 +1,7 @@
+libcom_err
+________________________________________________________________________________
+
+Shared e2fsprogs libcom_err.so.2 compatibility library.
+BidonaOS's e2fsprogs recipe builds static libraries and krb5 provides the
+MIT libcom_err.so.3, but prebuilt applications (such as AppImages) commonly
+link against the e2fsprogs libcom_err.so.2 ABI.

@@ -1,0 +1,16 @@
+#!/bin/sh -e
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --enable-elf-shlibs \
+    --disable-nls \
+    --disable-uuidd \
+    --disable-fsck
+
+make -C lib/et
+
+install -d "$1/usr/lib"
+install -m 0755 lib/et/libcom_err.so.2.1 "$1/usr/lib/libcom_err.so.2.1"
+ln -s libcom_err.so.2.1 "$1/usr/lib/libcom_err.so.2"

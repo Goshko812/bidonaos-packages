@@ -1,0 +1,8 @@
+glibc
+libx11
+libxrandr
+libxrender
+gcc make
+make make
+pkgconf make
+xorgproto make

@@ -61,6 +61,8 @@ union
 xdg-desktop-portal-kde
 
 flatpak
+xorg-xrandr
+libxdamage
 
 # Audio and desktop integration
 alsa-topology-conf

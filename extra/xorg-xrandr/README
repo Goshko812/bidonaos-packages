@@ -1,0 +1,6 @@
+xorg-xrandr
+________________________________________________________________________________
+
+Native BidonaOS source recipe for the xrandr 1.5.4 RandR utility.
+LWJGL 2 (used by Minecraft 1.8.9) shells out to the `xrandr` command to
+enumerate display modes, so this package is required by those games.

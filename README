@@ -1,4 +1,4 @@
-|B| BidonaOS                                       https://github.com/Goshko812
+|B| BidonaOS                                       https://github.com/bidonaos
 ________________________________________________________________________________
 
 
@@ -13,9 +13,9 @@ directory contains `version`, `sources`, `checksums`, optional `depends`,
 
 Related repositories:
 
-- Package manager: https://github.com/Goshko812/bidonov
+- Package manager: https://github.com/bidonaos/bidonov
 - Operating system, installer ISO, docs, presets, and release tooling:
-  https://github.com/Goshko812/bidonaos
+  https://github.com/bidonaos/bidonaos
 
 Binary package releases for BidonaOS are published from this repository's
 releases as a signed package index (`index.json`, `index.json.asc`,
@@ -24,13 +24,13 @@ a flat asset layout. The `1.0.0` release covers both the `base` and `plasma`
 presets:
 
 ```text
-https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0
+https://github.com/bidonaos/bidonaos-packages/releases/download/1.0.0
 ```
 
 Individual package download example:
 
 ```sh
-curl -LO https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0/libxrandr@1.5.5-1.tar.zst
+curl -LO https://github.com/bidonaos/bidonaos-packages/releases/download/1.0.0/libxrandr@1.5.5-1.tar.zst
 ```
 
 Repository search paths are configured with `BIDONOV_PATH`:

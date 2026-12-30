@@ -19,8 +19,19 @@ Related repositories:
 
 Binary package releases for BidonaOS are published from this repository's
 releases as a signed package index (`index.json`, `index.json.asc`,
-`release-key.asc`) plus one release asset per package file, with a flat asset
-layout. The `1.0.0` release covers both the `base` and `plasma` presets.
+`release-key.asc`, `SHA256SUMS`) plus one release asset per package file, with
+a flat asset layout. The `1.0.0` release covers both the `base` and `plasma`
+presets:
+
+```text
+https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0
+```
+
+Individual package download example:
+
+```sh
+curl -LO https://github.com/Goshko812/bidonaos-packages/releases/download/1.0.0/libxrandr@1.5.5-1.tar.zst
+```
 
 Repository search paths are configured with `BIDONOV_PATH`:
 

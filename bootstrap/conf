@@ -1,8 +1,0 @@
-# BidonaOS bootstrap build configuration (glibc + systemd/D-Bus base).
-
-BIDONOV_BOOTSTRAP_CFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
-BIDONOV_BOOTSTRAP_CXXFLAGS="-march=x86-64 -mtune=generic -pipe -O2"
-BIDONOV_BOOTSTRAP_MAKEFLAGS="-j2"
-
-BIDONOV_BOOTSTRAP_PATH="$BASEDIR/../core:$BASEDIR/../extra:$BASEDIR/../wayland"
-BIDONOV_BOOTSTRAP_PACKAGES="baselayout bidonov binutils bison busybox bzip2 curl flex gawk gcc git linux-headers m4 make glibc libxcrypt openssl pam dbus gperf kmod libseccomp python python-markupsafe python-jinja2 systemd perl pigz xz zlib"

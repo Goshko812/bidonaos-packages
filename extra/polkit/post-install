@@ -1,0 +1,6 @@
+#!/bin/sh -e
+
+# Bidonov's installer copies files without preserving setuid bits.
+# polkit-agent-helper-1 and pkexec must be setuid root for Polkit
+# authentication and privileged command execution.
+chmod u+s /usr/lib/polkit-1/polkit-agent-helper-1 /usr/bin/pkexec

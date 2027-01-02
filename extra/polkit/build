@@ -18,6 +18,11 @@ meson setup build \
     -Dgettext=false \
     -Dintrospection=false
 ninja -C build
+# Pre-create rules.d so meson_post_install.py does not try to chown it to
+# the polkitd group inside rootless build sandboxes; post-install sets the
+# setuid bits on the final system.
+mkdir -p "$1/etc/polkit-1/rules.d"
+chmod 0750 "$1/etc/polkit-1/rules.d"
 DESTDIR="$1" ninja -C build install
 install -Dm644 actions/org.freedesktop.policykit.policy.in \
     "$1/usr/share/polkit-1/actions/org.freedesktop.policykit.policy"

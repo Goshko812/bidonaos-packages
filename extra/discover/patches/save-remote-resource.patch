@@ -1,0 +1,46 @@
+--- a/libdiscover/backends/FlatpakBackend/FlatpakBackend.cpp	2027-01-02 17:19:04.968646505 +0200
++++ b/libdiscover/backends/FlatpakBackend/FlatpakBackend.cpp	2027-01-02 17:19:04.986774844 +0200
+@@ -42,6 +42,7 @@
+ #include <QFileInfo>
+ #include <QFutureWatcher>
+ #include <QNetworkAccessManager>
++#include <QSaveFile>
+ #include <QSettings>
+ #include <QTemporaryFile>
+ #include <QTextStream>
+@@ -430,23 +431,19 @@
+                 m_stream->finish();
+                 return;
+             }
+-            const QUrl fileUrl = QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::TempLocation) //
+-                                                     + QLatin1Char('/') + m_url.fileName());
+-            auto replyPut = put(QNetworkRequest(fileUrl), replyGet->readAll());
+-            connect(replyPut, &QNetworkReply::finished, this, [this, fileUrl, replyPut]() {
+-                QScopedPointer<QNetworkReply, QScopedPointerDeleteLater> replyPtr(replyPut);
+-                if (replyPut->error() != QNetworkReply::NoError) {
+-                    qCWarning(LIBDISCOVER_BACKEND_FLATPAK_LOG) << "couldn't save" << m_url << replyPut->errorString();
+-                    m_stream->finish();
+-                    return;
+-                }
+-                if (!fileUrl.isLocalFile()) {
+-                    m_stream->finish();
+-                    return;
+-                }
++            const QString tempDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
++            QDir().mkpath(tempDir);
++            const QString path = tempDir + QLatin1Char('/') + m_url.fileName();
++            const QByteArray data = replyGet->readAll();
++            QSaveFile file(path);
++            file.setDirectWriteFallback(true);
++            if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
++                qCWarning(LIBDISCOVER_BACKEND_FLATPAK_LOG) << "couldn't save" << m_url << file.errorString();
++                m_stream->finish();
++                return;
++            }
+ 
+-                processFile(fileUrl);
+-            });
++            processFile(QUrl::fromLocalFile(path));
+         });
+     }
+ 

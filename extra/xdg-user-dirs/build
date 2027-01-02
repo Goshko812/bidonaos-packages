@@ -9,3 +9,8 @@ meson setup build \
     --wrap-mode=nodownload
 ninja -C build
 DESTDIR="$1" ninja -C build install
+# The desktop autostart entry has X-systemd-skip=true, so systemd relies on
+# the native user unit; make sure it is pulled into graphical-session-pre.
+install -d "$1/usr/lib/systemd/user/graphical-session-pre.target.wants"
+ln -sf ../xdg-user-dirs.service \
+    "$1/usr/lib/systemd/user/graphical-session-pre.target.wants/xdg-user-dirs.service"
